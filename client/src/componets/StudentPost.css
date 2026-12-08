@@ -1,0 +1,1638 @@
+.student-post-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 30px 15px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.student-post-card {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.student-post-card:hover {
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.student-post-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* textarea */
+.post-textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: 0.2s;
+}
+
+.post-textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* inputs */
+.post-input {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.post-input:focus {
+  border-color: #4f46e5;
+}
+
+/* file input special */
+.post-input[type="file"] {
+  padding: 6px;
+  background: #fafafa;
+}
+
+/* preview */
+.media-preview {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.preview-media {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+/* buttons */
+.post-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.submit-post-btn,
+.schedule-post-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.submit-post-btn {
+  background: #4f46e5;
+  color: white;
+}
+
+.submit-post-btn:hover {
+  background: #4338ca;
+}
+
+.schedule-post-btn {
+  background: #e5e7eb;
+  color: #111;
+}
+
+.schedule-post-btn:hover {
+  background: #d1d5db;
+}
+
+/* disabled */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* responsive */
+@media (max-width: 500px) {
+  .student-post-card {
+    padding: 15px;
+  }
+
+  .post-btn-row {
+    flex-direction: column;
+  }
+}
+
+.delete-post-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.delete-post-btn:hover {
+  background: #dc2626;
+}
+
+/* dropdown menu */
+.menu-dropdown {
+  position: absolute;
+  right: 10px;
+  top: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 8px;
+  z-index: 10;
+}
+
+.menu-dropdown button {
+  background: none;
+  border: none;
+  padding: 8px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-dropdown button:hover {
+  background: #f3f4f6;
+}
+
+
+.student-post-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.student-post-card {
+  width: 100%;
+  max-width: 820px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(28, 48, 88, 0.12);
+  padding: 26px;
+  box-sizing: border-box;
+}
+
+.student-post-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.student-post-header p {
+  margin: 8px 0 0;
+  color: #5f6f8f;
+  font-size: 14px;
+}
+
+.share-type-box,
+.upload-block,
+.schedule-block {
+  margin-top: 18px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #24324a;
+}
+
+.post-input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #d6e0f5;
+  background: #ffffff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.post-input:focus,
+.post-textarea:focus {
+  border-color: #7c9cff;
+  box-shadow: 0 0 0 4px rgba(124, 156, 255, 0.14);
+}
+
+.share-type-hint,
+.upload-note {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #586b8a;
+  font-size: 13px;
+}
+
+.post-textarea {
+  width: 100%;
+  min-height: 150px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid #d6e0f5;
+  resize: vertical;
+  background: #ffffff;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.preview-section {
+  margin-top: 24px;
+}
+
+.preview-section h3 {
+  margin: 0 0 14px;
+  color: #1f2b40;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.media-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.media-preview-card {
+  background: #fff;
+  border: 1px solid #e2e8f6;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(30, 41, 59, 0.08);
+}
+
+.preview-media {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  background: #0f172a;
+}
+
+.preview-meta {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preview-file-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #22314a;
+  word-break: break-word;
+}
+
+.preview-file-type {
+  font-size: 12px;
+  color: #6f7f98;
+  text-transform: capitalize;
+}
+
+.post-btn-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.submit-post-btn,
+.schedule-post-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.submit-post-btn {
+  background: linear-gradient(135deg, #4f7cff, #7a5cff);
+  color: white;
+  box-shadow: 0 12px 24px rgba(79, 124, 255, 0.24);
+}
+
+.schedule-post-btn {
+  background: #eef3ff;
+  color: #29427a;
+  border: 1px solid #d8e3ff;
+}
+
+.submit-post-btn:hover,
+.schedule-post-btn:hover {
+  transform: translateY(-1px);
+}
+
+.submit-post-btn:disabled,
+.schedule-post-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .student-post-wrapper {
+    padding: 14px;
+  }
+
+  .student-post-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .student-post-header h2 {
+    font-size: 24px;
+  }
+
+  .preview-media {
+    height: 220px;
+  }
+
+  .post-btn-row {
+    flex-direction: column;
+  }
+
+  .submit-post-btn,
+  .schedule-post-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.post-mode-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mode-btn.active {
+  background: #4f46e5;
+  color: white;
+  border-color: #4f46e5;
+}
+
+
+
+
+@media (max-width: 768px) {
+  .student-post-wrapper {
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+
+    padding: 14px;
+    padding-bottom: 100px;
+
+    display: block;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .student-post-wrapper::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .student-post-wrapper::-webkit-scrollbar-track {
+    background: #eef2f7;
+  }
+
+  .student-post-wrapper::-webkit-scrollbar-thumb {
+    background: #aeb9cc;
+    border-radius: 10px;
+  }
+
+  .student-post-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 18px;
+
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  .post-btn-row {
+    padding-bottom: 30px;
+  }
+}
+
+
+
+
+/* =========================================================
+   INSTAGRAM STYLE CROP PAGE
+========================================================= */
+
+.instagram-crop-page {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  width: 100%;
+  height: 100dvh;
+
+  background: #111;
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   CROP HEADER
+========================================================= */
+
+.crop-header {
+  height: 52px;
+  min-height: 52px;
+
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  box-sizing: border-box;
+
+  border-bottom: 1px solid #ddd;
+
+  z-index: 20;
+}
+
+.crop-header h2 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #111;
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.crop-back-btn {
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  color: #111;
+
+  padding: 0;
+}
+
+.crop-next-btn {
+  border: none;
+  background: transparent;
+
+  color: #4f46e5;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  padding: 8px 2px;
+}
+
+
+/* =========================================================
+   MAIN CROP AREA
+========================================================= */
+
+.crop-main-area {
+  position: relative;
+
+  flex: 1;
+
+  min-height: 0;
+
+  background: #111;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   IMAGE CONTAINER
+========================================================= */
+
+.crop-image-container {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: #111;
+}
+
+
+/* =========================================================
+   REACT EASY CROP
+========================================================= */
+
+.crop-image-container .reactEasyCrop_Container {
+  background: #111;
+}
+
+.crop-image-container .reactEasyCrop_CropArea {
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.crop-image-container .reactEasyCrop_CropAreaGrid::before,
+.crop-image-container .reactEasyCrop_CropAreaGrid::after {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   ASPECT RATIO MENU
+========================================================= */
+
+.crop-ratio-menu {
+  position: absolute;
+
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 122px;
+
+  background: rgba(20, 20, 20, 0.92);
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  z-index: 30;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+.crop-ratio-btn {
+  width: 100%;
+
+  min-height: 62px;
+
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  background: transparent;
+
+  color: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.crop-ratio-btn:last-child {
+  border-bottom: none;
+}
+
+.crop-ratio-btn.active {
+  border: 2px solid #1683ff;
+
+  border-radius: 10px;
+
+  background: rgba(30, 30, 30, 0.95);
+
+  box-sizing: border-box;
+}
+
+.crop-ratio-btn svg {
+  opacity: 0.9;
+}
+
+
+/* =========================================================
+   RATIO ICONS
+========================================================= */
+
+.ratio-icon {
+  display: block;
+
+  border: 2px solid #8c96a5;
+
+  border-radius: 4px;
+
+  box-sizing: border-box;
+}
+
+.ratio-square {
+  width: 21px;
+  height: 21px;
+}
+
+.ratio-portrait {
+  width: 16px;
+  height: 22px;
+}
+
+.ratio-landscape {
+  width: 25px;
+  height: 15px;
+}
+
+
+/* =========================================================
+   BOTTOM CONTROLS
+========================================================= */
+
+.crop-bottom-controls {
+  height: 70px;
+  min-height: 70px;
+
+  background: #f7f7f7;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+}
+
+.crop-control-btn {
+  width: 42px;
+  height: 42px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #444;
+
+  font-size: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   ZOOM
+========================================================= */
+
+.zoom-control {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex: 1;
+
+  max-width: 250px;
+}
+
+.zoom-control span {
+  font-size: 17px;
+  color: #666;
+}
+
+.zoom-control input {
+  flex: 1;
+
+  accent-color: #4f46e5;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .instagram-crop-page {
+    height: 100dvh;
+  }
+
+  .crop-header {
+    height: 52px;
+    min-height: 52px;
+
+    padding: 0 12px;
+  }
+
+  .crop-header h2 {
+    font-size: 16px;
+  }
+
+  .crop-next-btn {
+    font-size: 15px;
+  }
+
+  .crop-main-area {
+    flex: 1;
+  }
+
+  .crop-ratio-menu {
+    left: 6px;
+
+    width: 134px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+  }
+
+  .crop-ratio-btn {
+    min-height: 62px;
+
+    padding: 0 12px;
+
+    font-size: 13px;
+  }
+
+  .crop-bottom-controls {
+    height: 72px;
+    min-height: 72px;
+
+    padding: 0 14px;
+  }
+
+  .crop-control-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .crop-ratio-menu {
+    width: 116px;
+  }
+
+  .crop-ratio-btn {
+    min-height: 58px;
+
+    padding: 0 10px;
+
+    font-size: 12px;
+  }
+
+  .crop-bottom-controls {
+    height: 65px;
+    min-height: 65px;
+  }
+
+}
+
+
+
+
+/* =========================================================
+   INSTAGRAM STYLE VIDEO EDITOR
+========================================================= */
+
+.instagram-video-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+
+  width: 100%;
+  height: 100dvh;
+
+  background: #111;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.video-editor-header {
+  height: 52px;
+  min-height: 52px;
+
+  background: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 16px;
+
+  position: relative;
+
+  border-bottom: 1px solid #ddd;
+
+  z-index: 20;
+}
+
+.video-editor-header h2 {
+  position: absolute;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #111;
+}
+
+.video-editor-back {
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  color: #111;
+}
+
+.video-editor-next {
+  border: none;
+  background: transparent;
+
+  color: #4055e8;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.video-editor-body {
+  flex: 1;
+
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(380px, 1fr)
+    minmax(380px, 1fr);
+
+  background: #111;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   VIDEO PREVIEW
+========================================================= */
+
+.video-editor-preview {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  background: #111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.video-editor-main-video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+
+  background: #111;
+}
+
+
+/* =========================================================
+   CENTER PLAY
+========================================================= */
+
+.video-center-play {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(
+    -50%,
+    -50%
+  );
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.92
+  );
+
+  color: #111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 20px
+    rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   SOUND BUTTON
+========================================================= */
+
+.video-sound-btn {
+  position: absolute;
+
+  right: 18px;
+  bottom: 18px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  background: rgba(
+    0,
+    0,
+    0,
+    0.65
+  );
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   RIGHT CONTROLS
+========================================================= */
+
+.video-editor-controls {
+  background: #fff;
+
+  padding: 26px 18px;
+
+  overflow-y: auto;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.video-editor-section {
+  margin-bottom: 30px;
+}
+
+.video-editor-section h3 {
+  margin: 0 0 16px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+.video-section-title-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 14px;
+}
+
+.video-section-title-row h3 {
+  margin: 0;
+}
+
+.select-cover-computer {
+  border: none;
+
+  background: transparent;
+
+  color: #3f51e8;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   COVER STRIP
+========================================================= */
+
+.cover-frame-strip {
+  width: 100%;
+
+  height: 100px;
+
+  display: flex;
+
+  gap: 3px;
+
+  overflow: hidden;
+
+  border-radius: 6px;
+}
+
+.cover-frame {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+
+  height: 100px;
+
+  padding: 0;
+
+  border: 2px solid transparent;
+
+  background: #111;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.cover-frame img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.cover-frame.selected {
+  border-color: #111;
+
+  border-radius: 6px;
+
+  box-shadow:
+    0 0 0 1px #fff inset;
+}
+
+
+/* =========================================================
+   TRIM
+========================================================= */
+
+.trim-section {
+  margin-top: 10px;
+}
+
+.trim-preview-strip {
+  position: relative;
+
+  width: 100%;
+  height: 70px;
+
+  display: flex;
+
+  overflow: hidden;
+
+  border-radius: 6px;
+
+  background: #111;
+}
+
+.trim-preview-strip img {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 70px;
+
+  object-fit: cover;
+}
+
+.trim-selection {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  border-top: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+
+  box-sizing: border-box;
+
+  pointer-events: none;
+
+  background: transparent;
+}
+
+
+/* =========================================================
+   RANGE
+========================================================= */
+
+.trim-range-wrapper {
+  position: relative;
+
+  height: 24px;
+
+  margin-top: -12px;
+}
+
+.trim-range {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+
+  margin: 0;
+
+  pointer-events: none;
+
+  appearance: none;
+
+  background: transparent;
+}
+
+.trim-range::-webkit-slider-thumb {
+  appearance: none;
+
+  width: 14px;
+  height: 34px;
+
+  border-radius: 4px;
+
+  background: #fff;
+
+  border: 2px solid #111;
+
+  cursor: grab;
+
+  pointer-events: auto;
+}
+
+.trim-range::-moz-range-thumb {
+  width: 14px;
+  height: 34px;
+
+  border-radius: 4px;
+
+  background: #fff;
+
+  border: 2px solid #111;
+
+  cursor: grab;
+
+  pointer-events: auto;
+}
+
+.trim-start {
+  z-index: 3;
+}
+
+.trim-end {
+  z-index: 4;
+}
+
+
+/* =========================================================
+   TIME LABELS
+========================================================= */
+
+.trim-time-labels {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 4px;
+
+  font-size: 12px;
+
+  color: #777;
+}
+
+
+/* =========================================================
+   SOUND ROW
+========================================================= */
+
+.video-sound-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 10px;
+
+  font-size: 15px;
+
+  color: #222;
+}
+
+
+/* =========================================================
+   SOUND SWITCH
+========================================================= */
+
+.sound-switch {
+  width: 42px;
+  height: 26px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: #222;
+
+  padding: 3px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.sound-switch span {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  transform: translateX(0);
+
+  transition: 0.2s;
+}
+
+.sound-switch.on span {
+  transform: translateX(16px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .video-editor-body {
+    grid-template-columns:
+      1fr
+      1fr;
+  }
+
+  .video-editor-controls {
+    padding: 20px 14px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .instagram-video-editor {
+    height: 100dvh;
+  }
+
+  .video-editor-header {
+    height: 52px;
+    min-height: 52px;
+
+    padding: 0 12px;
+  }
+
+  .video-editor-header h2 {
+    font-size: 16px;
+  }
+
+  .video-editor-next {
+    font-size: 15px;
+  }
+
+  .video-editor-body {
+    display: flex;
+
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #111;
+  }
+
+  /* ==============================
+     VIDEO
+  ============================== */
+
+  .video-editor-preview {
+    width: 100%;
+
+    height: 55vh;
+
+    min-height: 330px;
+
+    flex-shrink: 0;
+  }
+
+  .video-editor-main-video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+  }
+
+  /* ==============================
+     CONTROLS
+  ============================== */
+
+  .video-editor-controls {
+    width: 100%;
+
+    padding: 20px 14px 35px;
+
+    overflow: visible;
+
+    flex-shrink: 0;
+  }
+
+  .video-editor-section {
+    margin-bottom: 25px;
+  }
+
+  .video-section-title-row {
+    align-items: center;
+  }
+
+  .select-cover-computer {
+    font-size: 13px;
+  }
+
+  /* ==============================
+     COVER
+  ============================== */
+
+  .cover-frame-strip {
+    height: 90px;
+  }
+
+  .cover-frame {
+    height: 90px;
+  }
+
+  /* ==============================
+     TRIM
+  ============================== */
+
+  .trim-preview-strip {
+    height: 65px;
+  }
+
+  .trim-preview-strip img {
+    height: 65px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .video-editor-preview {
+    height: 48vh;
+
+    min-height: 280px;
+  }
+
+  .video-editor-controls {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .video-section-title-row h3,
+  .video-editor-section h3 {
+    font-size: 15px;
+  }
+
+  .select-cover-computer {
+    font-size: 12px;
+  }
+
+  .cover-frame-strip {
+    height: 76px;
+  }
+
+  .cover-frame {
+    height: 76px;
+  }
+
+}
+
+
+
+
+/* =========================================================
+   MOBILE CREATE POST BACK ARROW
+========================================================= */
+
+/* Hide on desktop */
+
+.mobile-post-back {
+  display: none;
+}
+
+
+/* Mobile only */
+
+@media (max-width: 768px) {
+
+  .student-post-header {
+    position: relative;
+  }
+
+
+  .mobile-post-back {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+  }
+
+
+  .mobile-post-back:active {
+    transform: scale(0.92);
+  }
+
+
+  .student-post-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+
+  .student-post-header-content {
+    flex: 1;
+
+    min-width: 0;
+  }
+
+}

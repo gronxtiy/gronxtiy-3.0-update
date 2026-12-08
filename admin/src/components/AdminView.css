@@ -1,0 +1,277 @@
+.admin-view-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+  padding: 24px;
+}
+
+.view-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.view-top button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #111827;
+  color: #fff;
+}
+
+.profile-card {
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.profile-card h2,
+.profile-card h3 {
+  margin-bottom: 12px;
+}
+
+.profile-card p {
+  color: #444;
+  margin: 8px 0;
+}
+
+.info-box {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+
+.tag {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.delete-btn {
+  background: #dc2626 !important;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 40px;
+}
+
+
+
+
+
+
+
+
+
+
+/*admin studentview css */
+
+
+
+
+
+
+.admin-content-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.admin-content-stats > div {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-content-stats svg {
+  color: #8b5cf6;
+}
+
+.admin-content-stats strong {
+  font-size: 25px;
+}
+
+.admin-content-stats span {
+  color: #64748b;
+}
+
+.admin-content-section {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-top: 25px;
+}
+
+.admin-content-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-content-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  cursor: pointer;
+  color: #475569;
+}
+
+.admin-content-tabs button.active {
+  background: #8b5cf6;
+  color: white;
+}
+
+.admin-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-media-card {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+
+.admin-media-preview {
+  background: #111827;
+  aspect-ratio: 4 / 3;
+}
+
+.admin-media-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-media-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-media-placeholder {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.admin-media-info {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.admin-media-info strong {
+  font-size: 14px;
+}
+
+.admin-media-info small,
+.admin-visibility {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-profile-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-achievement-details {
+  padding: 0 13px 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-achievement-details p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .admin-content-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-content-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .admin-content-tabs button {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-profile-media {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content-section {
+    padding: 12px;
+  }
+}
+
+
+
+
+/* End */ 

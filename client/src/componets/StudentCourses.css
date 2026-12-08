@@ -1,0 +1,2907 @@
+/* =========================================================
+   STUDENT COURSES PAGE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.student-courses-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.student-courses-navbar {
+  width: 100%;
+  height: 78px;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(
+    135deg,
+    #6e2ddd,
+    #8f4cff,
+    #4e1ca3
+  );
+
+    position: relative !important;
+
+
+  top: 0;
+
+  z-index: 1000;
+
+  box-shadow: 0 10px 30px rgba(110, 45, 221, 0.2);
+
+
+  
+}
+
+
+/* =========================================================
+   NAVBAR LEFT
+   ========================================================= */
+
+.student-courses-navbar-left {
+  min-width: 180px;
+
+  display: flex;
+  align-items: center;
+}
+
+.student-courses-logo {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  letter-spacing: 0.4px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   DESKTOP SEARCH
+   ========================================================= */
+
+.student-courses-navbar-center {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 22px;
+}
+
+.student-courses-search {
+  width: 100%;
+  max-width: 560px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 16px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 999px;
+
+  backdrop-filter: blur(10px);
+
+  transition: 0.25s ease;
+}
+
+.student-courses-search:focus-within {
+  background: rgba(255, 255, 255, 0.2);
+
+  border-color: rgba(255, 255, 255, 0.4);
+
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.student-courses-search svg {
+  color: #ffffff;
+
+  flex-shrink: 0;
+}
+
+.student-courses-search input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 15px;
+}
+
+.student-courses-search input::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* =========================================================
+   MOBILE SEARCH ELEMENTS
+   ========================================================= */
+
+.student-courses-mobile-search-trigger {
+  display: none;
+}
+
+.student-courses-mobile-search-box {
+  display: none;
+}
+
+
+/* =========================================================
+   NAVBAR RIGHT
+   ========================================================= */
+
+.student-courses-navbar-right {
+  min-width: 240px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+}
+
+
+/* =========================================================
+   SAVED COURSES BUTTON
+   ========================================================= */
+
+.student-courses-secondary-btn {
+  height: 42px;
+
+  padding: 0 14px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #111827;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.student-courses-secondary-btn:hover {
+  background: #1e293b;
+}
+
+.student-courses-secondary-btn.active {
+  background: #2563eb;
+}
+
+
+/* =========================================================
+   NOTIFICATION BUTTON
+   ========================================================= */
+
+.student-courses-notification-btn {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #111827;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.student-courses-notification-btn:hover {
+  background: #1e293b;
+}
+
+.student-courses-notification-badge {
+  position: absolute;
+
+  top: -4px;
+  right: -3px;
+
+  min-width: 18px;
+  height: 18px;
+
+  padding: 0 4px;
+
+  border-radius: 999px;
+
+  background: #ef4444;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   UPLOAD BUTTON
+   ========================================================= */
+
+.student-courses-upload-btn {
+  height: 46px;
+
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #ffffff;
+  color: #6e2ddd;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: 0.25s ease;
+}
+
+.student-courses-upload-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   PROFILE CHIP
+   ========================================================= */
+
+.student-courses-profile-chip {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #6e2ddd;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: 0.2s ease;
+}
+
+.student-courses-profile-chip:hover {
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.student-courses-main {
+  width: 100%;
+
+  padding: 24px;
+}
+
+
+/* =========================================================
+   EMPTY / LOADING
+   ========================================================= */
+
+.student-courses-empty {
+  min-height: 320px;
+
+  display: grid;
+  place-items: center;
+
+  color: #64748b;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   COURSE GRID
+   ========================================================= */
+
+.student-courses-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(360px, 1fr));
+
+  gap: 22px;
+}
+
+
+/* =========================================================
+   COURSE CARD
+   ========================================================= */
+
+.student-course-card {
+  width: 100%;
+
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.08);
+
+  transition: 0.25s ease;
+}
+
+.student-course-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =========================================================
+   COURSE THUMBNAIL
+   ========================================================= */
+
+.student-course-thumb-wrap {
+  position: relative;
+
+  width: 100%;
+  height: 220px;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+
+  cursor: pointer;
+}
+
+.student-course-thumb {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.student-course-play-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.18);
+
+  color: #ffffff;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   COURSE CARD BODY
+   ========================================================= */
+
+.student-course-card-body {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 14px;
+}
+
+
+/* =========================================================
+   OWNER AVATAR
+   ========================================================= */
+
+.student-course-owner-avatar {
+  width: 46px;
+  height: 46px;
+
+  min-width: 46px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6e2ddd,
+      #9b67ff
+    );
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 800;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.student-course-owner-img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+/* =========================================================
+   COURSE INFORMATION
+   ========================================================= */
+
+.student-course-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.student-course-info h3 {
+  margin: 0 0 6px;
+
+  color: #0f172a;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  cursor: pointer;
+
+  word-break: break-word;
+}
+
+.student-course-owner-name {
+  margin: 0 0 4px;
+
+  color: #475569;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.student-course-meta {
+  color: #94a3b8;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+   ========================================================= */
+
+.student-course-card-actions {
+  margin-top: 8px;
+
+  flex-shrink: 0;
+}
+
+.student-course-save-btn {
+  border: none;
+
+  background: #e2e8f0;
+
+  color: #111827;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.student-course-save-btn:hover {
+  background: #cbd5e1;
+}
+
+.student-course-save-btn.saved {
+  background: #2563eb;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   UPLOAD / PROFILE MODAL OVERLAY
+   ========================================================= */
+
+.student-course-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  padding: 18px;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 2000;
+
+  overflow-y: auto;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.student-course-modal {
+  width: 100%;
+
+  max-width: 580px;
+
+  max-height: 90vh;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.25);
+
+  overflow-y: auto;
+}
+
+
+/* =========================================================
+   MODAL SCROLLBAR
+   ========================================================= */
+
+.student-course-modal::-webkit-scrollbar,
+.student-course-modal-overlay::-webkit-scrollbar {
+  width: 8px;
+}
+
+.student-course-modal::-webkit-scrollbar-thumb,
+.student-course-modal-overlay::-webkit-scrollbar-thumb {
+  background: rgba(110, 45, 221, 0.45);
+
+  border-radius: 999px;
+}
+
+.student-course-modal::-webkit-scrollbar-track,
+.student-course-modal-overlay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.student-course-modal-header {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+
+  padding-bottom: 10px;
+
+  background: #ffffff;
+}
+
+.student-course-modal-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   MODAL CLOSE
+   ========================================================= */
+
+.student-course-modal-close {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1f5f9;
+
+  color: #111827;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.student-course-modal-close:hover {
+  background: #e2e8f0;
+}
+
+
+/* =========================================================
+   UPLOAD FORM
+   ========================================================= */
+
+.student-course-upload-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.student-course-form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.student-course-form-group label {
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.student-course-form-group input,
+.student-course-form-group textarea {
+  width: 100%;
+
+  border: 1px solid #dbe4ee;
+
+  border-radius: 14px;
+
+  padding: 13px 14px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-size: 15px;
+
+  font-family: inherit;
+}
+
+.student-course-form-group input {
+  height: 48px;
+}
+
+.student-course-form-group textarea {
+  min-height: 100px;
+
+  resize: vertical;
+}
+
+.student-course-form-group input:focus,
+.student-course-form-group textarea:focus {
+  border-color: #6e2ddd;
+
+  box-shadow:
+    0 0 0 4px rgba(110, 45, 221, 0.08);
+}
+
+
+/* =========================================================
+   PREVIEW
+   ========================================================= */
+
+.student-youtube-preview-box {
+  width: 100%;
+
+  margin-top: 4px;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  background: #f1f5f9;
+}
+
+.student-youtube-preview-image {
+  width: 100%;
+
+  max-height: 240px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   COURSE PROFILE IMAGE PREVIEW
+   ========================================================= */
+
+.student-course-profile-preview-box {
+  position: relative;
+
+  width: 100%;
+
+  margin-top: 4px;
+
+  padding: 10px;
+
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+}
+
+.student-course-profile-preview-box img {
+  width: 100%;
+
+  max-height: 240px;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   REMOVE IMAGE BUTTON
+   ========================================================= */
+
+.student-course-remove-image-btn {
+  margin-top: 10px;
+
+  height: 38px;
+
+  padding: 0 14px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.student-course-submit-btn {
+  width: 100%;
+
+  height: 50px;
+
+  margin-top: 4px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6e2ddd,
+      #8f4cff
+    );
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.student-course-submit-btn:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 20px rgba(110, 45, 221, 0.2);
+}
+
+.student-course-submit-btn:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .student-courses-navbar {
+    padding: 0 16px;
+  }
+
+  .student-courses-navbar-center {
+    padding: 0 12px;
+  }
+
+  .student-courses-grid {
+    grid-template-columns:
+      repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .student-courses-upload-btn span {
+    display: none;
+  }
+
+  .student-courses-upload-btn {
+    width: 44px;
+
+    padding: 0;
+
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .student-courses-navbar {
+    height: 56px;
+    min-height: 56px;
+
+    padding: 0 4px;
+  }
+
+
+  .student-courses-logo {
+    font-size: 18px;
+  }
+
+
+  .student-courses-navbar-center {
+    width: 38px;
+    min-width: 38px;
+
+    flex-basis: 38px;
+  }
+
+
+  .student-courses-mobile-search-trigger {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .student-courses-navbar-right {
+    gap: 0;
+  }
+
+
+  .student-courses-secondary-btn,
+  .student-courses-notification-btn,
+  .student-courses-profile-chip {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .student-courses-profile-chip {
+    min-width: 38px;
+  }
+
+
+  .student-courses-main {
+    height: calc(100dvh - 56px);
+  }
+
+
+  .student-course-card-body {
+    padding: 9px 10px;
+  }
+
+
+  .student-course-owner-avatar {
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+  }
+
+
+  .student-course-info h3 {
+    font-size: 15px;
+  }
+}
+
+
+
+/* =========================================================
+   STUDENT COURSES
+   MOBILE EDITION ONLY
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+  /* =======================================================
+     HTML / BODY / ROOT
+     ======================================================= */
+
+  html,
+  body,
+ #root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+}
+
+
+
+  body {
+    position: static;
+
+    overflow: hidden;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+
+  /* =======================================================
+     MAIN COURSES PAGE
+     ======================================================= */
+
+  .student-courses-page {
+    position: relative;
+
+    width: 100%;
+    height: 100dvh;
+
+    min-width: 0;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+    
+
+  }
+
+
+  /* =======================================================
+     TOP NAVBAR
+     ======================================================= */
+
+  .student-courses-navbar {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    height: 58px;
+    min-height: 58px;
+
+    margin: 0;
+    padding: 0 7px;
+
+    flex: 0 0 58px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+
+    z-index: 1000;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     NAVBAR LEFT
+     ======================================================= */
+
+  .student-courses-navbar-left {
+    order: 1;
+
+    width: auto;
+    min-width: 0;
+
+    flex: 1 1 auto;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+  }
+
+
+  .student-courses-logo {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: -0.3px;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+  /* =======================================================
+     NAVBAR CENTER
+     ======================================================= */
+
+  .student-courses-navbar-center {
+    order: 2;
+
+    width: 40px;
+    min-width: 40px;
+    height: 58px;
+
+    flex: 0 0 40px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     DESKTOP SEARCH HIDDEN
+     ======================================================= */
+
+  .student-courses-search {
+    display: none !important;
+  }
+
+
+  /* =======================================================
+     MOBILE SEARCH BUTTON
+     ======================================================= */
+
+  .student-courses-mobile-search-trigger {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+
+  .student-courses-mobile-search-trigger:active {
+    background: #f1f5f9;
+  }
+
+
+  .student-courses-mobile-search-trigger svg {
+    width: 22px;
+    height: 22px;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     NAVBAR RIGHT
+     ======================================================= */
+
+  .student-courses-navbar-right {
+    order: 3;
+
+    width: auto;
+    min-width: 0;
+
+    flex: 0 0 auto;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 1px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     SECONDARY / SAVED BUTTON
+     ======================================================= */
+
+  .student-courses-secondary-btn {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0;
+
+    cursor: pointer;
+  }
+
+
+  .student-courses-secondary-btn:hover {
+    background: #f1f5f9;
+  }
+
+
+  .student-courses-secondary-btn.active {
+    background: #e8f0ff;
+
+    color: #2563eb;
+  }
+
+
+  .student-courses-secondary-btn span {
+    display: none;
+  }
+
+
+  .student-courses-secondary-btn svg {
+    width: 21px;
+    height: 21px;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     NOTIFICATION BUTTON
+     ======================================================= */
+
+  .student-courses-notification-btn {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+  }
+
+
+  .student-courses-notification-btn:hover {
+    background: #f1f5f9;
+  }
+
+
+  .student-courses-notification-btn svg {
+    width: 21px;
+    height: 21px;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     NOTIFICATION BADGE
+     ======================================================= */
+
+  .student-courses-notification-badge {
+    position: absolute;
+
+    top: 1px;
+    right: 0;
+
+    min-width: 15px;
+    height: 15px;
+
+    padding: 0 3px;
+
+    border-radius: 999px;
+
+    font-size: 9px;
+    line-height: 15px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     UPLOAD BUTTON
+     ======================================================= */
+
+  .student-courses-upload-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: none !important;
+  border-radius: 50% !important;
+
+  background: transparent !important;
+  color: #111827 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  cursor: pointer !important;
+}
+
+
+  /* =======================================================
+     PROFILE CHIP
+     ======================================================= */
+
+  .student-courses-profile-chip {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+      135deg,
+      #6e2ddd,
+      #8f4cff
+    );
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+  }
+
+
+  /* =======================================================
+     MOBILE SEARCH ACTIVE
+     ======================================================= */
+
+  .student-courses-navbar-center.mobile-search-active {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    min-width: 100%;
+
+    height: 58px;
+
+    padding: 8px !important;
+    margin: 0;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10001;
+
+    box-sizing: border-box;
+  }
+
+
+  .student-courses-navbar-center.mobile-search-active
+    ~ .student-courses-navbar-right {
+    display: none !important;
+  }
+
+
+  /* =======================================================
+     MOBILE SEARCH BOX
+     ======================================================= */
+
+  .student-courses-mobile-search-box {
+    width: 100%;
+    height: 42px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    background: #f1f5f9;
+
+    border: 1px solid #d5dce5;
+
+    border-radius: 10px;
+
+    box-sizing: border-box;
+  }
+
+
+  .student-courses-mobile-search-box input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #111827;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    box-sizing: border-box;
+  }
+
+
+  .student-courses-mobile-search-box input::placeholder {
+    color: #64748b;
+  }
+
+
+  .student-courses-mobile-search-icon {
+    width: 21px;
+    height: 21px;
+
+    min-width: 21px;
+
+    flex-shrink: 0;
+
+    color: #111827;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     MAIN COURSES AREA
+     ======================================================= */
+
+  .student-courses-main {
+    width: 100%;
+
+    height: calc(100dvh - 58px);
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 1 1 auto;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     MOBILE COURSE SCROLL
+     ======================================================= */
+
+  .student-courses-mobile-scroll {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    touch-action: pan-y;
+
+    overscroll-behavior-y: contain;
+
+    scrollbar-width: none;
+
+    box-sizing: border-box;
+  }
+
+
+  .student-courses-mobile-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* =======================================================
+     COURSE GRID
+     ======================================================= */
+
+  .student-courses-grid {
+    width: 100%;
+
+    min-width: 0;
+    min-height: 100%;
+
+    height: auto;
+
+    margin: 0;
+
+    padding: 0 0 90px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     COURSE CARD
+     ======================================================= */
+
+  .student-course-card {
+    width: 100%;
+
+    min-width: 0;
+
+    flex: 0 0 auto;
+
+    margin: 0;
+
+    padding: 0;
+
+    border-radius: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-bottom: 8px solid #f1f3f6;
+
+    box-shadow: none;
+
+    box-sizing: border-box;
+  }
+
+
+  .student-course-card:hover {
+    transform: none;
+
+    box-shadow: none;
+  }
+
+
+  /* =======================================================
+     COURSE THUMBNAIL
+     ======================================================= */
+
+  .student-course-thumb-wrap {
+    position: relative;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 0;
+
+    background: #dfe3e8;
+
+    cursor: pointer;
+  }
+
+
+  .student-course-thumb {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+
+    display: block;
+  }
+
+
+  .student-course-play-overlay {
+    background: rgba(15, 23, 42, 0.12);
+  }
+
+
+  /* =======================================================
+     COURSE CARD BODY
+     ======================================================= */
+
+  .student-course-card-body {
+    width: 100%;
+
+    min-width: 0;
+    min-height: 76px;
+
+    margin: 0;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     COURSE OWNER AVATAR
+     ======================================================= */
+
+  .student-course-owner-avatar {
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+    min-height: 38px;
+
+    margin-top: 2px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+  }
+
+
+  .student-course-owner-img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     COURSE INFORMATION
+     ======================================================= */
+
+  .student-course-info {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+  }
+
+
+  .student-course-info h3 {
+    margin: 0 0 3px 0;
+
+    color: #0f172a;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    word-break: break-word;
+  }
+
+
+  .student-course-owner-name {
+    margin: 0 0 2px 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+
+  .student-course-meta {
+    color: #94a3b8;
+
+    font-size: 12px;
+  }
+
+
+  /* =======================================================
+     COURSE SAVE BUTTON
+     ======================================================= */
+
+  .student-course-card-actions {
+    margin: 0;
+
+    padding: 0;
+
+    flex-shrink: 0;
+  }
+
+
+  .student-course-save-btn {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+  }
+
+
+  .student-course-save-btn:hover {
+    background: #f1f5f9;
+  }
+
+
+  .student-course-save-btn.saved {
+    background: #e8f0ff;
+
+    color: #2563eb;
+  }
+
+
+  .student-course-save-btn span {
+    display: none;
+  }
+
+
+  .student-course-save-btn svg {
+    width: 21px;
+    height: 21px;
+
+    display: block;
+  }
+
+
+  /* =======================================================
+     EMPTY STATE
+     ======================================================= */
+
+  .student-courses-empty {
+    width: 100%;
+
+    min-height: 300px;
+
+    margin: 0;
+    padding: 20px;
+
+    display: grid;
+    place-items: center;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     COURSE PROFILE / UPLOAD MODAL
+     
+     IMPORTANT:
+     Modal is rendered using React Portal directly
+     under document.body.
+     ======================================================= */
+
+  .student-course-modal-overlay {
+    position: fixed !important;
+
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    min-width: 100vw !important;
+    min-height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: flex-start !important;
+    justify-content: center !important;
+
+    background: rgba(15, 23, 42, 0.55) !important;
+
+    overflow: hidden !important;
+
+    z-index: 2147483647 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     MODAL
+     ======================================================= */
+
+  .student-course-modal {
+    position: relative !important;
+
+    width: 100vw !important;
+
+    min-width: 100vw !important;
+
+    height: 100dvh !important;
+
+    min-height: 100dvh !important;
+
+    max-width: 100vw !important;
+
+    max-height: 100dvh !important;
+
+    margin: 0 !important;
+
+    padding-bottom: 20px !important;
+
+    border-radius: 0 !important;
+
+    background: #ffffff !important;
+
+    overflow-x: hidden !important;
+
+    overflow-y: auto !important;
+
+    box-sizing: border-box !important;
+
+    -webkit-overflow-scrolling: touch !important;
+
+    overscroll-behavior-y: contain !important;
+
+    z-index: 2147483647 !important;
+  }
+
+
+  /* =======================================================
+     MODAL HEADER
+     
+     NOT STICKY
+     TITLE + X SCROLL AWAY WITH CONTENT
+     ======================================================= */
+
+  .student-course-modal-header {
+    position: relative !important;
+
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    min-height: 58px !important;
+
+    margin: 0 0 18px 0 !important;
+
+    padding: 8px 0 10px 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    background: #ffffff !important;
+
+    z-index: 1 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     MODAL TITLE
+     ======================================================= */
+
+  .student-course-modal-header h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #111827 !important;
+
+    font-size: 19px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.3 !important;
+
+    flex: 1 1 auto !important;
+
+    min-width: 0 !important;
+  }
+
+
+  /* =======================================================
+     X CLOSE BUTTON
+     
+     NOT STICKY
+     SCROLLS AWAY WITH TITLE
+     ======================================================= */
+
+  .student-course-modal-close {
+    position: relative !important;
+
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    min-width: 42px !important;
+    min-height: 42px !important;
+
+    margin: 0 !important;
+    margin-left: 10px !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    border-radius: 50% !important;
+
+    background: #f1f5f9 !important;
+
+    color: #111827 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex-shrink: 0 !important;
+
+    cursor: pointer !important;
+
+    z-index: 1 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  .student-course-modal-close:hover {
+    background: #e2e8f0 !important;
+  }
+
+
+  .student-course-modal-close svg {
+    width: 22px !important;
+    height: 22px !important;
+
+    display: block !important;
+
+    flex-shrink: 0 !important;
+  }
+
+
+  /* =======================================================
+     FORM
+     ======================================================= */
+
+  .student-course-upload-form {
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 15px !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     FORM GROUP
+     ======================================================= */
+
+  .student-course-form-group {
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 8px !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     FORM LABEL
+     ======================================================= */
+
+  .student-course-form-group label {
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #334155 !important;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+  }
+
+
+  /* =======================================================
+     INPUTS
+     ======================================================= */
+
+  .student-course-form-group input,
+  .student-course-form-group textarea {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 13px 14px !important;
+
+    border: 1px solid #dbe4ee !important;
+
+    border-radius: 14px !important;
+
+    outline: none !important;
+
+    background: #ffffff !important;
+
+    color: #111827 !important;
+
+    font-family: inherit !important;
+
+    font-size: 15px !important;
+
+    line-height: 1.4 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     TEXT INPUT
+     ======================================================= */
+
+  .student-course-form-group input {
+    height: 46px !important;
+
+    min-height: 46px !important;
+  }
+
+
+  /* =======================================================
+     TEXTAREA
+     ======================================================= */
+
+  .student-course-form-group textarea {
+    min-height: 110px !important;
+
+    height: auto !important;
+
+    resize: vertical !important;
+  }
+
+
+  /* =======================================================
+     INPUT FOCUS
+     ======================================================= */
+
+  .student-course-form-group input:focus,
+  .student-course-form-group textarea:focus {
+    border-color: #6e2ddd !important;
+
+    box-shadow:
+      0 0 0 4px rgba(110, 45, 221, 0.08) !important;
+  }
+
+
+  /* =======================================================
+     FILE INPUT
+     ======================================================= */
+
+  .student-course-form-group input[type="file"] {
+    width: 100% !important;
+
+    height: auto !important;
+
+    min-height: 46px !important;
+
+    padding: 8px 10px !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     PROFILE IMAGE PREVIEW
+     ======================================================= */
+
+  .student-course-profile-preview-box {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 10px !important;
+
+    border: 1px solid #e2e8f0 !important;
+
+    border-radius: 14px !important;
+
+    background: #f8fafc !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  .student-course-profile-preview-box img {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    max-height: 240px !important;
+
+    display: block !important;
+
+    object-fit: cover !important;
+
+    border-radius: 10px !important;
+  }
+
+
+  /* =======================================================
+     REMOVE IMAGE BUTTON
+     ======================================================= */
+
+  .student-course-remove-image-btn {
+    width: 100% !important;
+
+    height: 42px !important;
+
+    min-height: 42px !important;
+
+    margin: 10px 0 0 0 !important;
+
+    padding: 0 14px !important;
+
+    border: none !important;
+
+    border-radius: 10px !important;
+
+    background: #fee2e2 !important;
+
+    color: #dc2626 !important;
+
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+  }
+
+
+  /* =======================================================
+     YOUTUBE PREVIEW
+     ======================================================= */
+
+  .student-youtube-preview-box {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border-radius: 14px !important;
+
+    overflow: hidden !important;
+
+    background: #f1f5f9 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  .student-youtube-preview-image {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    max-height: 240px !important;
+
+    display: block !important;
+
+    object-fit: cover !important;
+  }
+
+
+  /* =======================================================
+     SUBMIT BUTTON
+     ======================================================= */
+
+  .student-course-submit-btn {
+    width: 100% !important;
+
+    min-width: 100% !important;
+    margin-bottom: 0 !important;
+
+
+    height: 50px !important;
+
+    min-height: 50px !important;
+
+    margin: 5px 0 30px 0 !important;
+
+    padding: 0 16px !important;
+
+    border: none !important;
+
+    border-radius: 14px !important;
+
+    background: linear-gradient(
+      135deg,
+      #6e2ddd,
+      #8f4cff
+    ) !important;
+
+    color: #ffffff !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 8px !important;
+
+    font-size: 15px !important;
+
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+
+    flex-shrink: 0 !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  .student-course-submit-btn:disabled {
+    opacity: 0.7 !important;
+
+    cursor: not-allowed !important;
+  }
+
+
+  /* =======================================================
+     MODAL SCROLLBAR
+     ======================================================= */
+
+  .student-course-modal::-webkit-scrollbar {
+    width: 4px !important;
+  }
+
+
+  .student-course-modal::-webkit-scrollbar-thumb {
+    background: rgba(110, 45, 221, 0.4) !important;
+
+    border-radius: 999px !important;
+  }
+
+
+  .student-course-modal::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+
+  /* =======================================================
+     OVERLAY SCROLLBAR
+     ======================================================= */
+
+  .student-course-modal-overlay::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+  .student-courses-navbar {
+    height: 56px;
+
+    min-height: 56px;
+
+    flex-basis: 56px;
+
+    padding: 0 4px;
+  }
+
+
+  .student-courses-logo {
+    font-size: 18px;
+  }
+
+
+  .student-courses-navbar-center {
+    width: 38px;
+
+    min-width: 38px;
+
+    flex-basis: 38px;
+  }
+
+
+  .student-courses-mobile-search-trigger {
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    min-height: 38px;
+  }
+
+
+  .student-courses-navbar-right {
+    gap: 0;
+  }
+
+
+  .student-courses-secondary-btn,
+  .student-courses-notification-btn {
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    min-height: 38px;
+  }
+
+
+  .student-courses-profile-chip {
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    min-height: 38px;
+  }
+
+
+  .student-courses-main {
+    height: calc(100dvh - 56px);
+  }
+
+
+  .student-course-card-body {
+    padding: 9px 10px;
+  }
+
+
+  .student-course-owner-avatar {
+    width: 36px;
+
+    height: 36px;
+
+    min-width: 36px;
+
+    min-height: 36px;
+  }
+
+
+  .student-course-info h3 {
+    font-size: 15px;
+  }
+
+
+  /* -----------------------------------------
+     MODAL - SMALL PHONE
+     ----------------------------------------- */
+
+  .student-course-modal-overlay {
+    width: 100vw !important;
+
+    height: 100dvh !important;
+
+    padding: 0 !important;
+  }
+
+
+  .student-course-modal {
+    width: 100vw !important;
+
+    min-width: 100vw !important;
+
+    height: 100dvh !important;
+
+    min-height: 100dvh !important;
+
+    max-width: 100vw !important;
+
+    max-height: 100dvh !important;
+
+    padding: 0 14px 120px 14px !important;
+
+    border-radius: 0 !important;
+  }
+
+
+  /* NOT STICKY */
+  .student-course-modal-header {
+    position: relative !important;
+
+    top: auto !important;
+
+    min-height: 56px !important;
+
+    margin-bottom: 16px !important;
+
+    padding-top: 8px !important;
+
+    padding-bottom: 10px !important;
+  }
+
+
+  .student-course-modal-close {
+    width: 40px !important;
+
+    height: 40px !important;
+
+    min-width: 40px !important;
+
+    min-height: 40px !important;
+  }
+
+
+  .student-course-modal-header h2 {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .student-course-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+
+    overflow: hidden !important;
+    z-index: 999999 !important;
+  }
+
+  .student-course-modal {
+    position: relative !important;
+
+    width: 100vw !important;
+    max-width: 100vw !important;
+
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+
+    margin: 0 !important;
+
+    padding: 0 16px 20px 16px !important;
+
+    border-radius: 0 !important;
+
+    box-sizing: border-box !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Edit Course Profile header must scroll normally */
+  .student-course-modal-header {
+    position: relative !important;
+
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    margin: 0 0 18px 0 !important;
+    padding: 12px 0 10px 0 !important;
+
+    background: #ffffff !important;
+
+    z-index: 1 !important;
+  }
+
+  .student-course-modal-header h2 {
+    margin: 0 !important;
+  }
+
+  /* X button must NOT be sticky */
+  .student-course-modal-close {
+    position: relative !important;
+
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  .student-course-upload-form {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .student-course-form-group {
+    width: 100% !important;
+  }
+
+  .student-course-submit-btn {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+}
+@media (min-width: 769px) {
+  .student-courses-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+  }
+
+  .student-courses-navbar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 1 !important;
+  }
+
+  .student-courses-main {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .student-courses-mobile-scroll {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+
+
+
+
+.student-course-video-preview {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  object-fit: contain;
+}
+
+.student-youtube-preview-box {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 12px;
+}
+
+.student-youtube-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+
+
+
+.student-course-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.student-course-file-row input[type="file"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-course-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.student-course-remove-btn:hover {
+  background-color: #fecaca;
+  transform: scale(1.08);
+}
+
+.student-course-remove-btn:active {
+  transform: scale(0.95);
+}
+
+.student-course-remove-btn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+
+
+
+.student-course-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.student-course-file-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-course-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.student-course-remove-btn:hover {
+  background: #fecaca;
+  transform: scale(1.08);
+}
+
+.student-course-remove-btn:active {
+  transform: scale(0.95);
+}
+
+.student-course-remove-btn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}

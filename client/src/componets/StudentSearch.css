@@ -1,0 +1,1442 @@
+/* =====================================================
+   STUDENT SEARCH PAGE
+===================================================== */
+
+.student-search-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.student-search-panel {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 18px;
+  padding: 22px 0 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.student-search-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px 18px;
+}
+
+.student-search-heading {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* =====================================================
+   SEARCH + NOTIFICATION ROW
+===================================================== */
+
+.mobile-search-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-search-row .search-box-wrap {
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+
+.mobile-search-row .request-icon-btn {
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   NOTIFICATION BUTTON
+===================================================== */
+
+.request-icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.request-icon-btn:hover {
+  background: #e8eaee;
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   NOTIFICATION BADGE
+===================================================== */
+
+.request-badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff3040;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* =====================================================
+   SEARCH BOX
+===================================================== */
+
+.search-box-wrap {
+  margin: 0 22px 14px;
+  height: 48px;
+  background: #f2f3f5;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.search-box-icon {
+  color: #777777;
+  flex-shrink: 0;
+}
+
+.search-box-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #111111;
+}
+
+.search-box-input::placeholder {
+  color: #8a8a8a;
+}
+
+/* =====================================================
+   CLEAR SEARCH BUTTON
+===================================================== */
+
+.search-clear-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #d6d7db;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   SEARCH RESULTS
+===================================================== */
+
+.search-results-list {
+  padding-bottom: 8px;
+}
+
+.search-state-text {
+  color: #777777;
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 15px;
+}
+
+/* =====================================================
+   USER ROW
+===================================================== */
+
+.search-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  transition: background 0.2s ease;
+}
+
+.search-user-row:hover {
+  background: #fafafa;
+}
+
+.search-user-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.search-user-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ededed;
+  flex-shrink: 0;
+}
+
+.search-user-info {
+  min-width: 0;
+}
+
+.search-user-info h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.search-user-info p {
+  margin: 0 0 2px;
+  font-size: 14px;
+  color: #444444;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-user-info span {
+  font-size: 13px;
+  color: #7b7b7b;
+}
+
+/* =====================================================
+   CONNECT BUTTON
+===================================================== */
+
+.search-follow-btn {
+  border: none;
+  background: #4f5cf0;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s ease;
+}
+
+.search-follow-btn:hover {
+  background: #3f4be0;
+}
+
+/* =====================================================
+   REQUESTED BUTTON
+===================================================== */
+
+.search-requested-btn {
+  border: none;
+  background: #e8ecf5;
+  color: #5f6b7a;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: not-allowed;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   CONNECTED BUTTON
+===================================================== */
+
+.search-connected-btn {
+  border: none;
+  background: #dff5e8;
+  color: #14804a;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s ease;
+}
+
+.search-connected-btn:hover {
+  background: #ccefdc;
+}
+
+/* =====================================================
+   REQUEST DRAWER OVERLAY
+===================================================== */
+
+.request-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 5000;
+}
+
+.request-drawer-overlay.drawer-open {
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+
+/* =====================================================
+   REQUEST DRAWER
+===================================================== */
+
+.request-drawer {
+  position: absolute;
+  top: 0;
+  right: -420px;
+  width: 390px;
+  max-width: 92vw;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+  transition: 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.request-drawer.drawer-open {
+  right: 0;
+}
+
+/* =====================================================
+   DRAWER HEADER
+===================================================== */
+
+.request-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.request-drawer-header h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.request-drawer-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #111111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   DRAWER BODY
+===================================================== */
+
+.request-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawer-state-text {
+  padding: 28px 18px;
+  text-align: center;
+  color: #777777;
+  font-size: 15px;
+}
+
+/* =====================================================
+   REQUEST USER ROW
+===================================================== */
+
+.request-user-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.request-user-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.request-user-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ededed;
+  flex-shrink: 0;
+}
+
+.request-user-info h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.request-user-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #666666;
+}
+
+/* =====================================================
+   REQUEST ACTION BUTTONS
+===================================================== */
+
+.request-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.request-confirm-btn,
+.request-delete-btn {
+  flex: 1;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.request-confirm-btn {
+  background: #4f5cf0;
+  color: #ffffff;
+}
+
+.request-confirm-btn:hover {
+  background: #3f4be0;
+}
+
+.request-delete-btn {
+  background: #efefef;
+  color: #111111;
+}
+
+.request-delete-btn:hover {
+  background: #e4e4e4;
+}
+
+.request-confirm-btn:disabled,
+.request-delete-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+  /* =================================================
+     GLOBAL MOBILE SCROLL FIX
+  ================================================= */
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body {
+    position: static !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* =================================================
+     MAIN SEARCH PAGE
+  ================================================= */
+
+  .student-search-page {
+    width: 100%;
+    min-height: 100vh;
+    height: auto !important;
+    padding: 0;
+    background: #ffffff;
+    display: block;
+    overflow: visible !important;
+  }
+
+  .student-search-panel {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    height: auto !important;
+    padding: 0 0 20px;
+    background: #ffffff;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    overflow: visible !important;
+  }
+
+  /* =================================================
+     TOP BAR
+  ================================================= */
+
+  .student-search-topbar {
+    width: 100%;
+    padding: 18px 16px 12px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hide Search heading on mobile */
+
+  .student-search-heading {
+    display: none;
+  }
+
+  /* =================================================
+     MOBILE SEARCH + BELL
+  ================================================= */
+
+  .mobile-search-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-search-row .search-box-wrap {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    height: 42px;
+    border-radius: 12px;
+    padding: 0 12px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  /* =================================================
+     SEARCH ICON
+  ================================================= */
+
+  .search-box-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  /* =================================================
+     SEARCH INPUT
+  ================================================= */
+
+  .search-box-input {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  /* =================================================
+     CLEAR BUTTON
+  ================================================= */
+
+  .search-clear-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+  }
+
+  /* =================================================
+     MOBILE NOTIFICATION BUTTON
+  ================================================= */
+
+  .mobile-search-row .request-icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+
+  .mobile-search-row .request-icon-btn svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* =================================================
+     MOBILE NOTIFICATION BADGE
+  ================================================= */
+
+  .request-badge {
+    top: -3px;
+    right: -3px;
+    min-width: 14px;
+    height: 14px;
+    font-size: 8px;
+    padding: 0 3px;
+  }
+
+  /* =================================================
+     SEARCH RESULTS
+  ================================================= */
+
+  .search-results-list {
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 20px;
+  }
+
+  .search-state-text {
+    padding: 28px 16px;
+    font-size: 14px;
+  }
+
+  /* =================================================
+     MOBILE USERS
+  ================================================= */
+
+  .search-user-row {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    gap: 10px;
+    box-sizing: border-box;
+  }
+
+  .search-user-main {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  /* =================================================
+     USER IMAGE
+  ================================================= */
+
+  .search-user-avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+  }
+
+  /* =================================================
+     USER INFO
+  ================================================= */
+
+  .search-user-info {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .search-user-info h3 {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .search-user-info p {
+    font-size: 13px;
+  }
+
+  .search-user-info span {
+    font-size: 12px;
+  }
+
+  /* =================================================
+     FOLLOW BUTTON
+  ================================================= */
+
+  .search-follow-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* =================================================
+     REQUESTED / CONNECTED BUTTON
+  ================================================= */
+
+  .search-requested-btn,
+  .search-connected-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* =================================================
+     MOBILE DRAWER
+  ================================================= */
+
+  .request-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .request-drawer.drawer-open {
+    right: 0;
+  }
+
+  /* =================================================
+     DRAWER HEADER
+  ================================================= */
+
+  .request-drawer-header {
+    flex-shrink: 0;
+    padding: 16px;
+  }
+
+  .request-drawer-header h3 {
+    font-size: 20px;
+  }
+
+  .request-drawer-close {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* =================================================
+     DRAWER BODY SCROLL
+  ================================================= */
+
+  .request-drawer-body {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 20px;
+  }
+
+  /* =================================================
+     REQUEST USERS
+  ================================================= */
+
+  .request-user-row {
+    padding: 14px 16px;
+  }
+
+  .request-user-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .request-user-info h4 {
+    font-size: 15px;
+  }
+
+  .request-user-info p {
+    font-size: 12px;
+  }
+
+  /* =================================================
+     REQUEST BUTTONS
+  ================================================= */
+
+  .request-action-buttons {
+    gap: 8px;
+  }
+
+  .request-confirm-btn,
+  .request-delete-btn {
+    height: 40px;
+    font-size: 13px;
+  }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .student-search-topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .mobile-search-row {
+    gap: 7px;
+  }
+
+  .mobile-search-row .search-box-wrap {
+    height: 40px;
+    padding: 0 10px;
+  }
+
+  .mobile-search-row .request-icon-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .search-user-row {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+
+  .search-user-main {
+    gap: 10px;
+  }
+
+  .search-user-avatar {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  .search-user-info h3 {
+    font-size: 15px;
+  }
+
+  .search-user-info p {
+    font-size: 12px;
+  }
+
+  .search-user-info span {
+    font-size: 11px;
+  }
+
+  .search-follow-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .search-requested-btn,
+  .search-connected-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+
+/* =====================================================
+   MOBILE SEARCH HEADER
+   BACK | SEARCH | NOTIFICATION
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .mobile-student-search-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  /* =================================================
+     BACK ARROW
+  ================================================= */
+
+  .mobile-search-back-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f2f3f5;
+    color: #111111;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+  }
+
+  .mobile-search-back-btn:hover {
+    background: #e6e7e9;
+  }
+
+  .mobile-search-back-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* =================================================
+     SEARCH CONTAINER
+  ================================================= */
+
+  .mobile-student-search-header .mobile-search-row {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  /* =================================================
+     SEARCH BOX
+  ================================================= */
+
+  .mobile-student-search-header .search-box-wrap {
+    width: 100%;
+    min-width: 0;
+
+    height: 42px;
+
+    margin: 0;
+    padding: 0 11px;
+
+    background: #f2f3f5;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    box-sizing: border-box;
+  }
+
+  /* =================================================
+     SEARCH ICON
+  ================================================= */
+
+  .mobile-student-search-header .search-box-icon {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+
+    flex-shrink: 0;
+
+    color: #777777;
+  }
+
+  /* =================================================
+     SEARCH INPUT
+  ================================================= */
+
+  .mobile-student-search-header .search-box-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+    color: #111111;
+  }
+
+  /* =================================================
+     CLEAR BUTTON
+  ================================================= */
+
+  .mobile-student-search-header .search-clear-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+
+    padding: 0;
+    margin: 0;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =================================================
+     NOTIFICATION
+  ================================================= */
+
+  .mobile-student-search-header .request-icon-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f2f3f5;
+    color: #111111;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    cursor: pointer;
+  }
+
+  .mobile-student-search-header .request-icon-btn:hover {
+    background: #e6e7e9;
+  }
+
+  .mobile-student-search-header .request-icon-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* =================================================
+     NOTIFICATION BADGE
+  ================================================= */
+
+  .mobile-student-search-header .request-badge {
+    position: absolute;
+
+    top: -3px;
+    right: -3px;
+
+    min-width: 14px;
+    height: 14px;
+
+    padding: 0 3px;
+
+    border-radius: 999px;
+
+    font-size: 8px;
+    line-height: 14px;
+  }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .student-search-topbar {
+    padding: 12px 10px 10px;
+  }
+
+  .mobile-student-search-header {
+    gap: 7px;
+  }
+
+  /* Back */
+
+  .mobile-search-back-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .mobile-search-back-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Search */
+
+  .mobile-student-search-header .search-box-wrap {
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 11px;
+  }
+
+  .mobile-student-search-header .search-box-icon {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+  }
+
+  .mobile-student-search-header .search-box-input {
+    font-size: 13px;
+  }
+
+  /* Notification */
+
+  .mobile-student-search-header .request-icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .mobile-student-search-header .request-icon-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+}
+
+
+
+/* =====================================================
+   LAPTOP / DESKTOP SEARCH HEADER
+   ===================================================== */
+
+@media (min-width: 821px) {
+
+  /* Hide back arrow on laptop */
+  .mobile-search-back-btn {
+    display: none !important;
+  }
+
+  /* Header becomes one horizontal row */
+  .mobile-student-search-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Search bar takes available space */
+  .mobile-student-search-header .mobile-search-row {
+    flex: 1;
+    width: auto;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Remove extra margins from search box */
+  .mobile-student-search-header .search-box-wrap {
+    flex: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Bell stays on the right */
+  .mobile-student-search-header .request-icon-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+
+
+/* MESSAGE BUTTON */
+.search-message-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 112px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #1877f2;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.search-message-btn:hover {
+  background: #0d65d9;
+  transform: translateY(-1px);
+}
+
+.search-message-btn:active {
+  transform: scale(0.97);
+}
+
+.search-message-btn svg {
+  flex-shrink: 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .search-message-btn {
+    min-width: 95px;
+    padding: 9px 12px;
+    font-size: 12px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .search-message-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* SMALL ANDROID SCREENS */
+@media (max-width: 380px) {
+  .search-message-btn {
+    min-width: 85px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+}
+
+
+
+/* ==============================
+   RECENT SEARCHES
+================================ */
+
+.recent-searches-section {
+  width: 100%;
+  padding: 12px 0;
+}
+
+.recent-searches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px 15px;
+}
+
+.recent-searches-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0;
+}
+
+.clear-recent-btn {
+  border: none;
+  background: transparent;
+  color: #405de6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-recent-btn:hover {
+  color: #263fc4;
+}
+
+/* Individual history row */
+
+.recent-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.recent-search-row:hover {
+  background: #f5f5f5;
+}
+
+.recent-search-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.recent-search-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #f1f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #222;
+}
+
+.recent-search-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.recent-search-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-search-info h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-search-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* X remove button */
+
+.remove-recent-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: transparent;
+  color: #777;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.remove-recent-btn:hover {
+  background: #eaeaea;
+  color: #222;
+}
+
+.search-state-text {
+  text-align: center;
+  padding: 25px 10px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .recent-searches-section {
+    padding: 8px 0;
+  }
+
+  .recent-searches-header {
+    padding: 12px 14px;
+  }
+
+  .recent-search-row {
+    padding: 11px 14px;
+  }
+
+  .recent-search-icon,
+  .recent-search-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .recent-search-info h4 {
+    font-size: 14px;
+  }
+
+  .remove-recent-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  .recent-search-row {
+    padding: 9px 10px;
+  }
+
+  .recent-search-main {
+    gap: 10px;
+  }
+
+  .recent-search-info h4 {
+    font-size: 13px;
+  }
+}

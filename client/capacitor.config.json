@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.gronxtiy.app",
+  "appName": "Gronxtiy",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

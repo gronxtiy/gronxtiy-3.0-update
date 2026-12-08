@@ -1,0 +1,2261 @@
+/* =========================================================
+   STUDENT HOME PAGE
+   CLEAN / NON-DUPLICATE CSS
+   MOBILE SCROLL FIX INCLUDED
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+
+/* =========================================================
+   DESKTOP HOME PAGE LAYOUT
+========================================================= */
+
+.homePageLayout {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  padding: 20px 18px 40px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+
+  gap: 16px;
+  align-items: start;
+
+  min-height: 0;
+}
+
+
+/* =========================================================
+   MAIN COLUMN
+========================================================= */
+
+.homeMainColumn {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   HOME CONTAINER
+========================================================= */
+
+.homeContainer {
+  width: 100%;
+  max-width: 860px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  font-family: Arial, sans-serif;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topBar {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.feedTitle {
+  margin: 0;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  color: #1f2937;
+}
+
+.topIcons {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.topIconBtn,
+.savedTop {
+  width: 44px;
+  height: 44px;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  position: relative;
+
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.savedTop span {
+  position: absolute;
+
+  top: -6px;
+  right: -6px;
+
+  min-width: 20px;
+  height: 20px;
+
+  border-radius: 999px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   STATUS SECTION
+========================================================= */
+
+.statusSection {
+  width: 100%;
+
+  margin-top: 0;
+  margin-bottom: 24px;
+
+  padding: 0;
+
+  min-height: 0;
+  height: auto;
+
+  overflow: visible;
+
+  position: relative;
+}
+
+.statusSection.compactStatus {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 10px;
+
+  min-height: 0;
+  height: auto;
+
+  overflow: visible;
+}
+
+.statusSectionTitle {
+  margin: 0 0 14px 4px;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: #111827;
+}
+
+
+/* =========================================================
+   POST CARD
+========================================================= */
+
+.postCard {
+  width: 100%;
+
+  background: #ffffff;
+
+  border: 1px solid #e7ebf3;
+  border-radius: 24px;
+
+  padding: 18px;
+
+  margin: 0 0 22px;
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+
+  min-height: 0;
+  height: auto;
+
+  overflow: visible;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   POST HEADER
+========================================================= */
+
+.postHeader {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.headerLeft {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.profileImage {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.userInfo {
+  min-width: 0;
+}
+
+.userInfo h4 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #111827;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userInfo .time,
+.time {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+
+/* =========================================================
+   PROFILE CLICK
+========================================================= */
+
+.clickableProfile,
+.clickableProfileName {
+  cursor: pointer;
+}
+
+.clickableProfileName:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   POST CONTENT
+========================================================= */
+
+.postContent {
+  width: 100%;
+
+  margin: 0 0 14px;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  color: #374151;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+
+/* =========================================================
+   POST MEDIA
+========================================================= */
+
+.postImage,
+.postVideo {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  height: auto;
+
+  max-height: 520px;
+
+  margin-top: 8px;
+  margin-bottom: 14px;
+
+  border-radius: 20px;
+
+  object-fit: cover;
+
+  background: #000;
+}
+
+
+/* =========================================================
+   GENERAL ICON BUTTONS
+========================================================= */
+
+.iconOnlyBtn,
+.iconBtn {
+  border: none;
+
+  background: transparent;
+
+  color: #4b5563;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconOnlyBtn {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  padding: 6px;
+
+  border-radius: 8px;
+}
+
+.iconOnlyBtn:hover,
+.iconBtn:hover {
+  background: #f3f4f6;
+}
+
+
+/* =========================================================
+   POST ACTIONS
+========================================================= */
+
+.postActions {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 10px;
+}
+
+.leftActions {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.actionWithCount {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  cursor: pointer;
+
+  color: #374151;
+}
+
+.actionWithCount span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.likedIcon {
+  color: #ef4444;
+  fill: #ef4444;
+}
+
+.savedIcon {
+  color: #2563eb;
+  fill: #2563eb;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.actionBtnIcon {
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookmarkBtn {
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionBtnIcon:focus,
+.bookmarkBtn:focus,
+.iconOnlyBtn:focus,
+.actionBtn:focus,
+.replySendBtn:focus {
+  outline: none;
+}
+
+.actionBtnIcon svg,
+.bookmarkBtn svg {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   POST STATS
+========================================================= */
+
+.postStats {
+  width: 100%;
+
+  margin-top: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  color: #4b5563;
+
+  font-size: 14px;
+}
+
+.viewCommentsText {
+  cursor: pointer;
+
+  color: #2563eb;
+
+  font-weight: 600;
+}
+
+.viewCommentsText:hover {
+  color: #1d4ed8;
+}
+
+
+/* =========================================================
+   RIGHT SIDEBAR
+========================================================= */
+
+.rightSidebar {
+  width: 100%;
+
+  height: 100vh;
+
+  position: sticky;
+  top: 0;
+
+  overflow: hidden;
+}
+
+.sidebarSticky {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  overflow-y: auto;
+
+  padding-right: 6px;
+}
+
+.sidebarSticky::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebarSticky::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 10px;
+}
+
+.sidebarSticky::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* =========================================================
+   SIDEBAR CARD
+========================================================= */
+
+.sidebarCard {
+  width: 100%;
+
+  max-height: 500px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7ebf3;
+  border-radius: 22px;
+
+  padding: 20px;
+
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+
+  display: flex;
+  flex-direction: column;
+
+  flex-shrink: 0;
+}
+
+.sidebarCardHeader {
+  position: sticky;
+  top: 0;
+
+  background: #ffffff;
+
+  z-index: 10;
+
+  padding-bottom: 12px;
+
+  margin-bottom: 16px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.sidebarCardHeader h3 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: #1f2937;
+}
+
+
+/* =========================================================
+   REQUEST LIST
+========================================================= */
+
+.requestList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.requestItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.requestUser {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.requestAvatar {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.requestUser h4 {
+  margin: 0 0 3px;
+
+  font-size: 16px;
+
+  color: #111827;
+}
+
+.requestUser p {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #6b7280;
+}
+
+.acceptBtn {
+  border: none;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  padding: 10px 16px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   TRENDING LIST
+========================================================= */
+
+.trendingList {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  overflow-y: auto;
+}
+
+.trendingList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.trendingList::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.trendingList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.trendingItem {
+  padding: 8px 2px;
+
+  border-bottom: 1px solid #eef2f7;
+}
+
+.trendingItem:last-child {
+  border-bottom: none;
+}
+
+.trendingItem h4 {
+  margin: 0 0 4px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #1d4ed8;
+}
+
+.trendingItem p {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #6b7280;
+}
+
+.trendingTag {
+  cursor: pointer;
+
+  color: #0d6efd;
+
+  transition: 0.2s;
+}
+
+.trendingTag:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   COMMENT POPUP
+========================================================= */
+
+.commentPopup,
+.sharePopup {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(15, 23, 42, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 9999;
+
+  animation: fadeInPopup 0.2s ease;
+}
+
+.commentBox,
+.shareBox {
+  width: 100%;
+  max-width: 760px;
+
+  max-height: 88vh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  padding: 22px;
+
+  animation: scaleInPopup 0.2s ease;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================================
+   COMMENT HEADER
+========================================================= */
+
+.commentHeader,
+.shareHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.commentHeader h3,
+.shareHeader h3 {
+  margin: 0;
+
+  font-size: 24px;
+
+  color: #111827;
+}
+
+.commentCountText {
+  width: fit-content;
+
+  font-size: 14px;
+
+  color: #6b7280;
+
+  background: #f3f4f6;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   COMMENT INPUT
+========================================================= */
+
+.commentInputBox {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 18px;
+
+  background: #f9fafb;
+
+  border: 1px solid #e5e7eb;
+
+  padding: 10px;
+
+  border-radius: 16px;
+}
+
+.commentInputBox input {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  padding: 10px 4px;
+
+  font-size: 14px;
+
+  color: #111827;
+}
+
+.commentInputBox button {
+  flex-shrink: 0;
+
+  border: none;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   COMMENT LIST
+========================================================= */
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.commentCard {
+  border: 1px solid #e7ebf3;
+
+  border-radius: 18px;
+
+  padding: 14px;
+
+  background: #f9fbff;
+}
+
+.commentTop {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.commentAvatar {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.commentContentBox {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.commentMeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+.commentMeta h4 {
+  margin: 0;
+
+  font-size: 15px;
+
+  color: #111827;
+}
+
+.commentMeta span {
+  font-size: 13px;
+
+  color: #6b7280;
+}
+
+.commentContentBox p {
+  margin: 8px 0 10px;
+
+  color: #374151;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   COMMENT ACTIONS
+========================================================= */
+
+.commentActionsRow {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.actionBtn {
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  padding: 0;
+}
+
+.actionBtn.liked {
+  color: #ef4444;
+}
+
+
+/* =========================================================
+   REPLY INPUT
+========================================================= */
+
+.replyInputBox {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  margin-bottom: 18px;
+
+  background: #f8fafc;
+
+  padding: 10px;
+
+  border-radius: 14px;
+}
+
+.replyInputBox input {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  border: 1px solid #dbe2ea;
+
+  border-radius: 14px;
+
+  padding: 12px 14px;
+
+  font-size: 14px;
+
+  outline: none;
+
+  background: #ffffff;
+}
+
+.replySendBtn {
+  flex-shrink: 0;
+
+  border: none;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   REPLIES
+========================================================= */
+
+.replyList {
+  margin-top: 10px;
+
+  padding-left: 12px;
+
+  border-left: 2px solid #edf2f7;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.replyCard {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 10px 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7ebf3;
+
+  border-radius: 14px;
+}
+
+.replyAvatar {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.replyContent {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.replyMeta {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 4px;
+}
+
+.replyMeta h5 {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #111827;
+}
+
+.replyMeta span {
+  font-size: 12px;
+
+  color: #6b7280;
+}
+
+.replyContent p {
+  margin: 0;
+
+  color: #374151;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.noComments {
+  text-align: center;
+
+  padding: 24px 10px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   SHARE POPUP
+========================================================= */
+
+.shareBox {
+  max-width: 500px;
+}
+
+.friendsList {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.friendCard {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid #e7ebf3;
+
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.friendCard:hover {
+  background: #f8fafc;
+}
+
+.friendCard img {
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.friendCard span {
+  font-weight: 600;
+
+  color: #1f2937;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shareOptions {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+  margin-top: 10px;
+}
+
+.shareOptions button {
+  border: none;
+
+  background: #f3f4f6;
+
+  color: #111827;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-weight: 600;
+}
+
+.shareOptions button:hover {
+  background: #e5e7eb;
+}
+
+
+/* =========================================================
+   FILTER DROPDOWN
+========================================================= */
+
+.filter-dropdown {
+  position: absolute;
+
+  top: 65px;
+  right: 40px;
+
+  width: 320px;
+
+  background: #ffffff;
+
+  border-radius: 12px;
+
+  padding: 20px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+  z-index: 999;
+}
+
+.filter-dropdown h3 {
+  margin: 0 0 15px;
+}
+
+.filter-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+}
+
+.filter-grid label {
+  font-size: 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+}
+
+.apply-filter-btn {
+  width: 100%;
+
+  margin-top: 20px;
+
+  padding: 10px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   MOBILE HOME WRAPPER
+========================================================= */
+
+.student-mobile-home {
+  display: none;
+}
+
+.mobile-home-content {
+  width: 100%;
+}
+
+
+/* =========================================================
+   DESKTOP / TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .homePageLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .rightSidebar {
+    display: none;
+  }
+
+  .homeContainer {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   MOBILE HOME - SCROLLBAR FIX
+   Scroll content above bottom mobile navbar
+========================================================= */
+
+@media (max-width: 768px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+  }
+
+
+  /* =======================================================
+     HOME PAGE = MAIN MOBILE SCROLL AREA
+  ======================================================= */
+
+  .homePageLayout {
+    width: 100%;
+    max-width: 100%;
+
+    height: calc(100vh - 72px);
+    max-height: calc(100vh - 72px);
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 12px 12px 24px;
+
+    display: block;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #c8c8c8 transparent;
+  }
+
+
+  /* =======================================================
+     CHROME / EDGE SCROLLBAR
+  ======================================================= */
+
+  .homePageLayout::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .homePageLayout::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .homePageLayout::-webkit-scrollbar-thumb {
+    background: #c8c8c8;
+    border-radius: 20px;
+  }
+
+  .homePageLayout::-webkit-scrollbar-thumb:hover {
+    background: #999;
+  }
+
+
+  /* =======================================================
+     MAIN COLUMN
+  ======================================================= */
+
+  .homeMainColumn {
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: visible;
+  }
+
+
+  /* =======================================================
+     HOME CONTAINER
+  ======================================================= */
+
+  .homeContainer {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  /* =======================================================
+     TOP BAR
+  ======================================================= */
+
+  .topBar {
+    width: 100%;
+
+    margin-bottom: 14px;
+  }
+
+  .feedTitle {
+    font-size: 22px;
+  }
+
+
+  /* =======================================================
+     STATUS
+  ======================================================= */
+
+  .statusSection {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    overflow: visible;
+  }
+
+  .statusSectionTitle {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+
+  /* =======================================================
+     POST CARD
+  ======================================================= */
+
+  .postCard {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding: 14px;
+
+    border-radius: 18px;
+
+    overflow: visible;
+  }
+
+
+  /* =======================================================
+     POST MEDIA
+  ======================================================= */
+
+  .postImage,
+  .postVideo {
+    width: 100%;
+    max-width: 100%;
+
+    max-height: none;
+
+    border-radius: 16px;
+  }
+
+
+  /* =======================================================
+     POST HEADER
+  ======================================================= */
+
+  .postHeader {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .headerLeft {
+    gap: 9px;
+  }
+
+  .profileImage {
+    width: 44px;
+    height: 44px;
+  }
+
+  .userInfo h4 {
+    font-size: 15px;
+  }
+
+  .userInfo .time,
+  .time {
+    font-size: 12px;
+  }
+
+
+  /* =======================================================
+     POST CONTENT
+  ======================================================= */
+
+  .postContent {
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+  }
+
+
+  /* =======================================================
+     POST ACTIONS
+  ======================================================= */
+
+  .postActions {
+    margin-top: 8px;
+  }
+
+  .leftActions {
+    gap: 14px;
+  }
+
+  .actionWithCount span {
+    font-size: 13px;
+  }
+
+
+  /* =======================================================
+     SIDEBAR HIDDEN
+  ======================================================= */
+
+  .rightSidebar {
+    display: none !important;
+  }
+
+
+  /* =======================================================
+     MOBILE HOME CONTENT
+  ======================================================= */
+
+  .student-mobile-home {
+    display: block;
+    width: 100%;
+  }
+
+  .mobile-home-content {
+    width: 100%;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   INSTAGRAM STYLE COMMENTS - FINAL OVERRIDE
+   Put this at the VERY END of the CSS file
+========================================================= */
+
+.commentList {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+}
+
+/* =========================================================
+   MAIN COMMENT
+========================================================= */
+
+.commentCard {
+  width: 100% !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+
+  padding: 12px 0 !important;
+  margin: 0 !important;
+
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   COMMENT TOP
+========================================================= */
+
+.commentTop {
+  display: flex !important;
+  align-items: flex-start !important;
+
+  gap: 10px !important;
+
+  width: 100% !important;
+}
+
+/* =========================================================
+   COMMENT AVATAR
+========================================================= */
+
+.commentAvatar {
+  width: 38px !important;
+  height: 38px !important;
+
+  min-width: 38px !important;
+  max-width: 38px !important;
+
+  border-radius: 50% !important;
+
+  object-fit: cover !important;
+
+  flex-shrink: 0 !important;
+
+  background: #f2f2f2 !important;
+}
+
+/* =========================================================
+   COMMENT CONTENT
+========================================================= */
+
+.commentContentBox {
+  flex: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* =========================================================
+   COMMENT USER + TIME
+========================================================= */
+
+.commentMeta {
+  display: flex !important;
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  gap: 8px !important;
+
+  margin: 0 !important;
+}
+
+.commentMeta h4 {
+  margin: 0 !important;
+
+  font-size: 14px !important;
+  line-height: 18px !important;
+
+  font-weight: 700 !important;
+
+  color: #111 !important;
+}
+
+.commentMeta span {
+  margin: 0 !important;
+
+  font-size: 11px !important;
+
+  color: #8b8b8b !important;
+}
+
+/* =========================================================
+   COMMENT TEXT
+========================================================= */
+
+.commentContentBox > p {
+  margin: 3px 0 6px !important;
+
+  font-size: 14px !important;
+
+  line-height: 1.4 !important;
+
+  color: #222 !important;
+
+  word-break: break-word !important;
+}
+
+/* =========================================================
+   COMMENT ACTIONS
+========================================================= */
+
+.commentActionsRow {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 16px !important;
+
+  margin: 5px 0 0 !important;
+}
+
+.commentActionsRow .actionBtn {
+  border: none !important;
+
+  background: transparent !important;
+
+  padding: 0 !important;
+
+  margin: 0 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+
+  gap: 4px !important;
+
+  color: #777 !important;
+
+  font-size: 12px !important;
+
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+.commentActionsRow .actionBtn:hover {
+  color: #111 !important;
+}
+
+.commentActionsRow .actionBtn.liked {
+  color: #ed4956 !important;
+}
+
+/* =========================================================
+   VIEW REPLIES
+========================================================= */
+
+.viewRepliesBtn {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 8px !important;
+
+  margin: 9px 0 0 48px !important;
+
+  padding: 0 !important;
+
+  border: none !important;
+
+  background: transparent !important;
+
+  color: #737373 !important;
+
+  font-size: 12px !important;
+
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+.viewRepliesBtn:hover {
+  color: #222 !important;
+}
+
+/* Small Instagram-style horizontal line */
+
+.viewRepliesLine {
+  display: block !important;
+
+  width: 26px !important;
+  height: 1px !important;
+
+  background: #bdbdbd !important;
+
+  flex-shrink: 0 !important;
+}
+
+/* =========================================================
+   REPLY LIST
+========================================================= */
+
+.replyList {
+  display: flex !important;
+  flex-direction: column !important;
+
+  gap: 12px !important;
+
+  width: calc(100% - 48px) !important;
+
+  margin: 8px 0 0 48px !important;
+
+  padding: 0 !important;
+
+  border: none !important;
+}
+
+/* =========================================================
+   REPLY
+========================================================= */
+
+.replyCard {
+  display: flex !important;
+  align-items: flex-start !important;
+
+  gap: 9px !important;
+
+  width: 100% !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   REPLY AVATAR
+========================================================= */
+
+.replyAvatar {
+  width: 30px !important;
+  height: 30px !important;
+
+  min-width: 30px !important;
+
+  border-radius: 50% !important;
+
+  object-fit: cover !important;
+
+  flex-shrink: 0 !important;
+}
+
+/* =========================================================
+   REPLY CONTENT
+========================================================= */
+
+.replyContent {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+/* =========================================================
+   REPLY META
+========================================================= */
+
+.replyMeta {
+  display: flex !important;
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  gap: 8px !important;
+
+  margin: 0 0 2px !important;
+}
+
+.replyMeta h5 {
+  margin: 0 !important;
+
+  font-size: 13px !important;
+
+  font-weight: 700 !important;
+
+  color: #111 !important;
+}
+
+.replyMeta span {
+  font-size: 10px !important;
+
+  color: #999 !important;
+}
+
+/* =========================================================
+   REPLY TEXT
+========================================================= */
+
+.replyContent > p {
+  margin: 3px 0 4px !important;
+
+  font-size: 13px !important;
+
+  line-height: 1.4 !important;
+
+  color: #333 !important;
+
+  word-break: break-word !important;
+}
+
+/* =========================================================
+   REPLY ACTIONS
+========================================================= */
+
+.replyActions {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 14px !important;
+
+  margin-top: 4px !important;
+}
+
+.replyActionBtn {
+  border: none !important;
+
+  background: transparent !important;
+
+  padding: 0 !important;
+
+  margin: 0 !important;
+
+  color: #777 !important;
+
+  font-size: 11px !important;
+
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+.replyActionBtn:hover {
+  color: #111 !important;
+}
+
+/* =========================================================
+   REPLY INPUT
+========================================================= */
+
+.replyInputBox {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 8px !important;
+
+  width: calc(100% - 48px) !important;
+
+  margin: 10px 0 0 48px !important;
+
+  padding: 0 !important;
+
+  background: transparent !important;
+}
+
+.replyInputBox input {
+  flex: 1 !important;
+
+  min-width: 0 !important;
+
+  height: 36px !important;
+
+  border: 1px solid #ddd !important;
+
+  border-radius: 18px !important;
+
+  padding: 0 13px !important;
+
+  outline: none !important;
+
+  background: #fff !important;
+
+  font-size: 12px !important;
+}
+
+.replyInputBox input:focus {
+  border-color: #aaa !important;
+}
+
+.replySendBtn {
+  height: 34px !important;
+
+  border: none !important;
+
+  border-radius: 17px !important;
+
+  padding: 0 13px !important;
+
+  background: #111827 !important;
+
+  color: #fff !important;
+
+  font-size: 11px !important;
+
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .commentCard {
+    padding: 10px 0 !important;
+  }
+
+  .commentAvatar {
+    width: 34px !important;
+    height: 34px !important;
+
+    min-width: 34px !important;
+  }
+
+  .commentMeta h4 {
+    font-size: 13px !important;
+  }
+
+  .commentMeta span {
+    font-size: 10px !important;
+  }
+
+  .commentContentBox > p {
+    font-size: 13px !important;
+
+    line-height: 1.35 !important;
+  }
+
+  .commentActionsRow {
+    gap: 14px !important;
+  }
+
+  .commentActionsRow .actionBtn {
+    font-size: 11px !important;
+  }
+
+  .viewRepliesBtn {
+    margin-left: 44px !important;
+
+    font-size: 11px !important;
+  }
+
+  .viewRepliesLine {
+    width: 23px !important;
+  }
+
+  .replyList {
+    width: calc(100% - 44px) !important;
+
+    margin-left: 44px !important;
+
+    gap: 10px !important;
+  }
+
+  .replyAvatar {
+    width: 28px !important;
+    height: 28px !important;
+
+    min-width: 28px !important;
+  }
+
+  .replyMeta h5 {
+    font-size: 12px !important;
+  }
+
+  .replyMeta span {
+    font-size: 9px !important;
+  }
+
+  .replyContent > p {
+    font-size: 12px !important;
+  }
+
+  .replyInputBox {
+    width: calc(100% - 44px) !important;
+
+    margin-left: 44px !important;
+  }
+}
+
+
+
+
+.replyActionBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #777;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.replyActionBtn:hover {
+  color: #111;
+}
+
+.replyActionBtn.replyLiked {
+  color: #ed4956;
+}
+
+.replyActionBtn.replyLiked svg {
+  fill: #ed4956;
+}
+
+
+
+.replyActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.replyActionBtn {
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  color: #777;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.replyActionBtn:hover {
+  color: #111;
+}
+
+.replyActionBtn.liked {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+.replyActionBtn span {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.replyActionBtn span {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.replyActionBtn.liked {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+
+
+
+.postMenuWrapper {
+  position: relative;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.postMenuTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.postMenuTrigger:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.postDropdownMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  min-width: 160px;
+  padding: 6px;
+  background: #fff;
+  color: #222;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.postReportOption {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.postReportOption:hover {
+  background: #fef2f2;
+}
+
+
+
+.postVideo {
+  width: 100%;
+  max-height: 600px;
+  display: block;
+  background: #000;
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gronxtiy</string>
+    <string name="title_activity_main">Gronxtiy</string>
+    <string name="package_name">com.gronxtiy.app</string>
+    <string name="custom_url_scheme">com.gronxtiy.app</string>
+</resources>

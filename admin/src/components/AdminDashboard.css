@@ -1,0 +1,269 @@
+
+/* ================= ADMIN DASHBOARD ================= */
+
+.admin-dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #f3e8ff, #ede9fe, #f5f3ff);
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ================= DASHBOARD CARD ================= */
+
+.admin-dashboard-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(88, 28, 135, 0.12);
+  border: 1px solid #eee5fa;
+  box-sizing: border-box;
+}
+
+/* ================= ICON ================= */
+
+.admin-dashboard-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
+  border-radius: 20px;
+  font-size: 38px;
+  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.25);
+}
+
+/* ================= HEADING ================= */
+
+.admin-dashboard-heading {
+  margin: 0 0 25px;
+  text-align: center;
+  font-size: 29px;
+  font-weight: 750;
+  color: #581c87;
+  letter-spacing: -0.5px;
+}
+
+/* ================= SUCCESS MESSAGE ================= */
+
+.admin-dashboard-success {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ================= ERROR MESSAGE ================= */
+
+.admin-dashboard-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ================= ADMIN STATUS ================= */
+
+.admin-dashboard-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  margin: 0 auto 25px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.admin-dashboard-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+/* ================= ADMIN INFORMATION ================= */
+
+.admin-dashboard-info {
+  padding: 20px;
+  background: #faf7ff;
+  border: 1px solid #eee5fa;
+  border-radius: 14px;
+}
+
+.admin-dashboard-info p {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 13px 0;
+  margin: 0;
+  border-bottom: 1px solid #eee5fa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-dashboard-info p:last-child {
+  border-bottom: none;
+}
+
+.admin-dashboard-info strong {
+  color: #581c87;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+
+.admin-dashboard-info span {
+  color: #475569;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ================= EMPTY MESSAGE ================= */
+
+.admin-dashboard-empty {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+/* ================= RETRY BUTTON ================= */
+
+.admin-dashboard-retry {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.admin-dashboard-retry:hover {
+  background: #d97706;
+  transform: translateY(-2px);
+}
+
+/* ================= LOGOUT BUTTON ================= */
+
+.admin-dashboard-logout {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 15px rgba(109, 40, 217, 0.2);
+}
+
+.admin-dashboard-logout:hover {
+  background: linear-gradient(135deg, #7e22ce, #5b21b6);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(109, 40, 217, 0.3);
+}
+
+.admin-dashboard-logout:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ================= LOADING ================= */
+
+.admin-dashboard-loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f3ff;
+  color: #7e22ce;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+  .admin-dashboard-container {
+    padding: 20px 14px;
+  }
+
+  .admin-dashboard-card {
+    padding: 25px 18px;
+    border-radius: 16px;
+  }
+
+  .admin-dashboard-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  .admin-dashboard-heading {
+    font-size: 24px;
+  }
+
+  .admin-dashboard-info {
+    padding: 14px;
+  }
+
+  .admin-dashboard-info p {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .admin-dashboard-info span {
+    text-align: left;
+  }
+
+  .admin-dashboard-logout {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-dashboard-card {
+    padding: 20px 14px;
+  }
+
+  .admin-dashboard-heading {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,109 @@
+
+.walkin-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+.walkin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.walkin-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.walkin-header p {
+  margin: 8px 0 0;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.walkin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.walkin-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.walkin-tab:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+.walkin-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.walkin-content {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .walkin-page {
+    padding: 16px;
+  }
+
+  .walkin-header h1 {
+    font-size: 22px;
+  }
+
+  .walkin-tabs {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .walkin-tab {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .walkin-page {
+    padding: 12px;
+  }
+
+  .walkin-tab {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .walkin-tab svg {
+    width: 17px;
+    height: 17px;
+  }
+}

@@ -1,0 +1,1137 @@
+
+.student-recruiter-messages {
+  display: flex;
+  width: 100%;
+  height: calc(100dvh - 24px);
+  min-height: 480px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e7eaf0;
+  border-radius: 14px;
+  color: #182230;
+  font-family: inherit;
+}
+
+.student-recruiter-messages * {
+  box-sizing: border-box;
+}
+
+.srm-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 340px;
+  min-width: 260px;
+  border-right: 1px solid #e7eaf0;
+  background: #fff;
+  min-height: 0;
+}
+
+.srm-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+}
+
+.srm-sidebar-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.srm-sidebar-header p {
+  margin: 5px 0 0;
+  color: #758196;
+  font-size: 13px;
+}
+
+.srm-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #526078;
+  cursor: pointer;
+}
+
+.srm-icon-button:hover {
+  background: #f0f5ff;
+  color: #2463eb;
+}
+
+.srm-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 14px 14px;
+  padding: 0 12px;
+  height: 42px;
+  border: 1px solid #e5e9f0;
+  border-radius: 9px;
+  color: #8994a7;
+  background: #f8fafc;
+}
+
+.srm-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #182230;
+  font-size: 13px;
+}
+
+.srm-search button {
+  display: flex;
+  border: 0;
+  background: transparent;
+  color: #68758a;
+  cursor: pointer;
+}
+
+.srm-conversation-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.srm-conversation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid #f0f2f6;
+  background: #fff;
+  cursor: pointer;
+}
+
+.srm-conversation:hover {
+  background: #f8faff;
+}
+
+.srm-conversation-active {
+  background: #eef4ff;
+  box-shadow: inset 3px 0 #3168e8;
+}
+
+.srm-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 50%;
+  background: #e8efff;
+  color: #245bce;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.srm-conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.srm-conversation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.srm-conversation-top strong {
+  overflow: hidden;
+  color: #202b3c;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srm-conversation-top time {
+  flex-shrink: 0;
+  color: #8994a7;
+  font-size: 10px;
+}
+
+.srm-company {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.srm-conversation-info p {
+  margin: 7px 0 0;
+  overflow: hidden;
+  color: #8994a7;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srm-chat {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #f9fbff;
+}
+
+.srm-chat-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 75px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e7eaf0;
+  background: #fff;
+}
+
+.srm-chat-header-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.srm-chat-header-info strong {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srm-chat-header-info span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #758196;
+  font-size: 12px;
+}
+
+.srm-menu {
+  position: absolute;
+  z-index: 5;
+  top: 62px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid #e5e9f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px #17233b1a;
+}
+
+.srm-menu button {
+  padding: 11px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+  color: #344054;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.srm-menu button:hover {
+  background: #f1f5ff;
+}
+
+.srm-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.srm-message-row {
+  display: flex;
+  width: 100%;
+}
+
+.srm-message-mine {
+  justify-content: flex-end;
+}
+
+.srm-message-theirs {
+  justify-content: flex-start;
+}
+
+.srm-bubble {
+  max-width: min(75%, 520px);
+  padding: 11px 14px 7px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  color: #283448;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.srm-message-mine .srm-bubble {
+  border-color: #3168e8;
+  border-bottom-right-radius: 4px;
+  background: #3168e8;
+  color: #fff;
+}
+
+.srm-message-theirs .srm-bubble {
+  border-bottom-left-radius: 4px;
+}
+
+.srm-bubble time {
+  display: block;
+  margin-top: 5px;
+  text-align: right;
+  color: #8b98ad;
+  font-size: 10px;
+}
+
+.srm-message-mine .srm-bubble time {
+  color: #dce7ff;
+}
+
+.srm-composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid #e7eaf0;
+  background: #fff;
+}
+
+.srm-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  outline: none;
+  border: 1px solid #e2e7ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #182230;
+  font: inherit;
+  font-size: 14px;
+}
+
+.srm-composer input:focus {
+  border-color: #3168e8;
+}
+
+.srm-composer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  background: #3168e8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.srm-composer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.srm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #8994a7;
+  text-align: center;
+  font-size: 13px;
+}
+
+.srm-empty strong {
+  color: #344054;
+  font-size: 14px;
+}
+
+.srm-chat-empty {
+  flex: 1;
+}
+
+.srm-chat-placeholder {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.srm-placeholder-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: #eaf0ff;
+  color: #3168e8;
+}
+
+.srm-chat-placeholder h2 {
+  margin: 20px 0 7px;
+  font-size: 19px;
+}
+
+.srm-chat-placeholder p {
+  margin: 0;
+  color: #758196;
+  font-size: 13px;
+}
+
+.srm-error,
+.srm-chat-error {
+  margin: 0 14px 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.srm-chat-error {
+  margin: 0;
+  border-radius: 0;
+}
+
+.srm-back-button {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .student-recruiter-messages {
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - 100px);
+    min-height: 380px;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .srm-sidebar {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+    border-right: 0;
+  }
+
+  .srm-chat {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .srm-sidebar-hidden-mobile,
+  .srm-chat-hidden-mobile {
+    display: none;
+  }
+
+  .srm-back-button {
+    display: inline-flex;
+  }
+
+  .srm-chat-header {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .srm-messages {
+    padding: 14px 10px;
+  }
+
+  .srm-bubble {
+    max-width: 88%;
+    font-size: 13px;
+  }
+
+  .srm-composer {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .srm-composer button {
+    padding: 0 12px;
+  }
+
+  .srm-composer button span {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   MESSAGES COMPONENT FULL HEIGHT FIX
+========================================= */
+
+.student-recruiter-messages {
+  display: flex !important;
+  flex-direction: row !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+
+  height: 100% !important;
+  min-height: 0 !important;
+
+  flex: 1 1 auto !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.student-recruiter-messages .srm-sidebar {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+.student-recruiter-messages .srm-chat {
+  display: flex !important;
+  flex-direction: column !important;
+
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.student-recruiter-messages .srm-messages {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+.student-recruiter-messages .srm-composer {
+  flex-shrink: 0 !important;
+}
+
+
+
+
+
+/* ==========================================
+   GRONXTIY - INSTAGRAM STYLE MOBILE MESSAGES
+   MOBILE EDITION ONLY
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+  /* Main messages screen */
+  .student-recruiter-messages {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+
+  /* ==================================
+     INBOX SCREEN
+  ================================== */
+
+  .student-recruiter-messages .srm-sidebar {
+    display: flex !important;
+    flex: 1 1 100% !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    background: #fff !important;
+  }
+
+  .student-recruiter-messages
+  .srm-sidebar.srm-sidebar-hidden-mobile {
+    display: none !important;
+  }
+
+  .srm-sidebar-header {
+    flex-shrink: 0 !important;
+    min-height: 76px !important;
+    padding: 17px 16px 12px !important;
+    gap: 10px !important;
+  }
+
+  .srm-sidebar-header h2 {
+    font-size: 21px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.5px !important;
+    color: #172033 !important;
+  }
+
+  .srm-sidebar-header p {
+    margin-top: 3px !important;
+    font-size: 12px !important;
+    color: #9299a8 !important;
+  }
+
+  .srm-icon-button {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    border-radius: 50% !important;
+    color: #252b36 !important;
+  }
+
+  /* Search bar */
+  .srm-search {
+    flex-shrink: 0 !important;
+    height: 43px !important;
+    margin: 5px 14px 13px !important;
+    padding: 0 13px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: #f2f3f5 !important;
+  }
+
+  .srm-search input {
+    font-size: 14px !important;
+  }
+
+  /* Inbox conversation list */
+  .srm-conversation-list {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .srm-conversation {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 76px !important;
+    padding: 12px 15px !important;
+    gap: 12px !important;
+    border: none !important;
+    background: #fff !important;
+  }
+
+  .srm-conversation:hover,
+  .srm-conversation-active {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .srm-avatar {
+    width: 51px !important;
+    height: 51px !important;
+    min-width: 51px !important;
+    flex: 0 0 51px !important;
+    border-radius: 50% !important;
+    font-size: 19px !important;
+    overflow: hidden !important;
+  }
+
+  .srm-conversation-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .srm-conversation-top strong {
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    color: #171b25 !important;
+  }
+
+  .srm-conversation-top time {
+    font-size: 10px !important;
+    color: #a0a5ae !important;
+  }
+
+  .srm-company {
+    margin-top: 3px !important;
+    font-size: 11px !important;
+    color: #89909c !important;
+  }
+
+  .srm-conversation-info p {
+    margin-top: 4px !important;
+    font-size: 12px !important;
+    color: #858b96 !important;
+  }
+
+  /* ==================================
+     FULL SCREEN CHAT
+  ================================== */
+
+  .student-recruiter-messages .srm-chat {
+    display: flex !important;
+    flex: 1 1 100% !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  /* IMPORTANT: fixes the side-by-side bug */
+  .student-recruiter-messages
+  .srm-chat.srm-chat-hidden-mobile {
+    display: none !important;
+  }
+
+  /* Chat header */
+  .srm-chat-header {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    min-height: 65px !important;
+    padding: 8px 11px !important;
+    gap: 9px !important;
+    background: #fff !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+  }
+
+  .srm-back-button {
+    display: inline-flex !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    height: 35px !important;
+  }
+
+  .srm-chat-header .srm-avatar {
+    width: 39px !important;
+    height: 39px !important;
+    min-width: 39px !important;
+    flex: 0 0 39px !important;
+  }
+
+  .srm-company-logo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+  }
+
+  .srm-chat-header-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+
+  .srm-chat-header-info strong {
+    font-size: 14px !important;
+    font-weight: 650 !important;
+  }
+
+  .srm-chat-header-info span {
+    overflow: hidden !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Chat menu */
+  .srm-menu {
+    top: 58px !important;
+    right: 8px !important;
+    z-index: 20 !important;
+    min-width: 205px !important;
+    border-radius: 13px !important;
+    box-shadow: 0 8px 30px #0002 !important;
+  }
+
+  /* Messages area */
+  .srm-messages {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 15px 11px !important;
+    gap: 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #fff !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .srm-message-row {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .srm-bubble {
+    width: fit-content !important;
+    max-width: 82% !important;
+    padding: 10px 13px 7px !important;
+    border-radius: 19px !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .srm-message-mine .srm-bubble {
+    border-bottom-right-radius: 5px !important;
+    background: #3797f0 !important;
+    border-color: #3797f0 !important;
+    color: #fff !important;
+  }
+
+  .srm-message-theirs .srm-bubble {
+    border-bottom-left-radius: 5px !important;
+    background: #efeff0 !important;
+    border-color: #efeff0 !important;
+    color: #222 !important;
+  }
+
+  .srm-message-text {
+    margin: 0 !important;
+    white-space: pre-wrap !important;
+  }
+
+  .srm-bubble time {
+    font-size: 9px !important;
+    margin-top: 5px !important;
+  }
+
+  /* Media previews */
+  .srm-media-link {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+  }
+
+  .srm-message-image,
+  .srm-message-video {
+    display: block !important;
+    width: 100% !important;
+    max-width: 240px !important;
+    max-height: 320px !important;
+    object-fit: contain !important;
+    border-radius: 12px !important;
+  }
+
+  .srm-message-audio {
+    display: block !important;
+    width: min(230px, 100%) !important;
+    max-width: 100% !important;
+  }
+
+  /* ==================================
+     INSTAGRAM STYLE MESSAGE COMPOSER
+  ================================== */
+
+  .srm-composer {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 9px calc(9px + env(safe-area-inset-bottom)) !important;
+    border-top: 1px solid #f0f0f0 !important;
+    background: #fff !important;
+  }
+
+  .srm-composer input:not([type="file"]) {
+    flex: 1 1 auto !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    padding: 0 13px !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 22px !important;
+    background: #f2f3f5 !important;
+    font-size: 13px !important;
+  }
+
+  .srm-composer input:not([type="file"]):focus {
+    border: none !important;
+  }
+
+  .srm-composer button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    width: 39px !important;
+    min-width: 39px !important;
+    height: 39px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #3797f0 !important;
+  }
+
+  .srm-composer button[type="submit"] {
+    width: 42px !important;
+    min-width: 42px !important;
+    background: #3797f0 !important;
+    color: #fff !important;
+  }
+
+  .srm-composer button span {
+    display: none !important;
+  }
+
+  .srm-composer button:disabled {
+    opacity: 0.45 !important;
+  }
+
+  .srm-recording-status {
+    display: flex !important;
+    flex: 1 !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+  }
+
+  /* Upload progress */
+  .srm-upload-progress {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    background: #fff !important;
+  }
+
+  .srm-progress-track {
+    width: 100% !important;
+  }
+
+  /* Errors and empty screens */
+  .srm-error,
+  .srm-chat-error {
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+  }
+
+  .srm-empty {
+    padding: 25px 15px !important;
+  }
+
+  .srm-chat-placeholder {
+    flex: 1 !important;
+    padding: 20px !important;
+  }
+
+  /* Prevent horizontal scrolling everywhere */
+  .student-recruiter-messages,
+  .student-recruiter-messages * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .student-recruiter-messages {
+    overflow-x: hidden !important;
+  }
+}
+
+
+
+
+/* ================= PDF DOCUMENT MESSAGE ================= */
+
+.srm-document {
+  width: 260px;
+  max-width: 100%;
+  padding: 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.srm-document-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.srm-document-icon {
+  font-size: 30px;
+}
+
+.srm-document-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.srm-document-details strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.srm-document-details small {
+  opacity: 0.7;
+  font-size: 11px;
+}
+
+.srm-document-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.srm-document-actions a {
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+}
+
+
+
+
+
+.srm-call-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 5px 2px;
+}
+
+.srm-call-message-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.12);
+  font-size: 19px;
+}
+
+.srm-call-message-details strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.srm-call-message-details p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+
+
+
+/* Send button */
+.srm-composer .srm-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 100px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.srm-composer .srm-send-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.srm-composer .srm-send-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.srm-composer .srm-send-btn.is-uploading {
+  background: #475569;
+}
+
+/* Cancel upload */
+.srm-upload-progress .srm-cancel-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: white;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.srm-upload-progress .srm-cancel-upload:hover {
+  background: #fee2e2;
+}
+
+/* Spinner */
+.srm-composer .srm-spin {
+  animation: srmSpin 0.8s linear infinite;
+}
+
+@keyframes srmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

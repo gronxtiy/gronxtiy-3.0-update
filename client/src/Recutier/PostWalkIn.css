@@ -1,0 +1,291 @@
+
+.post-walkin-page {
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+.post-walkin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.post-walkin-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 23px;
+}
+
+.post-walkin-heading p {
+  color: #718096;
+  font-size: 14px;
+  margin: 7px 0 0;
+}
+
+.walkin-required-note {
+  color: #718096;
+  font-size: 12px;
+}
+
+.post-walkin-card {
+  background: #fff;
+  border: 1px solid #e7edf5;
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 3px 15px rgba(15, 23, 42, 0.035);
+}
+
+.walkin-form-section {
+  padding-bottom: 28px;
+  margin-bottom: 27px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.walkin-form-section:last-of-type {
+  border-bottom: none;
+}
+
+.walkin-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.walkin-section-title > svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  box-sizing: border-box;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+.walkin-section-title h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 17px;
+}
+
+.walkin-section-title p {
+  margin: 5px 0 0;
+  color: #8490a2;
+  font-size: 12px;
+}
+
+.walkin-logo-upload {
+  margin-bottom: 22px;
+}
+
+.walkin-upload-box {
+  min-height: 135px;
+  max-width: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  color: #64748b;
+  text-align: center;
+}
+
+.walkin-upload-box:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.walkin-upload-box svg {
+  color: #2563eb;
+}
+
+.walkin-upload-box strong {
+  font-size: 14px;
+  color: #334155;
+}
+
+.walkin-upload-box span {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.walkin-upload-box input {
+  display: none;
+}
+
+.walkin-logo-preview {
+  width: 130px;
+  height: 130px;
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px;
+  background: #fff;
+}
+
+.walkin-logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.walkin-logo-preview button {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.walkin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.walkin-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.walkin-form-grid .walkin-form-field {
+  margin-bottom: 0;
+}
+
+.walkin-form-field label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.walkin-form-field label span {
+  color: #ef4444;
+}
+
+.walkin-form-field input,
+.walkin-form-field select,
+.walkin-form-field textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.walkin-form-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.walkin-form-field input:focus,
+.walkin-form-field select:focus,
+.walkin-form-field textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.walkin-form-field input::placeholder,
+.walkin-form-field textarea::placeholder {
+  color: #a0aec0;
+}
+
+.walkin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.walkin-form-actions button {
+  min-height: 45px;
+  padding: 0 23px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.walkin-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.walkin-draft-btn {
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  background: #fff;
+}
+
+.walkin-draft-btn:hover {
+  background: #f1f5f9;
+}
+
+.walkin-publish-btn {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.walkin-publish-btn:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+  .post-walkin-card {
+    padding: 18px;
+  }
+
+  .walkin-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .post-walkin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-walkin-card {
+    padding: 14px;
+  }
+
+  .walkin-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .walkin-form-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,217 @@
+/* ============================= */
+/* 🔥 Main Layout Container */
+/* ============================= */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #1a70c7;
+  
+}
+
+/* ============================= */
+/* 🔥 Sidebar (Desktop) */
+/* ============================= */
+
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  padding: 20px;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo */
+.logo {
+  margin-bottom: 5px;
+  color: #751aff;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.tagline {
+  font-size: 12px;
+  margin-bottom: 25px;
+  color: #6b7280;
+}
+
+/* ============================= */
+/* 🔥 Sidebar Items */
+/* ============================= */
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+  color: #374151;
+}
+
+.sidebar-item:hover {
+  background: #f3f4f6;
+  transform: translateX(3px);
+}
+
+/* Active Item */
+.sidebar-item.active {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.sidebar-item span {
+  font-size: 14px;
+}
+
+/* ============================= */
+/* 🔥 Content Area */
+/* ============================= */
+
+.content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* ============================= */
+/* 🔥 MOBILE VERSION */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  /* Bottom Navigation */
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 75px;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0;
+    border-right: none;
+    border-top: 1px solid #e5e7eb;
+    z-index: 1000;
+  }
+
+  /* Hide logo in mobile */
+  .logo,
+  .tagline {
+    display: none;
+  }
+
+  /* Sidebar items mobile */
+  .sidebar-item {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    margin-bottom: 0;
+    padding: 6px;
+  }
+
+  .sidebar-item span {
+    font-size: 10px;
+  }
+
+  /* Hide some items in mobile */
+  .mobile-hide {
+    display: none;
+  }
+
+  /* 🔥 IMPORTANT FIX: prevent content hidden behind bottom nav */
+  .content {
+    padding: 20px;
+    padding-bottom: 100px; /* More than sidebar height */
+  }
+}
+
+
+
+
+
+.messages-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.message-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: white;
+}
+
+.message-setting input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.message-settings-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+.message-settings-panel {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+}
+
+.message-settings-panel h3 {
+  margin: 0 28px 8px 0;
+}
+
+.settings-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .messages-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .messages-toolbar > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

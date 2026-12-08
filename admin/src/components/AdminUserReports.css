@@ -1,0 +1,470 @@
+.admin-reports-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.admin-reports-page h1 {
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+.admin-reports-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-report-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.admin-report-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.report-status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.report-status.pending {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.report-status.reviewed {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.report-status.action-taken {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-report-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.admin-report-actions button {
+  border: none;
+  background: #fff7ed;
+  color: #c2410c;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+.admin-reports-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px;
+  background: #f5f7fb;
+  box-sizing: border-box;
+  color: #202334;
+}
+
+.admin-reports-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-reports-header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.admin-reports-header p {
+  margin: 7px 0 0;
+  color: #777d8e;
+  font-size: 14px;
+}
+
+.reports-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #ae66f7;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reports-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.reports-summary-card {
+  background: white;
+  border: 1px solid #e9eaf1;
+  border-radius: 13px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reports-summary-card span {
+  color: #777d8e;
+  font-size: 13px;
+}
+
+.reports-summary-card strong {
+  font-size: 25px;
+  color: #25283b;
+}
+
+.reports-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.reports-filter button {
+  border: 1px solid #e1e3eb;
+  background: white;
+  color: #5f6475;
+  padding: 9px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reports-filter button.active {
+  background: #ae66f7;
+  border-color: #ae66f7;
+  color: white;
+}
+
+.admin-reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-report-card {
+  background: white;
+  border: 1px solid #e7e8ef;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 3px 14px rgba(20, 25, 50, 0.04);
+}
+
+.admin-report-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.report-type-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8a43d5;
+}
+
+.report-type-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #292d3e;
+}
+
+.report-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #fff2d7;
+  color: #a66b00;
+}
+
+.report-status.reviewed {
+  background: #e8efff;
+  color: #315db7;
+}
+
+.report-status.action-taken {
+  background: #e3f8eb;
+  color: #168449;
+}
+
+.report-people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 19px 0;
+}
+
+.report-person-section h4,
+.reported-content-section h4 {
+  margin: 0 0 12px;
+  color: #777d8e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.report-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.report-person-avatar,
+.report-person-placeholder {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.report-person-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0e5ff;
+  color: #974de0;
+}
+
+.report-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.report-person-info strong {
+  color: #292d3e;
+  font-size: 14px;
+}
+
+.report-person-info span {
+  color: #777d8e;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-person-info small {
+  color: #974de0;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.reported-content-section {
+  padding: 17px 0;
+  border-top: 1px solid #eeeef3;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.reported-media-preview {
+  width: min(100%, 390px);
+  max-height: 450px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #151515;
+  margin-bottom: 12px;
+}
+
+.reported-media-preview img,
+.reported-media-preview video {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.reported-content-caption {
+  margin: 8px 0;
+  color: #45495a;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reported-content-missing {
+  color: #9b5c20;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reported-content-id {
+  display: block;
+  margin-top: 8px;
+  color: #9296a3;
+  overflow-wrap: anywhere;
+}
+
+.report-details {
+  padding: 17px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-details p {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  color: #666b7c;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.report-details p svg {
+  color: #974de0;
+  flex-shrink: 0;
+}
+
+.report-details strong {
+  color: #343849;
+}
+
+.admin-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #eeeef3;
+}
+
+.admin-report-actions button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-report-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pending-btn {
+  background: #fff1d6;
+  color: #996000;
+}
+
+.reviewed-btn {
+  background: #e8efff;
+  color: #315db7;
+}
+
+.action-taken-btn {
+  background: #e3f8eb;
+  color: #168449;
+}
+
+.admin-reports-loading,
+.reports-empty {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #777d8e;
+  gap: 10px;
+  text-align: center;
+}
+
+.reports-empty h3,
+.reports-empty p {
+  margin: 0;
+}
+
+.report-spin {
+  animation: report-spin 1s linear infinite;
+}
+
+@keyframes report-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 850px) {
+  .reports-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-people-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-reports-page {
+    padding: 16px 12px;
+  }
+
+  .admin-reports-header {
+    align-items: flex-start;
+  }
+
+  .admin-reports-header h1 {
+    font-size: 21px;
+  }
+
+  .reports-refresh-btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .admin-report-card {
+    padding: 15px;
+  }
+
+  .report-type-heading h3 {
+    font-size: 16px;
+  }
+
+  .admin-report-actions button {
+    flex: 1 1 100px;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .reported-media-preview {
+    width: 100%;
+  }
+}
