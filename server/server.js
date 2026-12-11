@@ -79,6 +79,7 @@ const {
   deleteChatObject,
 } = require("./utils/chatR2Multipart");
 
+const INDIA_TIME_ZONE = "Asia/Kolkata";
 
 const app = express();
 const server = http.createServer(app);
@@ -9137,19 +9138,62 @@ app.post(
 );
 
 // ================= GET ALL ACTIVE STATUS =================
-app.get("/api/student/status", authMiddleware, studentOnly, async (req, res) => {
-  try {
-    const statuses = await Status.find({
-      expiresAt: { $gt: new Date() },
-    }).sort({ createdAt: -1 });
 
-    res.json(statuses);
-  } catch (err) {
-    console.error("Fetch status error:", err);
-    res.status(500).json({ message: err.message || "Server error" });
+
+// ================= GET ALL ACTIVE STUDENT STATUSES =================
+app.get(
+  "/api/student/status",
+  authMiddleware,
+  studentOnly,
+  async (req, res) => {
+    try {
+      const statuses = await Status.find({
+        expiresAt: { $gt: new Date() },
+      })
+        .populate("userId", "name avatar profileImage")
+        .sort({ createdAt: -1 });
+
+      const formattedStatuses = statuses.map((status) => {
+        const statusObj = status.toObject();
+        const userProfile = status.userId;
+
+        const profileImage =
+          getMediaPublicUrl(statusObj.profileImage) ||
+          getMediaPublicUrl(userProfile?.avatar) ||
+          userProfile?.profileImage ||
+          "";
+
+        return {
+          ...statusObj,
+
+          // Keep userId as an ID for frontend grouping
+          userId: userProfile?._id || statusObj.userId,
+
+          // Profile picture
+          profileImage,
+          publicImageUrl: profileImage,
+
+          author:
+            statusObj.author ||
+            userProfile?.name ||
+            "Student",
+
+          // Convert status media into public URLs
+          imageUrl: getMediaPublicUrl(statusObj.imageUrl),
+          videoUrl: getMediaPublicUrl(statusObj.videoUrl),
+        };
+      });
+
+      return res.json(formattedStatuses);
+    } catch (err) {
+      console.error("Fetch status error:", err);
+
+      return res.status(500).json({
+        message: err.message || "Server error",
+      });
+    }
   }
-});
-
+);
 
 // ================= GET MY STATUS ONLY =================
 app.get("/api/student/status/me", authMiddleware, studentOnly, async (req, res) => {
