@@ -2348,6 +2348,7 @@ const InterviewInvitationSchema = new mongoose.Schema(
 const InterviewInvitation =
   mongoose.models.InterviewInvitation ||
   mongoose.model("InterviewInvitation", InterviewInvitationSchema);
+  
 
 
 // ================= CALL SESSION SCHEMA =================
@@ -3903,13 +3904,22 @@ app.post(
         ? await Recruiter.findById(req.user.id).select("name company")
         : await UserModel.findById(req.user.id).select("name");
 
-      io.to(
-        `user:${call.receiverRole}:${call.receiverId}`
-      ).emit("recruiter_student_incoming_call", {
-        call,
-        caller: caller?.toObject() || {},
-        conversationId: String(conversation._id),
-      });
+      const receiverRoom = `user:${call.receiverRole}:${call.receiverId}`;
+
+console.log("CALL NOTIFICATION SENDING:", {
+  receiverRoom,
+  receiverId: String(call.receiverId),
+  receiverRole: call.receiverRole,
+  callId: String(call._id),
+});
+
+io.to(receiverRoom).emit("recruiter_student_incoming_call", {
+  call,
+  caller: caller?.toObject() || {},
+  conversationId: String(conversation._id),
+});
+
+console.log("CALL NOTIFICATION EMITTED:", receiverRoom);
 
 
 
@@ -4027,44 +4037,6 @@ setTimeout(async () => {
   }
 }, 30 * 1000);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       return res.status(201).json({
         success: true,
         call,
@@ -4082,40 +4054,59 @@ setTimeout(async () => {
 
 // ================= ACCEPT CALL =================
 
+// ================= ACCEPT CALL =================
+
 app.post(
   "/api/recruiter-student-chat/call/:callId/accept",
   authMiddleware,
   async (req, res) => {
     try {
-      const call = await getCallForUser(
+      const existingCall = await getCallForUser(
         req.params.callId,
         req.user
       );
 
-      if (!call || String(call.receiverId) !== String(req.user.id) ||
-          call.receiverRole !== req.user.role) {
+      if (
+        !existingCall ||
+        String(existingCall.receiverId) !== String(req.user.id) ||
+        existingCall.receiverRole !== req.user.role
+      ) {
         return res.status(403).json({
           message: "You cannot accept this call.",
         });
       }
 
-      if (call.status !== "ringing") {
+      // Atomic update: the call must still be ringing.
+      const call = await CallSession.findOneAndUpdate(
+        {
+          _id: existingCall._id,
+          receiverId: req.user.id,
+          receiverRole: req.user.role,
+          status: "ringing",
+        },
+        {
+          $set: {
+            status: "accepted",
+            acceptedAt: new Date(),
+          },
+        },
+        { new: true }
+      );
+
+      if (!call) {
         return res.status(400).json({
           message: "This call is no longer ringing.",
         });
       }
 
-      call.status = "accepted";
-      call.acceptedAt = new Date();
+      const callerRoom = `user:${call.callerRole}:${call.callerId}`;
 
-      await call.save();
-
-      const callerRoom =
-        `user:${call.callerRole}:${call.callerId}`;
-
-      io.to(callerRoom).emit("recruiter_student_call_accepted", {
-        callId: String(call._id),
-      });
+      io.to(callerRoom).emit(
+        "recruiter_student_call_accepted",
+        {
+          callId: String(call._id),
+        }
+      );
 
       return res.json({
         success: true,
@@ -4151,26 +4142,36 @@ app.post(
         });
       }
 
-      if (call.status !== "ringing") {
-        return res.status(400).json({
-          message: "This call is no longer ringing.",
-        });
-      }
+const rejectedCall = await CallSession.findOneAndUpdate(
+  {
+    _id: call._id,
+    receiverId: req.user.id,
+    receiverRole: req.user.role,
+    status: "ringing",
+  },
+  {
+    $set: {
+      status: "rejected",
+      endedAt: new Date(),
+    },
+  },
+  { new: true }
+);
 
-      call.status = "rejected";
-      call.endedAt = new Date();
+if (!rejectedCall) {
+  return res.status(400).json({
+    message: "This call is no longer ringing.",
+  });
+}
+io.to(`user:${rejectedCall.callerRole}:${rejectedCall.callerId}`).emit(
+  "recruiter_student_call_rejected",
+  { callId: String(rejectedCall._id) }
+);
 
-      await call.save();
-
-      io.to(`user:${call.callerRole}:${call.callerId}`).emit(
-        "recruiter_student_call_rejected",
-        { callId: String(call._id) }
-      );
-
-      return res.json({
-        success: true,
-        call,
-      });
+return res.json({
+  success: true,
+  call: rejectedCall,
+});
     } catch (err) {
       console.error("Reject call:", err);
 
@@ -4223,23 +4224,20 @@ app.post(
 
       await call.save();
 
-      const otherId =
-        String(call.callerId) === String(req.user.id)
-          ? call.receiverId
-          : call.callerId;
 
-      const otherRole =
-        String(call.callerId) === String(req.user.id)
-          ? call.receiverRole
-          : call.callerRole;
+const callerRoom =
+  `user:${call.callerRole}:${call.callerId}`;
 
-      io.to(`user:${otherRole}:${otherId}`).emit(
-        "recruiter_student_call_ended",
-        {
-          callId: String(call._id),
-          duration: call.duration,
-        }
-      );
+const receiverRoom =
+  `user:${call.receiverRole}:${call.receiverId}`;
+
+// Notify both participants, including other active sessions.
+io.to(callerRoom)
+  .to(receiverRoom)
+  .emit("recruiter_student_call_ended", {
+    callId: String(call._id),
+    duration: call.duration,
+  });
 
       return res.json({
         success: true,
@@ -4254,143 +4252,6 @@ app.post(
     }
   }
 );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
