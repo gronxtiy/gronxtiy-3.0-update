@@ -1719,11 +1719,32 @@ useEffect(() => {
     setCallModal((prev) => ({ ...prev, open: false }));
   };
 
+
+
+
+  // CALL MISSED (STUDENT DID NOT ANSWER)
+const handleCallMissed = (payload) => {
+  const callId = String(payload?.callId || "");
+
+  if (callId !== activeCallIdRef.current) return;
+
+  console.log("Recruiter call missed:", callId);
+
+  cleanupCall();
+
+  setCallModal((prev) => ({
+    ...prev,
+    open: false,
+    status: "Call missed",
+  }));
+};
+
   socket.on("recruiter_student_call_accepted", handleCallAccepted);
   socket.on("recruiter_student_call_answer", handleCallAnswer);
   socket.on("recruiter_student_ice_candidate", handleIceCandidate);
   socket.on("recruiter_student_call_rejected", handleCallRejected);
   socket.on("recruiter_student_call_ended", handleCallEnded);
+  socket.on("recruiter_student_call_missed", handleCallMissed);
 
   return () => {
     socket.off("recruiter_student_call_accepted", handleCallAccepted);
@@ -1731,6 +1752,7 @@ useEffect(() => {
     socket.off("recruiter_student_ice_candidate", handleIceCandidate);
     socket.off("recruiter_student_call_rejected", handleCallRejected);
     socket.off("recruiter_student_call_ended", handleCallEnded);
+    socket.off("recruiter_student_call_missed", handleCallMissed);
   };
 }, [callModal.type, createPeerConnection, cleanupCall]);
 
