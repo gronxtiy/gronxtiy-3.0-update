@@ -551,6 +551,31 @@ export default function StudentRecruiterMessages({
     [cleanupCall],
   );
 
+
+
+
+
+
+
+  // ================= CALL MISSED EVENT =================
+
+const handleRecruiterCallMissed = useCallback(
+  (payload) => {
+    const eventCallId = getCallId(payload);
+
+    if (!eventCallId || eventCallId !== String(callIdRef.current || "")) {
+      return;
+    }
+
+    cleanupCall();
+    setError("You missed a call from the recruiter.");
+  },
+  [cleanupCall],
+);
+
+
+
+
   // ================= SELECTED CONVERSATION REF =================
 
   useEffect(() => {
@@ -715,10 +740,25 @@ export default function StudentRecruiterMessages({
 
     // Recruiter-student call events.
     // Recruiter-student call events.
-    socket.on("recruiter_student_incoming_call", (payload) => {
-      console.log("STUDENT RECEIVED INCOMING CALL:", payload);
-      handleRecruiterIncomingCall(payload);
-    });
+const handleIncomingCallEvent = (payload) => {
+  console.log("STUDENT RECEIVED INCOMING CALL:", payload);
+  handleRecruiterIncomingCall(payload);
+};
+
+socket.on(
+  "recruiter_student_incoming_call",
+  handleIncomingCallEvent
+);
+
+socket.on("connect_error", (error) => {
+  console.error("STUDENT SOCKET CONNECTION ERROR:", error.message);
+});
+
+socket.on("disconnect", (reason) => {
+  console.log("STUDENT SOCKET DISCONNECTED:", reason);
+});
+
+
     socket.on("recruiter_student_call_offer", handleRecruiterCallOffer);
 
     socket.on("recruiter_student_ice_candidate", handleRecruiterIceCandidate);
@@ -726,6 +766,7 @@ export default function StudentRecruiterMessages({
     socket.on("recruiter_student_call_rejected", handleRecruiterCallRejected);
 
     socket.on("recruiter_student_call_ended", handleRecruiterCallEnded);
+    socket.on("recruiter_student_call_missed", handleRecruiterCallMissed);
 
     return () => {
       socket.off("connect", handleConnect);
@@ -742,9 +783,9 @@ export default function StudentRecruiterMessages({
       );
 
       socket.off(
-        "recruiter_student_incoming_call",
-        handleRecruiterIncomingCall,
-      );
+  "recruiter_student_incoming_call",
+  handleIncomingCallEvent
+);
 
       socket.off("recruiter_student_call_offer", handleRecruiterCallOffer);
 
@@ -758,8 +799,7 @@ export default function StudentRecruiterMessages({
         handleRecruiterCallRejected,
       );
 
-      socket.off("recruiter_student_call_ended", handleRecruiterCallEnded);
-
+socket.off("recruiter_student_call_missed", handleRecruiterCallMissed);
       socket.disconnect();
       socketRef.current = null;
     };
@@ -771,6 +811,7 @@ export default function StudentRecruiterMessages({
     handleRecruiterIceCandidate,
     handleRecruiterCallRejected,
     handleRecruiterCallEnded,
+    handleRecruiterCallMissed,
   ]);
 
   // ================= ATTACH CALL MEDIA ELEMENTS =================
@@ -925,7 +966,7 @@ export default function StudentRecruiterMessages({
   // ================= SEND TEXT MESSAGE =================
 
   const sendMessage = async (event) => {
-    event.preventDefault();
+    event?.preventDefault();
 
     const cleanText = draft.trim();
 
@@ -1852,7 +1893,7 @@ export default function StudentRecruiterMessages({
               </div>
             )}
 
-            <form className="srm-composer" onSubmit={sendMessage}>
+            <div className="srm-composer">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -1925,12 +1966,10 @@ export default function StudentRecruiterMessages({
                   </button>
 
                   {/* Message composer */}
-                  <form className="srm-composer" onSubmit={sendMessage}>
-                    {/* Keep your existing file input, attachment button,
-      message input and microphone button here. */}
 
                     <button
-                      type="submit"
+                      type="button"
+onClick={sendMessage}
                       className={`srm-send-btn ${uploading ? "is-uploading" : ""}`}
                       disabled={!draft.trim() || sending || uploading}
                       aria-label={uploading ? "Uploading" : "Send message"}
@@ -1952,10 +1991,15 @@ export default function StudentRecruiterMessages({
                         </>
                       )}
                     </button>
-                  </form>
+                  
+
+
+
+
+
                 </>
               )}
-            </form>
+            </div>
           </>
         ) : (
           <div className="srm-chat-placeholder">
