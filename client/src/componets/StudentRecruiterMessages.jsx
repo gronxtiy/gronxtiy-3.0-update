@@ -1,10 +1,4 @@
-
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
 import {
@@ -30,9 +24,7 @@ const DEFAULT_PART_SIZE = 10 * 1024 * 1024;
 
 function getToken() {
   return (
-    localStorage.getItem("token") ||
-    localStorage.getItem("authToken") ||
-    ""
+    localStorage.getItem("token") || localStorage.getItem("authToken") || ""
   );
 }
 
@@ -85,10 +77,7 @@ function getRecruiterCompany(conversation) {
   const recruiter = getRecruiter(conversation);
 
   return (
-    recruiter?.companyName ||
-    recruiter?.company ||
-    recruiter?.name ||
-    "Company"
+    recruiter?.companyName || recruiter?.company || recruiter?.name || "Company"
   );
 }
 
@@ -142,7 +131,9 @@ function getMediaType(file) {
 }
 
 function getAudioExtension(type) {
-  const mime = String(type || "").split(";")[0].toLowerCase();
+  const mime = String(type || "")
+    .split(";")[0]
+    .toLowerCase();
 
   const extensions = {
     "audio/webm": "webm",
@@ -162,10 +153,10 @@ function getAudioExtension(type) {
 function getCallId(payload) {
   return String(
     payload?.callId ||
-    payload?.call?._id ||
-    payload?.call?.id ||
-    payload?._id ||
-    ""
+      payload?.call?._id ||
+      payload?.call?.id ||
+      payload?._id ||
+      "",
   );
 }
 
@@ -218,9 +209,7 @@ export default function StudentRecruiterMessages({
     return axios.create({
       baseURL: API_BASE,
       withCredentials: true,
-      headers: token
-        ? { Authorization: `Bearer ${token}` }
-        : {},
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   }, [token]);
 
@@ -296,13 +285,10 @@ export default function StudentRecruiterMessages({
 
     pc.onicecandidate = (event) => {
       if (event.candidate) {
-        socketRef.current?.emit(
-          "recruiter_student_ice_candidate",
-          {
-            callId,
-            data: event.candidate,
-          }
-        );
+        socketRef.current?.emit("recruiter_student_ice_candidate", {
+          callId,
+          data: event.candidate,
+        });
       }
     };
 
@@ -319,10 +305,7 @@ export default function StudentRecruiterMessages({
     };
 
     pc.onconnectionstatechange = () => {
-      console.log(
-        "Recruiter-student WebRTC:",
-        pc.connectionState
-      );
+      console.log("Recruiter-student WebRTC:", pc.connectionState);
 
       if (
         pc.connectionState === "failed" ||
@@ -341,8 +324,8 @@ export default function StudentRecruiterMessages({
 
   const handleRecruiterIncomingCall = useCallback((payload) => {
     const call = payload?.call;
-    
- console.log("CALL ID CHECK:", call?._id, call?.id);
+
+    console.log("CALL ID CHECK:", call?._id, call?.id);
     const callId = String(call?._id || call?.id || "");
 
     if (!callId) {
@@ -360,11 +343,10 @@ export default function StudentRecruiterMessages({
     const callType = call?.callType === "video" ? "video" : "audio";
     callTypeRef.current = callType;
 
-
     console.log("OPENING RECRUITER CALL MODAL", {
-  callId,
-  callType,
-});
+      callId,
+      callType,
+    });
 
     setCallModal({
       open: true,
@@ -419,18 +401,14 @@ export default function StudentRecruiterMessages({
         localStream: stream,
       }));
 
-      await api().post(
-        `/api/recruiter-student-chat/call/${callId}/accept`
-      );
+      await api().post(`/api/recruiter-student-chat/call/${callId}/accept`);
     } catch (err) {
       console.error("Accept recruiter call:", err);
 
       setError(getErrorMessage(err));
 
       try {
-        await api().post(
-          `/api/recruiter-student-chat/call/${callId}/end`
-        );
+        await api().post(`/api/recruiter-student-chat/call/${callId}/end`);
       } catch (endError) {
         console.error("Could not end failed call:", endError);
       }
@@ -456,14 +434,10 @@ export default function StudentRecruiterMessages({
 
       const pc = peerRef.current;
 
-      await pc.setRemoteDescription(
-        new RTCSessionDescription(payload.data)
-      );
+      await pc.setRemoteDescription(new RTCSessionDescription(payload.data));
 
       for (const candidate of pendingIceCandidatesRef.current) {
-        await pc.addIceCandidate(
-          new RTCIceCandidate(candidate)
-        );
+        await pc.addIceCandidate(new RTCIceCandidate(candidate));
       }
 
       pendingIceCandidatesRef.current = [];
@@ -472,13 +446,10 @@ export default function StudentRecruiterMessages({
 
       await pc.setLocalDescription(answer);
 
-      socketRef.current?.emit(
-        "recruiter_student_call_answer",
-        {
-          callId,
-          data: answer,
-        }
-      );
+      socketRef.current?.emit("recruiter_student_call_answer", {
+        callId,
+        data: answer,
+      });
 
       setCallModal((previous) => ({
         ...previous,
@@ -511,9 +482,7 @@ export default function StudentRecruiterMessages({
         return;
       }
 
-      await pc.addIceCandidate(
-        new RTCIceCandidate(payload.data)
-      );
+      await pc.addIceCandidate(new RTCIceCandidate(payload.data));
     } catch (err) {
       console.error("Recruiter ICE candidate error:", err);
     }
@@ -526,9 +495,7 @@ export default function StudentRecruiterMessages({
 
     try {
       if (callId) {
-        await api().post(
-          `/api/recruiter-student-chat/call/${callId}/reject`
-        );
+        await api().post(`/api/recruiter-student-chat/call/${callId}/reject`);
       }
     } catch (err) {
       console.error("Reject recruiter call:", err);
@@ -544,9 +511,7 @@ export default function StudentRecruiterMessages({
 
     try {
       if (callId) {
-        await api().post(
-          `/api/recruiter-student-chat/call/${callId}/end`
-        );
+        await api().post(`/api/recruiter-student-chat/call/${callId}/end`);
       }
     } catch (err) {
       console.error("End recruiter call:", err);
@@ -557,34 +522,34 @@ export default function StudentRecruiterMessages({
 
   // ================= CALL ENDED EVENT =================
 
-  const handleRecruiterCallEnded = useCallback((payload) => {
-    const eventCallId = getCallId(payload);
+  const handleRecruiterCallEnded = useCallback(
+    (payload) => {
+      const eventCallId = getCallId(payload);
 
-    if (
-      !eventCallId ||
-      eventCallId !== String(callIdRef.current || "")
-    ) {
-      return;
-    }
+      if (!eventCallId || eventCallId !== String(callIdRef.current || "")) {
+        return;
+      }
 
-    cleanupCall();
-  }, [cleanupCall]);
+      cleanupCall();
+    },
+    [cleanupCall],
+  );
 
   // ================= CALL REJECTED EVENT =================
 
-  const handleRecruiterCallRejected = useCallback((payload) => {
-    const eventCallId = getCallId(payload);
+  const handleRecruiterCallRejected = useCallback(
+    (payload) => {
+      const eventCallId = getCallId(payload);
 
-    if (
-      !eventCallId ||
-      eventCallId !== String(callIdRef.current || "")
-    ) {
-      return;
-    }
+      if (!eventCallId || eventCallId !== String(callIdRef.current || "")) {
+        return;
+      }
 
-    cleanupCall();
-    setError("The recruiter rejected the call.");
-  }, [cleanupCall]);
+      cleanupCall();
+      setError("The recruiter rejected the call.");
+    },
+    [cleanupCall],
+  );
 
   // ================= SELECTED CONVERSATION REF =================
 
@@ -599,7 +564,7 @@ export default function StudentRecruiterMessages({
       setError("");
 
       const response = await api().get(
-        "/api/recruiter-student-chat/conversations"
+        "/api/recruiter-student-chat/conversations",
       );
 
       const data = Array.isArray(response.data)
@@ -612,10 +577,8 @@ export default function StudentRecruiterMessages({
         if (!current?._id) return current;
 
         return (
-          data.find(
-            (item) =>
-              String(item._id) === String(current._id)
-          ) || current
+          data.find((item) => String(item._id) === String(current._id)) ||
+          current
         );
       });
 
@@ -640,17 +603,14 @@ export default function StudentRecruiterMessages({
         setError("");
 
         const response = await api().get(
-          `/api/recruiter-student-chat/${conversationId}/messages`
+          `/api/recruiter-student-chat/${conversationId}/messages`,
         );
 
         const data = Array.isArray(response.data)
           ? response.data
           : response.data?.messages || [];
 
-        if (
-          String(selectedIdRef.current) ===
-          String(conversationId)
-        ) {
+        if (String(selectedIdRef.current) === String(conversationId)) {
           setMessages(data);
         }
       } catch (err) {
@@ -661,7 +621,7 @@ export default function StudentRecruiterMessages({
         setLoadingMessages(false);
       }
     },
-    [api]
+    [api],
   );
 
   useEffect(() => {
@@ -694,28 +654,20 @@ export default function StudentRecruiterMessages({
     const handleNewMessage = (incoming) => {
       const conversationId = String(
         incoming?.conversationId ||
-        incoming?.message?.conversationId ||
-        incoming?.chatMessage?.conversationId ||
-        ""
+          incoming?.message?.conversationId ||
+          incoming?.chatMessage?.conversationId ||
+          "",
       );
 
-      const newMessage =
-        incoming?.chatMessage ||
-        incoming?.message ||
-        incoming;
+      const newMessage = incoming?.chatMessage || incoming?.message || incoming;
 
-      if (
-        conversationId &&
-        conversationId === String(selectedIdRef.current)
-      ) {
+      if (conversationId && conversationId === String(selectedIdRef.current)) {
         setMessages((previous) => {
           const newId = newMessage?._id;
 
           if (
             newId &&
-            previous.some(
-              (item) => String(item._id) === String(newId)
-            )
+            previous.some((item) => String(item._id) === String(newId))
           ) {
             return previous;
           }
@@ -732,14 +684,9 @@ export default function StudentRecruiterMessages({
     };
 
     const handleChatCleared = (payload) => {
-      const conversationId = String(
-        payload?.conversationId || ""
-      );
+      const conversationId = String(payload?.conversationId || "");
 
-      if (
-        conversationId &&
-        conversationId === String(selectedIdRef.current)
-      ) {
+      if (conversationId && conversationId === String(selectedIdRef.current)) {
         setMessages([]);
       }
 
@@ -753,104 +700,65 @@ export default function StudentRecruiterMessages({
     };
 
     const handleConversationError = (result) => {
-      setError(
-        result?.message || "Could not join this conversation."
-      );
+      setError(result?.message || "Could not join this conversation.");
     };
 
     socket.on("connect", handleConnect);
     socket.on("recruiter_student_new_message", handleNewMessage);
     socket.on(
       "recruiter_student_conversation_updated",
-      handleConversationUpdated
+      handleConversationUpdated,
     );
     socket.on("recruiter_student_chat_cleared", handleChatCleared);
     socket.on("recruiter_student_room_joined", handleRoomJoined);
-    socket.on(
-      "recruiter_student_conversation_error",
-      handleConversationError
-    );
-
-
-
-
-
-
-
-
-
-
-
-
-
+    socket.on("recruiter_student_conversation_error", handleConversationError);
 
     // Recruiter-student call events.
-// Recruiter-student call events.
-socket.on(
-  "recruiter_student_incoming_call",
-  (payload) => {
-    console.log("STUDENT RECEIVED INCOMING CALL:", payload);
-    handleRecruiterIncomingCall(payload);
-  }
-);
-    socket.on(
-      "recruiter_student_call_offer",
-      handleRecruiterCallOffer
-    );
+    // Recruiter-student call events.
+    socket.on("recruiter_student_incoming_call", (payload) => {
+      console.log("STUDENT RECEIVED INCOMING CALL:", payload);
+      handleRecruiterIncomingCall(payload);
+    });
+    socket.on("recruiter_student_call_offer", handleRecruiterCallOffer);
 
-    socket.on(
-      "recruiter_student_ice_candidate",
-      handleRecruiterIceCandidate
-    );
+    socket.on("recruiter_student_ice_candidate", handleRecruiterIceCandidate);
 
-    socket.on(
-      "recruiter_student_call_rejected",
-      handleRecruiterCallRejected
-    );
+    socket.on("recruiter_student_call_rejected", handleRecruiterCallRejected);
 
-    socket.on(
-      "recruiter_student_call_ended",
-      handleRecruiterCallEnded
-    );
+    socket.on("recruiter_student_call_ended", handleRecruiterCallEnded);
 
     return () => {
       socket.off("connect", handleConnect);
       socket.off("recruiter_student_new_message", handleNewMessage);
       socket.off(
         "recruiter_student_conversation_updated",
-        handleConversationUpdated
+        handleConversationUpdated,
       );
       socket.off("recruiter_student_chat_cleared", handleChatCleared);
       socket.off("recruiter_student_room_joined", handleRoomJoined);
       socket.off(
         "recruiter_student_conversation_error",
-        handleConversationError
+        handleConversationError,
       );
 
       socket.off(
         "recruiter_student_incoming_call",
-        handleRecruiterIncomingCall
+        handleRecruiterIncomingCall,
       );
 
-      socket.off(
-        "recruiter_student_call_offer",
-        handleRecruiterCallOffer
-      );
+      socket.off("recruiter_student_call_offer", handleRecruiterCallOffer);
 
       socket.off(
         "recruiter_student_ice_candidate",
-        handleRecruiterIceCandidate
+        handleRecruiterIceCandidate,
       );
 
       socket.off(
         "recruiter_student_call_rejected",
-        handleRecruiterCallRejected
+        handleRecruiterCallRejected,
       );
 
-      socket.off(
-        "recruiter_student_call_ended",
-        handleRecruiterCallEnded
-      );
+      socket.off("recruiter_student_call_ended", handleRecruiterCallEnded);
 
       socket.disconnect();
       socketRef.current = null;
@@ -882,11 +790,7 @@ socket.on(
       remoteVideoRef.current.srcObject = callModal.remoteStream;
       remoteVideoRef.current.play().catch(() => {});
     }
-  }, [
-    callModal.localStream,
-    callModal.remoteStream,
-    callModal.open,
-  ]);
+  }, [callModal.localStream, callModal.remoteStream, callModal.open]);
 
   // ================= CALL UNMOUNT CLEANUP =================
 
@@ -921,10 +825,9 @@ socket.on(
     }
 
     if (socketRef.current?.connected) {
-      socketRef.current.emit(
-        "join_recruiter_student_conversation",
-        { conversationId }
-      );
+      socketRef.current.emit("join_recruiter_student_conversation", {
+        conversationId,
+      });
     }
 
     loadMessages(conversationId);
@@ -961,25 +864,20 @@ socket.on(
     try {
       setError("");
 
-      const response = await api().post(
-        "/api/recruiter-student-chat/create",
-        { recruiterId }
-      );
+      const response = await api().post("/api/recruiter-student-chat/create", {
+        recruiterId,
+      });
 
-      const conversation =
-        response.data?.conversation || response.data;
+      const conversation = response.data?.conversation || response.data;
 
       if (!conversation?._id) {
-        throw new Error(
-          "The server did not return a conversation."
-        );
+        throw new Error("The server did not return a conversation.");
       }
 
       const updated = await loadConversations();
 
       const found = updated.find(
-        (item) =>
-          String(item._id) === String(conversation._id)
+        (item) => String(item._id) === String(conversation._id),
       );
 
       openConversation(found || conversation);
@@ -995,10 +893,7 @@ socket.on(
     const existing = conversations.find((conversation) => {
       const recruiter = getRecruiter(conversation);
 
-      return (
-        String(recruiter?._id || recruiter) ===
-        String(initialRecruiterId)
-      );
+      return String(recruiter?._id || recruiter) === String(initialRecruiterId);
     });
 
     if (existing) {
@@ -1023,8 +918,7 @@ socket.on(
       message?.senderRole === "student" ||
       (message?.senderRole !== "recruiter" &&
         senderId &&
-        String(senderId) ===
-          String(localStorage.getItem("userId") || ""))
+        String(senderId) === String(localStorage.getItem("userId") || ""))
     );
   };
 
@@ -1035,12 +929,7 @@ socket.on(
 
     const cleanText = draft.trim();
 
-    if (
-      !cleanText ||
-      !selectedConversation?._id ||
-      sending ||
-      uploading
-    ) {
+    if (!cleanText || !selectedConversation?._id || sending || uploading) {
       return;
     }
 
@@ -1050,23 +939,21 @@ socket.on(
 
       const response = await api().post(
         `/api/recruiter-student-chat/${selectedConversation._id}/message`,
-        { text: cleanText }
+        { text: cleanText },
       );
 
       const payload = response.data;
 
       const sentMessage =
         payload?.chatMessage ||
-        (typeof payload?.message === "object"
-          ? payload.message
-          : null);
+        (typeof payload?.message === "object" ? payload.message : null);
 
       if (sentMessage) {
         setMessages((previous) => {
           if (
             sentMessage._id &&
             previous.some(
-              (item) => String(item._id) === String(sentMessage._id)
+              (item) => String(item._id) === String(sentMessage._id),
             )
           ) {
             return previous;
@@ -1099,9 +986,7 @@ socket.on(
     const mediaType = getMediaType(file);
 
     if (!mediaType) {
-      setError(
-        "Please select a supported image, video, audio or PDF file."
-      );
+      setError("Please select a supported image, video, audio or PDF file.");
       return;
     }
 
@@ -1128,35 +1013,29 @@ socket.on(
 
     try {
       const startResponse = await api().post(
-  `/api/recruiter-student-chat/${conversationId}/media-upload/start`,
-  {
-    fileName: file.name,
-    contentType,
-    fileSize: file.size,
-    mediaType,
-  }
-);
+        `/api/recruiter-student-chat/${conversationId}/media-upload/start`,
+        {
+          fileName: file.name,
+          contentType,
+          fileSize: file.size,
+          mediaType,
+        },
+      );
 
       session = {
         key: startResponse.data?.key,
         uploadId: startResponse.data?.uploadId,
-        partSize:
-          Number(startResponse.data?.partSize) ||
-          DEFAULT_PART_SIZE,
+        partSize: Number(startResponse.data?.partSize) || DEFAULT_PART_SIZE,
       };
 
       if (!session.key || !session.uploadId) {
-        throw new Error(
-          "The server did not return upload information."
-        );
+        throw new Error("The server did not return upload information.");
       }
 
       uploadSessionRef.current = session;
 
       const parts = [];
-      const totalParts = Math.ceil(
-        file.size / session.partSize
-      );
+      const totalParts = Math.ceil(file.size / session.partSize);
 
       for (let index = 0; index < totalParts; index += 1) {
         if (uploadCancelledRef.current) {
@@ -1165,10 +1044,7 @@ socket.on(
 
         const partNumber = index + 1;
         const start = index * session.partSize;
-        const end = Math.min(
-          start + session.partSize,
-          file.size
-        );
+        const end = Math.min(start + session.partSize, file.size);
 
         const chunk = file.slice(start, end);
 
@@ -1178,15 +1054,13 @@ socket.on(
             key: session.key,
             uploadId: session.uploadId,
             partNumber,
-          }
+          },
         );
 
         const uploadUrl = urlResponse.data?.url;
 
         if (!uploadUrl) {
-          throw new Error(
-            "Server did not return the R2 upload URL."
-          );
+          throw new Error("Server did not return the R2 upload URL.");
         }
 
         const response = await fetch(uploadUrl, {
@@ -1203,7 +1077,7 @@ socket.on(
           const responseText = await response.text();
 
           throw new Error(
-            `R2 upload failed: ${response.status} ${responseText}`
+            `R2 upload failed: ${response.status} ${responseText}`,
           );
         }
 
@@ -1211,7 +1085,7 @@ socket.on(
 
         if (!etag) {
           throw new Error(
-            "R2 ETag is missing. Check your bucket CORS ExposeHeaders setting."
+            "R2 ETag is missing. Check your bucket CORS ExposeHeaders setting.",
           );
         }
 
@@ -1221,10 +1095,7 @@ socket.on(
         });
 
         setUploadProgress(
-          Math.min(
-            99,
-            Math.round((partNumber / totalParts) * 100)
-          )
+          Math.min(99, Math.round((partNumber / totalParts) * 100)),
         );
       }
 
@@ -1232,19 +1103,18 @@ socket.on(
         throw new Error("UPLOAD_CANCELLED");
       }
 
-const completeResponse = await api().post(
-  `/api/recruiter-student-chat/${conversationId}/media-upload/complete`,
-  {
-    key: session.key,
-    uploadId: session.uploadId,
-    parts,
-    fileName: file.name,
-    contentType,
-    fileSize: file.size,
-    mediaType,
-  }
-);
-
+      const completeResponse = await api().post(
+        `/api/recruiter-student-chat/${conversationId}/media-upload/complete`,
+        {
+          key: session.key,
+          uploadId: session.uploadId,
+          parts,
+          fileName: file.name,
+          contentType,
+          fileSize: file.size,
+          mediaType,
+        },
+      );
 
       const sentMessage =
         completeResponse.data?.chatMessage ||
@@ -1257,7 +1127,7 @@ const completeResponse = await api().post(
           if (
             sentMessage._id &&
             previous.some(
-              (item) => String(item._id) === String(sentMessage._id)
+              (item) => String(item._id) === String(sentMessage._id),
             )
           ) {
             return previous;
@@ -1287,18 +1157,14 @@ const completeResponse = await api().post(
         setError(getErrorMessage(err));
       }
     } finally {
-      if (
-        !uploadCompleted &&
-        session?.key &&
-        session?.uploadId
-      ) {
+      if (!uploadCompleted && session?.key && session?.uploadId) {
         try {
           await api().post(
             `/api/recruiter-student-chat/${conversationId}/media-upload/abort`,
             {
               key: session.key,
               uploadId: session.uploadId,
-            }
+            },
           );
         } catch (abortError) {
           console.error("Could not abort R2 upload:", abortError);
@@ -1335,7 +1201,7 @@ const completeResponse = await api().post(
           {
             key: session.key,
             uploadId: session.uploadId,
-          }
+          },
         );
       } catch (err) {
         console.error("Cancel upload error:", err);
@@ -1358,32 +1224,21 @@ const completeResponse = await api().post(
   // ================= VOICE RECORDING =================
 
   const startVoiceRecording = async () => {
-    if (
-      uploading ||
-      sending ||
-      isRecording ||
-      !selectedConversation?._id
-    ) {
+    if (uploading || sending || isRecording || !selectedConversation?._id) {
       return;
     }
 
-    if (
-      !navigator.mediaDevices?.getUserMedia ||
-      !window.MediaRecorder
-    ) {
-      setError(
-        "Voice recording is not supported by this browser."
-      );
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setError("Voice recording is not supported by this browser.");
       return;
     }
 
     try {
       setError("");
 
-      const stream =
-        await navigator.mediaDevices.getUserMedia({
-          audio: true,
-        });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+      });
 
       recordingStreamRef.current = stream;
       discardRecordingRef.current = false;
@@ -1396,7 +1251,7 @@ const completeResponse = await api().post(
       ];
 
       const selectedType = supportedTypes.find((type) =>
-        MediaRecorder.isTypeSupported(type)
+        MediaRecorder.isTypeSupported(type),
       );
 
       const recorder = selectedType
@@ -1429,14 +1284,9 @@ const completeResponse = await api().post(
         }
 
         const actualType =
-          recorder.mimeType ||
-          audioChunks[0]?.type ||
-          "audio/webm";
+          recorder.mimeType || audioChunks[0]?.type || "audio/webm";
 
-        const contentType = actualType
-          .split(";")[0]
-          .trim()
-          .toLowerCase();
+        const contentType = actualType.split(";")[0].trim().toLowerCase();
 
         const audioBlob = new Blob(audioChunks, {
           type: actualType,
@@ -1454,7 +1304,7 @@ const completeResponse = await api().post(
           `voice-message-${Date.now()}.${extension}`,
           {
             type: contentType,
-          }
+          },
         );
 
         uploadMedia(voiceFile);
@@ -1475,7 +1325,7 @@ const completeResponse = await api().post(
       setError(
         err?.name === "NotAllowedError"
           ? "Please allow microphone access to record a voice message."
-          : getErrorMessage(err)
+          : getErrorMessage(err),
       );
 
       recordingStreamRef.current?.getTracks().forEach((track) => {
@@ -1552,7 +1402,7 @@ const completeResponse = await api().post(
     const remainingSeconds = seconds % 60;
 
     return `${String(minutes).padStart(2, "0")}:${String(
-      remainingSeconds
+      remainingSeconds,
     ).padStart(2, "0")}`;
   };
 
@@ -1562,7 +1412,7 @@ const completeResponse = await api().post(
     if (!selectedConversation?._id) return;
 
     const confirmed = window.confirm(
-      "Clear all messages in this conversation for BOTH the student and recruiter? This action cannot be undone."
+      "Clear all messages in this conversation for BOTH the student and recruiter? This action cannot be undone.",
     );
 
     if (!confirmed) return;
@@ -1571,7 +1421,7 @@ const completeResponse = await api().post(
       setError("");
 
       await api().delete(
-        `/api/recruiter-student-chat/${selectedConversation._id}/clear`
+        `/api/recruiter-student-chat/${selectedConversation._id}/clear`,
       );
 
       setMessages([]);
@@ -1590,7 +1440,7 @@ const completeResponse = await api().post(
     if (!selectedConversation?._id) return;
 
     const confirmed = window.confirm(
-      "Delete this conversation from your messages? The other participant will still have their conversation."
+      "Delete this conversation from your messages? The other participant will still have their conversation.",
     );
 
     if (!confirmed) return;
@@ -1599,15 +1449,13 @@ const completeResponse = await api().post(
       setError("");
 
       await api().delete(
-        `/api/recruiter-student-chat/${selectedConversation._id}`
+        `/api/recruiter-student-chat/${selectedConversation._id}`,
       );
 
       const deletedId = String(selectedConversation._id);
 
       setConversations((previous) =>
-        previous.filter(
-          (item) => String(item._id) !== deletedId
-        )
+        previous.filter((item) => String(item._id) !== deletedId),
       );
 
       setSelectedConversation(null);
@@ -1624,21 +1472,19 @@ const completeResponse = await api().post(
 
   // ================= SEARCH =================
 
-  const filteredConversations = conversations.filter(
-    (conversation) => {
-      const recruiter = getRecruiter(conversation);
+  const filteredConversations = conversations.filter((conversation) => {
+    const recruiter = getRecruiter(conversation);
 
-      const searchable = [
-        getRecruiterName(conversation),
-        getRecruiterCompany(conversation),
-        recruiter?.email || "",
-      ]
-        .join(" ")
-        .toLowerCase();
+    const searchable = [
+      getRecruiterName(conversation),
+      getRecruiterCompany(conversation),
+      recruiter?.email || "",
+    ]
+      .join(" ")
+      .toLowerCase();
 
-      return searchable.includes(search.trim().toLowerCase());
-    }
-  );
+    return searchable.includes(search.trim().toLowerCase());
+  });
 
   // ================= UI =================
 
@@ -1675,10 +1521,7 @@ const completeResponse = await api().post(
           />
 
           {search && (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-            >
+            <button type="button" onClick={() => setSearch("")}>
               <X size={15} />
             </button>
           )}
@@ -1692,22 +1535,17 @@ const completeResponse = await api().post(
 
         <div className="srm-conversation-list">
           {loadingConversations ? (
-            <div className="srm-empty">
-              Loading conversations...
-            </div>
+            <div className="srm-empty">Loading conversations...</div>
           ) : filteredConversations.length === 0 ? (
             <div className="srm-empty">
               <MessageCircle size={28} />
               <strong>No recruiter conversations yet</strong>
-              <span>
-                Contact a recruiter from a job or company profile.
-              </span>
+              <span>Contact a recruiter from a job or company profile.</span>
             </div>
           ) : (
             filteredConversations.map((conversation) => {
               const selected =
-                String(selectedConversation?._id) ===
-                String(conversation._id);
+                String(selectedConversation?._id) === String(conversation._id);
 
               return (
                 <button
@@ -1726,23 +1564,16 @@ const completeResponse = await api().post(
 
                   <div className="srm-conversation-info">
                     <div className="srm-conversation-top">
-                      <strong>
-                        {getRecruiterName(conversation)}
-                      </strong>
+                      <strong>{getRecruiterName(conversation)}</strong>
 
-                      <time>
-                        {formatTime(conversation.lastMessageAt)}
-                      </time>
+                      <time>{formatTime(conversation.lastMessageAt)}</time>
                     </div>
 
                     <span className="srm-company">
                       {getRecruiterCompany(conversation)}
                     </span>
 
-                    <p>
-                      {conversation.lastMessage ||
-                        "Start a conversation"}
-                    </p>
+                    <p>{conversation.lastMessage || "Start a conversation"}</p>
                   </div>
                 </button>
               );
@@ -1779,16 +1610,12 @@ const completeResponse = await api().post(
                     className="srm-company-logo"
                   />
                 ) : (
-                  getRecruiterName(selectedConversation)
-                    .charAt(0)
-                    .toUpperCase()
+                  getRecruiterName(selectedConversation).charAt(0).toUpperCase()
                 )}
               </div>
 
               <div className="srm-chat-header-info">
-                <strong>
-                  {getRecruiterName(selectedConversation)}
-                </strong>
+                <strong>{getRecruiterName(selectedConversation)}</strong>
 
                 <span>
                   <Building2 size={13} />
@@ -1846,16 +1673,12 @@ const completeResponse = await api().post(
 
             <div className="srm-messages">
               {loadingMessages ? (
-                <div className="srm-empty">
-                  Loading messages...
-                </div>
+                <div className="srm-empty">Loading messages...</div>
               ) : messages.length === 0 ? (
                 <div className="srm-empty srm-chat-empty">
                   <MessageCircle size={34} />
                   <strong>Start the conversation</strong>
-                  <span>
-                    Send a message to this recruiter.
-                  </span>
+                  <span>Send a message to this recruiter.</span>
                 </div>
               ) : (
                 messages.map((message, index) => {
@@ -1863,62 +1686,64 @@ const completeResponse = await api().post(
 
                   return (
                     <div
-                      key={
-                        message._id ||
-                        `${message.createdAt}-${index}`
-                      }
+                      key={message._id || `${message.createdAt}-${index}`}
                       className={`srm-message-row ${
-                        mine
-                          ? "srm-message-mine"
-                          : "srm-message-theirs"
+                        mine ? "srm-message-mine" : "srm-message-theirs"
                       }`}
                     >
-                      <div className="srm-bubble">
-                        {message.messageType === "image" &&
-                          message.image && (
-                            <a
-                              href={message.image}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="srm-media-link"
-                            >
-                              <img
-                                src={message.image}
-                                alt="Shared image"
-                                className="srm-message-image"
-                                loading="lazy"
-                              />
-                            </a>
-                          )}
 
-                        {message.messageType === "video" &&
-                          message.video && (
-                            <video
-                              className="srm-message-video"
-                              src={message.video}
-                              controls
-                              playsInline
-                              preload="metadata"
-                            />
-                          )}
 
-                        {message.messageType === "audio" &&
-                          message.audio && (
-                            <audio
-                              className="srm-message-audio"
-                              src={message.audio}
-                              controls
-                              preload="metadata"
+
+
+                      <div
+  className={`srm-bubble ${
+    message.messageType === "audio" ? "srm-bubble-audio" : ""
+  } ${
+    message.messageType === "image" ? "srm-bubble-image" : ""
+  }`}
+>
+
+
+                        {message.messageType === "image" && message.image && (
+                          <a
+                            href={message.image}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="srm-media-link"
+                          >
+                            <img
+                              src={message.image}
+                              alt="Shared image"
+                              className="srm-message-image"
+                              loading="lazy"
                             />
-                          )}
+                          </a>
+                        )}
+
+                        {message.messageType === "video" && message.video && (
+                          <video
+                            className="srm-message-video"
+                            src={message.video}
+                            controls
+                            playsInline
+                            preload="metadata"
+                          />
+                        )}
+
+                        {message.messageType === "audio" && message.audio && (
+                          <audio
+                            className="srm-message-audio"
+                            src={message.audio}
+                            controls
+                            preload="metadata"
+                          />
+                        )}
 
                         {message.messageType === "document" &&
                           message.document && (
                             <div className="srm-document">
                               <div className="srm-document-info">
-                                <span className="srm-document-icon">
-                                  📄
-                                </span>
+                                <span className="srm-document-icon">📄</span>
 
                                 <div className="srm-document-details">
                                   <strong>
@@ -1947,9 +1772,7 @@ const completeResponse = await api().post(
 
                                 <a
                                   href={message.document}
-                                  download={
-                                    message.fileName || "document.pdf"
-                                  }
+                                  download={message.fileName || "document.pdf"}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
@@ -1966,24 +1789,29 @@ const completeResponse = await api().post(
                         )}
 
                         {message.messageType === "call" && (
-  <div className="srm-call-message">
-    <div className="srm-call-message-icon">
-      📞
-    </div>
+                          <div className="srm-call-message">
+                            <div className="srm-call-message-icon">📞</div>
 
-    <div className="srm-call-message-details">
-      <strong>Missed call</strong>
-      <p>
-        {message.text || "You missed a call."}
-      </p>
-    </div>
-  </div>
-)}
+                            <div className="srm-call-message-details">
+                              <strong>Missed call</strong>
+                              <p>{message.text || "You missed a call."}</p>
+                            </div>
+                          </div>
+                        )}
 
-                        <time>
-                          {formatTime(message.createdAt)}
-                        </time>
+                        <time>{formatTime(message.createdAt)}</time>
                       </div>
+
+
+
+
+
+
+
+
+
+
+
                     </div>
                   );
                 })
@@ -2001,8 +1829,8 @@ const completeResponse = await api().post(
             {uploading && (
               <div className="srm-upload-progress">
                 <div className="srm-upload-progress-info">
-  <span>Sending...</span>
-</div>
+                  <span>Sending...</span>
+                </div>
 
                 <div className="srm-progress-track">
                   <div
@@ -2024,10 +1852,7 @@ const completeResponse = await api().post(
               </div>
             )}
 
-            <form
-              className="srm-composer"
-              onSubmit={sendMessage}
-            >
+            <form className="srm-composer" onSubmit={sendMessage}>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -2053,9 +1878,7 @@ const completeResponse = await api().post(
                   <div className="srm-recording-status">
                     <span className="srm-recording-dot" />
                     Recording voice...
-                    <strong>
-                      {formatRecordingTime(recordingSeconds)}
-                    </strong>
+                    <strong>{formatRecordingTime(recordingSeconds)}</strong>
                   </div>
 
                   <button
@@ -2083,9 +1906,7 @@ const completeResponse = await api().post(
                   <input
                     ref={draftRef}
                     value={draft}
-                    onChange={(event) =>
-                      setDraft(event.target.value)
-                    }
+                    onChange={(event) => setDraft(event.target.value)}
                     placeholder="Write a message..."
                     maxLength={5000}
                     aria-label="Message"
@@ -2103,72 +1924,35 @@ const completeResponse = await api().post(
                     <Mic size={19} />
                   </button>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-{/* Message composer */}
-<form className="srm-composer" onSubmit={sendMessage}>
-
-  {/* Keep your existing file input, attachment button,
+                  {/* Message composer */}
+                  <form className="srm-composer" onSubmit={sendMessage}>
+                    {/* Keep your existing file input, attachment button,
       message input and microphone button here. */}
 
-  <button
-    type="submit"
-    className={`srm-send-btn ${uploading ? "is-uploading" : ""}`}
-    disabled={!draft.trim() || sending || uploading}
-    aria-label={uploading ? "Uploading" : "Send message"}
-  >
-    {uploading ? (
-      <>
-        <Loader2 size={18} className="srm-spin" />
-        <span>Uploading...</span>
-      </>
-    ) : sending ? (
-      <>
-        <Loader2 size={18} className="srm-spin" />
-        <span>Sending...</span>
-      </>
-    ) : (
-      <>
-        <Send size={18} />
-        <span>Send</span>
-      </>
-    )}
-  </button>
-
-</form>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                  
+                    <button
+                      type="submit"
+                      className={`srm-send-btn ${uploading ? "is-uploading" : ""}`}
+                      disabled={!draft.trim() || sending || uploading}
+                      aria-label={uploading ? "Uploading" : "Send message"}
+                    >
+                      {uploading ? (
+                        <>
+                          <Loader2 size={18} className="srm-spin" />
+                          <span>Uploading...</span>
+                        </>
+                      ) : sending ? (
+                        <>
+                          <Loader2 size={18} className="srm-spin" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send size={18} />
+                          <span>Send</span>
+                        </>
+                      )}
+                    </button>
+                  </form>
                 </>
               )}
             </form>
