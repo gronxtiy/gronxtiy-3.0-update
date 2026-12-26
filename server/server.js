@@ -9931,6 +9931,184 @@ app.delete("/api/admin/jobs/:id", authMiddleware, adminOnly, async (req, res) =>
   }
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ================= ADMIN DASHBOARD ANALYTICS =================
+
+app.get(
+  "/api/admin/analytics",
+  authMiddleware,
+  adminOnly,
+  async (req, res) => {
+    try {
+      // Last 6 calendar months, including current month
+      const now = new Date();
+      const startDate = new Date(
+        now.getFullYear(),
+        now.getMonth() - 5,
+        1
+      );
+
+      // Prepare month labels
+      const months = [];
+
+      for (let i = 5; i >= 0; i--) {
+        const date = new Date(
+          now.getFullYear(),
+          now.getMonth() - i,
+          1
+        );
+
+        const key =
+          `${date.getFullYear()}-${String(
+            date.getMonth() + 1
+          ).padStart(2, "0")}`;
+
+        months.push({
+          key,
+          month: date.toLocaleString("en-US", {
+            month: "short",
+            year: "numeric",
+          }),
+        });
+      }
+
+      // Fetch totals and monthly statistics
+      const [
+        totalStudents,
+        totalRecruiters,
+        totalJobs,
+        studentMonthly,
+        recruiterMonthly,
+        jobMonthly,
+      ] = await Promise.all([
+        UserModel.countDocuments(),
+        Recruiter.countDocuments(),
+        Job.countDocuments(),
+
+        UserModel.aggregate([
+          { $match: { createdAt: { $gte: startDate } } },
+          {
+            $group: {
+              _id: {
+                year: { $year: "$createdAt" },
+                month: { $month: "$createdAt" },
+              },
+              count: { $sum: 1 },
+            },
+          },
+        ]),
+
+        Recruiter.aggregate([
+          { $match: { createdAt: { $gte: startDate } } },
+          {
+            $group: {
+              _id: {
+                year: { $year: "$createdAt" },
+                month: { $month: "$createdAt" },
+              },
+              count: { $sum: 1 },
+            },
+          },
+        ]),
+
+        Job.aggregate([
+          { $match: { createdAt: { $gte: startDate } } },
+          {
+            $group: {
+              _id: {
+                year: { $year: "$createdAt" },
+                month: { $month: "$createdAt" },
+              },
+              count: { $sum: 1 },
+            },
+          },
+        ]),
+      ]);
+
+      // Convert aggregation results into month-key maps
+      const toMonthMap = (results) => {
+        const map = {};
+
+        results.forEach((item) => {
+          const key =
+            `${item._id.year}-${String(
+              item._id.month
+            ).padStart(2, "0")}`;
+
+          map[key] = item.count;
+        });
+
+        return map;
+      };
+
+      const studentsMap = toMonthMap(studentMonthly);
+      const recruitersMap = toMonthMap(recruiterMonthly);
+      const jobsMap = toMonthMap(jobMonthly);
+
+      // Include months with zero registrations
+      const monthlyGrowth = months.map((item) => ({
+        month: item.month,
+        students: studentsMap[item.key] || 0,
+        recruiters: recruitersMap[item.key] || 0,
+        jobs: jobsMap[item.key] || 0,
+      }));
+
+      res.json({
+        success: true,
+
+        totals: {
+          students: totalStudents,
+          recruiters: totalRecruiters,
+          jobs: totalJobs,
+          members: totalStudents + totalRecruiters,
+        },
+
+        monthlyGrowth,
+      });
+
+    } catch (err) {
+      console.error("Admin analytics error:", err);
+
+      res.status(500).json({
+        success: false,
+        message: "Failed to load admin analytics",
+      });
+    }
+  }
+);
+
+
+
+
+
+
+
+
+
+
+
 //=========================== course =================================/
 
 {/*
