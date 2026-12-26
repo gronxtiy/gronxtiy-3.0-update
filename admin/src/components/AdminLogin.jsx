@@ -145,8 +145,8 @@ function AdminLogin() {
       );
       localStorage.setItem("adminRole", "admin");
 
-      // Redirect to dashboard
-      window.location.replace("/admin/dashboard");
+      // Redirect to admin layout
+window.location.replace("/admin/layout");
 
     } catch (err) {
       console.error(
