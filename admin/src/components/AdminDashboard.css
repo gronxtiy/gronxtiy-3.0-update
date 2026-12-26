@@ -1,269 +1,381 @@
 
-/* ================= ADMIN DASHBOARD ================= */
-
-.admin-dashboard-container {
-  min-height: 100vh;
+.business-dashboard {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 30px 20px;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #f3e8ff, #ede9fe, #f5f3ff);
-  font-family: "Inter", "Segoe UI", sans-serif;
+  min-height: 100%;
+  padding: 30px;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
 }
 
-/* ================= DASHBOARD CARD ================= */
-
-.admin-dashboard-card {
-  width: 100%;
-  max-width: 650px;
-  padding: 40px;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 15px 45px rgba(88, 28, 135, 0.12);
-  border: 1px solid #eee5fa;
-  box-sizing: border-box;
-}
-
-/* ================= ICON ================= */
-
-.admin-dashboard-icon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #9333ea, #6d28d9);
-  border-radius: 20px;
-  font-size: 38px;
-  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.25);
-}
-
-/* ================= HEADING ================= */
-
-.admin-dashboard-heading {
-  margin: 0 0 25px;
-  text-align: center;
-  font-size: 29px;
-  font-weight: 750;
-  color: #581c87;
-  letter-spacing: -0.5px;
-}
-
-/* ================= SUCCESS MESSAGE ================= */
-
-.admin-dashboard-success {
-  padding: 13px 16px;
-  margin-bottom: 20px;
-  border-radius: 10px;
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
-  font-size: 14px;
-  text-align: center;
-  line-height: 1.5;
-}
-
-/* ================= ERROR MESSAGE ================= */
-
-.admin-dashboard-error {
-  padding: 13px 16px;
-  margin-bottom: 20px;
-  border-radius: 10px;
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
-  font-size: 14px;
-  text-align: center;
-  line-height: 1.5;
-}
-
-/* ================= ADMIN STATUS ================= */
-
-.admin-dashboard-status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: fit-content;
-  margin: 0 auto 25px;
-  padding: 10px 18px;
-  border-radius: 30px;
-  background: #ecfdf5;
-  color: #047857;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.admin-dashboard-status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
-}
-
-/* ================= ADMIN INFORMATION ================= */
-
-.admin-dashboard-info {
-  padding: 20px;
-  background: #faf7ff;
-  border: 1px solid #eee5fa;
-  border-radius: 14px;
-}
-
-.admin-dashboard-info p {
+.business-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 15px;
-  padding: 13px 0;
-  margin: 0;
-  border-bottom: 1px solid #eee5fa;
-  font-size: 14px;
-  line-height: 1.5;
+  margin-bottom: 30px;
 }
 
-.admin-dashboard-info p:last-child {
-  border-bottom: none;
+.business-heading-small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6950d8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-.admin-dashboard-info strong {
-  color: #581c87;
-  font-weight: 650;
-  flex-shrink: 0;
+.business-header h1 {
+  font-size: 29px;
+  margin: 10px 0;
 }
 
-.admin-dashboard-info span {
-  color: #475569;
-  text-align: right;
+.business-header p,
+.business-chart-header p {
+  color: #8991a3;
+  font-size: 13px;
+}
+
+.business-refresh,
+.business-error button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 9px;
+  background: #6950d8;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* STAT CARDS */
+
+.business-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.business-stat-card {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 15px rgba(20, 30, 60, 0.035);
+  min-width: 0;
+}
+
+.business-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.business-stat-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.business-stat-icon.blue {
+  color: #2878e5;
+  background: #eaf2ff;
+}
+
+.business-stat-icon.purple {
+  color: #8b5cf6;
+  background: #f1eaff;
+}
+
+.business-stat-icon.orange {
+  color: #ea8a26;
+  background: #fff2e4;
+}
+
+.business-stat-icon.green {
+  color: #16a36a;
+  background: #e4f8ee;
+}
+
+.business-trend {
+  color: #16a36a;
+}
+
+.business-stat-card h2 {
+  font-size: 29px;
+  margin-bottom: 7px;
   overflow-wrap: anywhere;
 }
 
-/* ================= EMPTY MESSAGE ================= */
-
-.admin-dashboard-empty {
-  padding: 20px;
-  text-align: center;
-  color: #64748b;
-  background: #f8fafc;
-  border-radius: 12px;
+.business-stat-card h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
 }
 
-/* ================= RETRY BUTTON ================= */
-
-.admin-dashboard-retry {
-  display: block;
-  width: 100%;
-  margin-top: 20px;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  background: #f59e0b;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: 0.25s ease;
+.business-stat-card p {
+  color: #9299a9;
+  font-size: 12px;
 }
 
-.admin-dashboard-retry:hover {
-  background: #d97706;
-  transform: translateY(-2px);
+/* CHART */
+
+.business-chart-card,
+.business-table-card {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 15px rgba(20, 30, 60, 0.035);
 }
 
-/* ================= LOGOUT BUTTON ================= */
-
-.admin-dashboard-logout {
-  width: 100%;
-  margin-top: 25px;
-  padding: 14px;
-  border: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #9333ea, #6d28d9);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 6px 15px rgba(109, 40, 217, 0.2);
-}
-
-.admin-dashboard-logout:hover {
-  background: linear-gradient(135deg, #7e22ce, #5b21b6);
-  transform: translateY(-2px);
-  box-shadow: 0 9px 20px rgba(109, 40, 217, 0.3);
-}
-
-.admin-dashboard-logout:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* ================= LOADING ================= */
-
-.admin-dashboard-loading {
-  min-height: 100vh;
+.business-chart-header {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.business-chart-header h2,
+.business-table-card h2 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.business-chart-header > span {
+  font-size: 11px;
+  color: #6950d8;
+  background: #f1edff;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.business-legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.business-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #727b8e;
+}
+
+.business-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-student {
+  background: #4285f4;
+}
+
+.legend-recruiter {
+  background: #9b70e8;
+}
+
+.legend-jobs {
+  background: #19b982;
+}
+
+.business-chart {
+  height: 240px;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.business-chart-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.business-bars {
+  width: 100%;
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.business-bar {
+  width: 20%;
+  min-height: 2px;
+  max-width: 27px;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.4s ease;
+}
+
+.student-bar {
+  background: #4285f4;
+}
+
+.recruiter-bar {
+  background: #9b70e8;
+}
+
+.jobs-bar {
+  background: #19b982;
+}
+
+.business-chart-column > span {
+  color: #858da0;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* TABLE */
+
+.business-table-card h2 {
+  margin-bottom: 20px;
+}
+
+.business-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.business-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 450px;
+}
+
+.business-table-card th,
+.business-table-card td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.business-table-card th {
+  color: #777f91;
+  background: #f8f9fc;
+}
+
+.business-table-card td {
+  color: #354056;
+}
+
+.business-admin-footer {
+  color: #9ba2b0;
+  font-size: 12px;
+  padding: 5px 0 20px;
+}
+
+/* LOADING AND ERROR */
+
+.business-loading,
+.business-error {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: #f5f3ff;
-  color: #7e22ce;
-  font-size: 18px;
-  font-weight: 700;
+  gap: 15px;
+  color: #697386;
+  text-align: center;
+  padding: 20px;
 }
 
-/* ================= RESPONSIVE ================= */
+.business-error h2 {
+  color: #222;
+}
+
+.business-error button {
+  margin-top: 10px;
+}
+
+.business-spin {
+  animation: businessRotate 1s linear infinite;
+}
+
+@keyframes businessRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .business-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 600px) {
-  .admin-dashboard-container {
-    padding: 20px 14px;
+  .business-dashboard {
+    padding: 17px 12px;
   }
 
-  .admin-dashboard-card {
-    padding: 25px 18px;
-    border-radius: 16px;
+  .business-header {
+    align-items: flex-start;
   }
 
-  .admin-dashboard-icon {
-    width: 65px;
-    height: 65px;
-    font-size: 32px;
+  .business-header h1 {
+    font-size: 23px;
   }
 
-  .admin-dashboard-heading {
-    font-size: 24px;
+  .business-refresh {
+    padding: 9px;
+    font-size: 11px;
   }
 
-  .admin-dashboard-info {
-    padding: 14px;
+  .business-stat-grid {
+    gap: 10px;
   }
 
-  .admin-dashboard-info p {
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
+  .business-stat-card {
+    padding: 15px;
   }
 
-  .admin-dashboard-info span {
-    text-align: left;
+  .business-stat-card h2 {
+    font-size: 23px;
   }
 
-  .admin-dashboard-logout {
-    font-size: 15px;
-  }
-}
-
-@media (max-width: 360px) {
-  .admin-dashboard-card {
-    padding: 20px 14px;
+  .business-chart-card,
+  .business-table-card {
+    padding: 16px 12px;
   }
 
-  .admin-dashboard-heading {
-    font-size: 21px;
+  .business-chart {
+    gap: 4px;
+  }
+
+  .business-bars {
+    gap: 2px;
+  }
+
+  .business-chart-column > span {
+    font-size: 9px;
+  }
+
+  .business-legend {
+    gap: 12px;
   }
 }
