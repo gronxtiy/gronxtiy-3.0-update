@@ -104,10 +104,9 @@ const allowedOrigins = [
   // Admin
   "https://admin.gronxtiy.com",
 
-  // Vercel
-  "https://gronxtiy-beta-git-mobile-edition-gronxtiy.vercel.app",
-  "https://mobile-edition.vercel.app",
 
+  // Vercel
+ "https://gronxtiy-3-0-update-lyart.vercel.app",
 
 ];
 
