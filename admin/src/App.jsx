@@ -17,8 +17,8 @@ import AdminDeletionRequests from "./components/AdminDeletionRequests";
 import AdminGate from "./components/AdminGate";
 import AdminMain from "./components/AdminMain";
 import AdminPage from "./components/AdminPage";
-import AdminSeeCourses from "./components/Adminseecourses";
 import AdminCourseDetails from "./components/AdminCourseDetails";
+import AdminSeeCourses from "./components/AdminSeeCourses";
 
 
 
@@ -35,6 +35,7 @@ export default function App() {
 
 
                         <Route path="/admin/seecourses" element={<AdminSeeCourses />} />
+      
 <Route path="/admin/course/:courseId" element={<AdminCourseDetails />} />
 
  
