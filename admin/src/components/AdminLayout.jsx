@@ -24,7 +24,7 @@ import AdminDashboard from "./AdminDashboard";
 import AdminStudents from "./AdminStudents";
 import AdminRecruiters from "./AdminRecruiters";
 import AdminCourses from "./AdminCourses";
-import AdminSeeCourses from "./Adminseecourses";
+import AdminSeeCourses from "./AdminSeeCourses";
 import AdminJobs from "./AdminJobs";
 import AdminSupportRequests from "./AdminSupportRequests";
 import AdminUserReports from "./AdminUserReports";
