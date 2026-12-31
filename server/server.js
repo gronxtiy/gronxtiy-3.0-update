@@ -104,9 +104,10 @@ const allowedOrigins = [
   // Admin
   "https://admin.gronxtiy.com",
 
-
   // Vercel
  "https://gronxtiy-3-0-update-lyart.vercel.app",
+
+
 
 ];
 
@@ -13140,9 +13141,17 @@ app.post("/api/chat/:conversationId/call-log", authMiddleware, studentOnly, asyn
 io.on("connection", (socket) => {
   console.log("Socket connected:", socket.id);
 
-  socket.on("join_user_room", (userId) => {
-    socket.join(String(userId));
-  });
+  socket.on("join_user_room", () => {
+  const userId = socket.data.user?.id;
+
+  if (!userId) return;
+
+  socket.join(String(userId));
+
+  console.log(
+    `Socket ${socket.id} joined user room: ${userId}`
+  );
+});
 
   socket.on("join_conversation", (conversationId) => {
     socket.join(String(conversationId));
@@ -13178,14 +13187,23 @@ io.on("connection", (socket) => {
       conversationId,
     });
   });
+socket.on("reject_call", ({ toUserId, conversationId, reason }) => {
+  if (!toUserId || !conversationId) return;
 
-  socket.on("reject_call", ({ toUserId, conversationId }) => {
-    io.to(String(toUserId)).emit("call_rejected", { conversationId });
+  io.to(String(toUserId)).emit("call_rejected", {
+    conversationId,
+    reason: reason || "rejected",
   });
+});
 
-  socket.on("end_call", ({ toUserId, conversationId }) => {
-    io.to(String(toUserId)).emit("call_ended", { conversationId });
+socket.on("end_call", ({ toUserId, conversationId, reason }) => {
+  if (!toUserId || !conversationId) return;
+
+  io.to(String(toUserId)).emit("call_ended", {
+    conversationId,
+    reason: reason || "ended",
   });
+});
 
   socket.on("disconnect", () => {
     console.log("Socket disconnected:", socket.id);
