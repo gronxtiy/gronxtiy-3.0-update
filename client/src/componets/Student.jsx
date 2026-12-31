@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 
 import {
@@ -14,8 +13,6 @@ import {
   Clapperboard,
 } from "lucide-react";
 
-
-
 import "./Student.css";
 
 import StudentHomePage from "./StudentHomePage";
@@ -30,7 +27,6 @@ import StudentSettings from "./StudentSettings";
 import StudentNotifications from "./StudentNotifications";
 
 export default function Student() {
-
   /* =====================================================
      ACTIVE TAB
   ===================================================== */
@@ -43,7 +39,6 @@ export default function Student() {
     }
   });
 
-
   /* =====================================================
      PREVIOUS TAB
 
@@ -51,7 +46,6 @@ export default function Student() {
   ===================================================== */
 
   const [previousActive, setPreviousActive] = useState("Home");
-
 
   /* =====================================================
      MOBILE DETECTION
@@ -61,64 +55,33 @@ export default function Student() {
     return window.innerWidth <= 768;
   });
 
-
   /* =====================================================
      SAVE ACTIVE TAB
   ===================================================== */
 
   useEffect(() => {
-
     try {
-
-      sessionStorage.setItem(
-        "studentActiveTab",
-        active
-      );
-
+      sessionStorage.setItem("studentActiveTab", active);
     } catch (error) {
-
-      console.log(
-        "Session storage error:",
-        error
-      );
-
+      console.log("Session storage error:", error);
     }
-
   }, [active]);
-
 
   /* =====================================================
      CHECK SCREEN SIZE
   ===================================================== */
 
   useEffect(() => {
-
     const handleResize = () => {
-
-      setIsMobile(
-        window.innerWidth <= 768
-      );
-
+      setIsMobile(window.innerWidth <= 768);
     };
 
-
-    window.addEventListener(
-      "resize",
-      handleResize
-    );
-
+    window.addEventListener("resize", handleResize);
 
     return () => {
-
-      window.removeEventListener(
-        "resize",
-        handleResize
-      );
-
+      window.removeEventListener("resize", handleResize);
     };
-
   }, []);
-
 
   /* =====================================================
      CHANGE TAB
@@ -128,35 +91,26 @@ export default function Student() {
   ===================================================== */
 
   const handleTabChange = (nextTab) => {
-
     if (nextTab !== active) {
-
       setPreviousActive(active);
 
       setActive(nextTab);
-
     }
-
   };
-
 
   /* =====================================================
      BACK FROM NOTIFICATIONS
   ===================================================== */
 
   const handleNotificationBack = () => {
-
     setActive(previousActive || "Home");
-
   };
-
 
   /* =====================================================
      MENU ITEMS
   ===================================================== */
 
   const menuItems = [
-
     {
       name: "Home",
       icon: <Home size={20} />,
@@ -210,41 +164,25 @@ export default function Student() {
       icon: <TextAlignJustify size={20} />,
       mobileHide: true,
     },
-
   ];
-
 
   /* =====================================================
      RENDER PAGE
   ===================================================== */
 
   const renderPage = () => {
-
     switch (active) {
-
-
       /* =================================================
          HOME
       ================================================= */
 
       case "Home":
-
         return (
-
           <StudentHomePage
-
-            onNotificationClick={() =>
-              handleTabChange("Notifications")
-            }
-
-            onCreatePostClick={() =>
-              handleTabChange("Create Post")
-            }
-
+            onNotificationClick={() => handleTabChange("Notifications")}
+            onCreatePostClick={() => handleTabChange("Create Post")}
           />
-
         );
-
 
       /* =================================================
          SEARCH
@@ -257,222 +195,164 @@ export default function Student() {
       ================================================= */
 
       case "Search":
-
         if (isMobile) {
-
           return <StudentVideosPage />;
-
         }
 
         return <StudentSearch />;
-
 
       /* =================================================
          JOBS
       ================================================= */
 
       case "Jobs":
-
-        return <StudentJobs />;
-
+        return null;
 
       /* =================================================
          CREATE POST
       ================================================= */
 
       case "Create Post":
-
         return (
-    <StudentPost
-      onBack={() => setActive(previousActive || "Home")}
-    />
-  );
+          <StudentPost onBack={() => setActive(previousActive || "Home")} />
+        );
 
       /* =================================================
          COURSES
       ================================================= */
 
       case "Courses":
-
         return <StudentCourses />;
-
 
       /* =================================================
          CONVERSATIONS
       ================================================= */
 
       case "Conversations":
-
-        return <StudentConversations />;
-
+        return null;
 
       /* =================================================
          REELS
       ================================================= */
 
       case "Reels":
-
         return <StudentVideosPage />;
-
 
       /* =================================================
          NOTIFICATIONS
       ================================================= */
 
       case "Notifications":
-
-        return (
-
-          <StudentNotifications
-
-            onBack={handleNotificationBack}
-
-          />
-
-        );
-
+        return <StudentNotifications onBack={handleNotificationBack} />;
 
       /* =================================================
          PROFILE
       ================================================= */
 
       case "Profile":
-
-        return (
-
-          <ProfilePage
-
-            onSettingsClick={() =>
-              handleTabChange("More")
-            }
-
-          />
-
-        );
-
+        return <ProfilePage onSettingsClick={() => handleTabChange("More")} />;
 
       /* =================================================
          MORE / SETTINGS
       ================================================= */
 
       case "More":
-
         return <StudentSettings />;
-
 
       /* =================================================
          DEFAULT
       ================================================= */
 
       default:
-
         return <ProfilePage />;
-
     }
-
   };
-
 
   /* =====================================================
      MAIN UI
   ===================================================== */
 
   return (
-
     <div className="dashboard-container">
-
-
       {/* =================================================
           SIDEBAR
       ================================================= */}
 
       <div className="sidebar">
-
         {menuItems.map((item) => (
-
           <SidebarItem
-
             key={item.name}
-
             icon={item.icon}
-
             text={item.name}
-
-            active={
-              active === item.name
-            }
-
-            onClick={() =>
-              handleTabChange(item.name)
-            }
-
-            mobileHide={
-              item.mobileHide
-            }
-
+            active={active === item.name}
+            onClick={() => handleTabChange(item.name)}
+            mobileHide={item.mobileHide}
           />
-
         ))}
-
       </div>
-
 
       {/* =================================================
           CONTENT
       ================================================= */}
 
-      <div className="content">
 
-        {renderPage()}
 
-      </div>
+
+
+<div className="content">
+
+  {/* Keep Jobs and recruiter messaging mounted */}
+  <div
+    className={
+      active === "Jobs"
+        ? "student-jobs-host active"
+        : "student-jobs-host background"
+    }
+  >
+    <StudentJobs />
+  </div>
+
+  {/* Keep student-to-student messaging mounted */}
+  <div
+    className={
+      active === "Conversations"
+        ? "student-conversations-host active"
+        : "student-conversations-host background"
+    }
+  >
+    <StudentConversations />
+  </div>
+
+  {/* Render other selected pages */}
+  {active !== "Jobs" &&
+    active !== "Conversations" &&
+    renderPage()}
+
+</div>
+
+
+
 
 
     </div>
-
   );
-
 }
-
 
 /* =====================================================
    SIDEBAR ITEM
 ===================================================== */
 
-function SidebarItem({
-
-  icon,
-  text,
-  active,
-  onClick,
-  mobileHide,
-
-}) {
-
+function SidebarItem({ icon, text, active, onClick, mobileHide }) {
   return (
-
     <div
-
       onClick={onClick}
-
-      className={`sidebar-item ${
-        active ? "active" : ""
-      } ${
+      className={`sidebar-item ${active ? "active" : ""} ${
         mobileHide ? "mobile-hide" : ""
       }`}
-
     >
-
       {icon}
 
-      <span>
-
-        {text}
-
-      </span>
-
+      <span>{text}</span>
     </div>
-
   );
-
 }
