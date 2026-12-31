@@ -1,6 +1,7 @@
 
-import React, { useEffect, useRef } from "react";
-import { Phone, PhoneOff, Video } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Phone, PhoneOff } from "lucide-react";
 
 export default function CallModal({
   open,
@@ -21,36 +22,87 @@ export default function CallModal({
   const localVideoRef =
     suppliedLocalVideoRef || internalLocalVideoRef;
 
+  const [actionLoading, setActionLoading] = useState(false);
+
   const isVideoCall = type === "video";
+  const isIncoming = mode === "incoming";
+  const isRinging = status === "ringing";
+
+  const displayName =
+    user?.name ||
+    user?.companyName ||
+    user?.company ||
+    "User";
+
+  const avatar =
+    user?.avatar ||
+    user?.profilePicture ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      displayName
+    )}&background=random`;
+
+  const statusText = {
+    ringing: isIncoming ? "Incoming call..." : "Calling...",
+    connecting: "Connecting...",
+    accepted: "Connected",
+    connected: "Connected",
+    rejected: "Call rejected",
+    ended: "Call ended",
+    missed: "Missed call",
+    busy: "User is busy",
+    failed: "Connection failed",
+  };
 
   useEffect(() => {
-    if (localVideoRef.current) {
-      localVideoRef.current.srcObject =
+    if (!open) {
+      if (localVideoRef.current) {
+        localVideoRef.current.srcObject = null;
+      }
+
+      if (remoteVideoRef?.current) {
+        remoteVideoRef.current.srcObject = null;
+      }
+
+      if (remoteAudioRef?.current) {
+        remoteAudioRef.current.srcObject = null;
+      }
+
+      setActionLoading(false);
+      return;
+    }
+
+    const localVideo = localVideoRef.current;
+    const remoteVideo = remoteVideoRef?.current;
+    const remoteAudio = remoteAudioRef?.current;
+
+    if (localVideo) {
+      localVideo.srcObject =
         isVideoCall && localStream ? localStream : null;
 
       if (isVideoCall && localStream) {
-        localVideoRef.current.play().catch(() => {});
+        localVideo.play().catch(() => {});
       }
     }
 
-    if (remoteVideoRef?.current) {
-      remoteVideoRef.current.srcObject =
+    if (remoteVideo) {
+      remoteVideo.srcObject =
         isVideoCall && remoteStream ? remoteStream : null;
 
       if (isVideoCall && remoteStream) {
-        remoteVideoRef.current.play().catch(() => {});
+        remoteVideo.play().catch(() => {});
       }
     }
 
-    if (remoteAudioRef?.current) {
-      remoteAudioRef.current.srcObject =
+    if (remoteAudio) {
+      remoteAudio.srcObject =
         !isVideoCall && remoteStream ? remoteStream : null;
 
       if (!isVideoCall && remoteStream) {
-        remoteAudioRef.current.play().catch(() => {});
+        remoteAudio.play().catch(() => {});
       }
     }
   }, [
+    open,
     localStream,
     remoteStream,
     isVideoCall,
@@ -59,31 +111,73 @@ export default function CallModal({
     remoteAudioRef,
   ]);
 
+  useEffect(() => {
+    setActionLoading(false);
+  }, [status, mode, open]);
+
   if (!open) return null;
 
-  return (
+  const handleAccept = async () => {
+    if (actionLoading) return;
+
+    setActionLoading(true);
+
+    try {
+      await onAccept?.();
+    } catch (error) {
+      console.error("Accept call error:", error);
+      setActionLoading(false);
+    }
+  };
+
+  const handleReject = async () => {
+    if (actionLoading) return;
+
+    setActionLoading(true);
+
+    try {
+      await onReject?.();
+    } catch (error) {
+      console.error("Reject call error:", error);
+      setActionLoading(false);
+    }
+  };
+
+  const handleEnd = async () => {
+    if (actionLoading) return;
+
+    setActionLoading(true);
+
+    try {
+      await onEnd?.();
+    } catch (error) {
+      console.error("End call error:", error);
+      setActionLoading(false);
+    }
+  };
+
+  return createPortal(
     <div className="call-modal-overlay">
       <div className="call-modal-box">
+
         <div className="call-user-top">
           <img
-            src={
-              user?.avatar ||
-              user?.profilePicture ||
-              "https://ui-avatars.com/api/?name=User"
-            }
-            alt="user"
+            src={avatar}
+            alt={displayName}
             className="call-user-avatar"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src =
+                "https://ui-avatars.com/api/?name=User";
+            }}
           />
 
-          <h3>
-            {user?.name ||
-              user?.companyName ||
-              user?.company ||
-              "User"}
-          </h3>
+          <h3>{displayName}</h3>
 
           <p>
-            {isVideoCall ? "Video Call" : "Voice Call"} • {status}
+            {isVideoCall ? "Video Call" : "Voice Call"}
+            {" • "}
+            {statusText[status] || status || "Connecting..."}
           </p>
         </div>
 
@@ -113,25 +207,23 @@ export default function CallModal({
         )}
 
         <div className="call-actions">
-          {mode === "incoming" && status === "ringing" ? (
+          {isIncoming && isRinging ? (
             <>
               <button
                 type="button"
                 className="call-accept-btn"
-                onClick={onAccept}
+                onClick={handleAccept}
+                disabled={actionLoading}
                 aria-label="Accept call"
               >
-                {isVideoCall ? (
-                  <Video size={20} />
-                ) : (
-                  <Phone size={20} />
-                )}
+                <Phone size={20} />
               </button>
 
               <button
                 type="button"
                 className="call-reject-btn"
-                onClick={onReject}
+                onClick={handleReject}
+                disabled={actionLoading}
                 aria-label="Reject call"
               >
                 <PhoneOff size={20} />
@@ -141,14 +233,17 @@ export default function CallModal({
             <button
               type="button"
               className="call-reject-btn"
-              onClick={onEnd}
+              onClick={handleEnd}
+              disabled={actionLoading}
               aria-label="End call"
             >
               <PhoneOff size={20} />
             </button>
           )}
         </div>
+
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
