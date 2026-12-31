@@ -635,3 +635,88 @@ body,
   }
 }
 
+/* =========================================
+   KEEP STUDENT CONVERSATIONS MOUNTED
+========================================= */
+
+.student-conversations-host.active {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.student-conversations-host.background {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 0;
+}
+
+
+
+.student-conversations-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+
+
+.student-conversations-host.active {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  left: auto;
+  top: auto;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.student-conversations-host.background {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+
+
+
+
+.student-jobs-host.active {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.student-jobs-host.background {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 999999;
+  pointer-events: none;
+}
