@@ -1163,3 +1163,87 @@
   border-radius: 10px;
   white-space: nowrap;
 }
+
+
+
+
+
+
+
+.instagram-audio-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 270px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: #f0f0f0;
+  box-sizing: border-box;
+}
+
+.messages-bubble-me .instagram-audio-player {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.instagram-audio-play {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.instagram-audio-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.instagram-audio-wave {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.instagram-audio-wave span {
+  width: 3px;
+  min-width: 3px;
+  border-radius: 5px;
+  background: #a1a1aa;
+}
+
+.instagram-audio-wave span.played {
+  background: #2563eb;
+}
+
+.messages-bubble-me .instagram-audio-wave span.played {
+  background: white;
+}
+
+.instagram-audio-bottom {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #555;
+}
+
+.instagram-audio-bottom input {
+  flex: 1;
+  min-width: 0;
+  height: 3px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.messages-bubble-me .instagram-audio-bottom {
+  color: white;
+}
