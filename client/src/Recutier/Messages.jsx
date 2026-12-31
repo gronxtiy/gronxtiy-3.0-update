@@ -22,6 +22,9 @@ import {
   Mic,
   Square,
   X,
+    Play,
+  Pause,
+
 } from "lucide-react";
 import "./Messages.css";
 import CallModal from "../componets/CallModal";
@@ -333,6 +336,168 @@ function Toggle({ label, checked, onChange }) {
   );
 }
 
+
+
+
+
+function AudioMessagePlayer({ src }) {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  };
+
+  const togglePlayback = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setPlaying(true);
+      } catch (error) {
+        console.error("Audio playback error:", error);
+      }
+    } else {
+      audio.pause();
+      setPlaying(false);
+    }
+  };
+
+  const handleSeek = (event) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const time = Number(event.target.value);
+    audio.currentTime = time;
+    setCurrentTime(time);
+  };
+
+  return (
+    <div className="instagram-audio-player">
+
+      <audio
+        ref={audioRef}
+        src={src}
+        preload="metadata"
+        onLoadedMetadata={(event) =>
+          setDuration(event.currentTarget.duration || 0)
+        }
+        onTimeUpdate={(event) =>
+          setCurrentTime(event.currentTarget.currentTime)
+        }
+        onEnded={() => {
+          setPlaying(false);
+          setCurrentTime(0);
+        }}
+        onPause={() => setPlaying(false)}
+        onPlay={() => setPlaying(true)}
+      />
+
+      <button
+        type="button"
+        className="instagram-audio-play"
+        onClick={togglePlayback}
+        aria-label={playing ? "Pause audio" : "Play audio"}
+      >
+        {playing ? <Pause size={19} /> : <Play size={19} />}
+      </button>
+
+      <div className="instagram-audio-content">
+
+        <div className="instagram-audio-wave">
+
+
+
+          {Array.from({ length: 30 }, (_, index) => (
+
+
+
+
+
+            <span
+              key={index}
+              className={
+                index / 30 <= (duration ? currentTime / duration : 0)
+                  ? "played"
+                  : ""
+              }
+              style={{
+                height: `${8 + ((index * 17) % 19)}px`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="instagram-audio-bottom">
+          <span>{formatTime(currentTime)}</span>
+
+          <input
+            type="range"
+            min="0"
+            max={duration || 0}
+            step="0.1"
+            value={Math.min(currentTime, duration || 0)}
+            onChange={handleSeek}
+            aria-label="Audio progress"
+          />
+
+          <span>{formatTime(duration)}</span>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export default function Messages({
   initialStudentId = "",
   pendingCall = null,
@@ -373,6 +538,7 @@ const [loadingShortlistedCandidates, setLoadingShortlistedCandidates] =
   const selectedConversationIdRef = useRef("");
   const pendingCallHandledRef = useRef("");
   const messagesEndRef = useRef(null);
+  const messagesHistoryRef = useRef(null);
   const fileInputRef = useRef(null);
   const uploadCancelledRef = useRef(false);
   const uploadAbortRef = useRef(null);
@@ -845,12 +1011,23 @@ socket.on("connect", () => {
     }
   }, [selectedConversationId]);
 
-  useEffect(() => {
-  messagesEndRef.current?.scrollIntoView({
-    behavior: "smooth",
-    block: "end",
+
+
+
+useEffect(() => {
+  const history = messagesHistoryRef.current;
+
+  if (!history || loadingMessages) return;
+
+  requestAnimationFrame(() => {
+    history.scrollTo({
+      top: history.scrollHeight,
+      behavior: "smooth",
+    });
   });
 }, [selectedMessages.length, selectedConversationId, loadingMessages]);
+
+
 
 
 
@@ -1943,15 +2120,8 @@ useEffect(() => {
     }
 
     if (item.messageType === "audio" && item.audio) {
-      return (
-        <audio
-          src={item.audio}
-          controls
-          preload="metadata"
-          className="messages-message-audio"
-        />
-      );
-    }
+  return <AudioMessagePlayer src={item.audio} />;
+}
 
 
 
@@ -2384,7 +2554,20 @@ if (item.messageType === "document" && item.document) {
               </div>
             )}
 
-            <section className="messages-history">
+
+
+
+
+            <section
+  className="messages-history"
+  ref={messagesHistoryRef}
+>
+
+
+
+
+
+
               {loadingMessages ? (
                 <p className="messages-empty">Loading messages...</p>
               ) : selectedMessages.length === 0 ? (
@@ -2432,10 +2615,19 @@ if (item.messageType === "document" && item.document) {
               <div ref={messagesEndRef} />
             </section>
 
+
+
+
+
+
+
+
+
+
             {uploading && (
               <div className="messages-upload-status">
                 <div className="messages-upload-status-top">
-                  <span>Uploading {uploadFileName}</span>
+                  <span>Sending...</span>
                   <strong>{uploadProgress}%</strong>
                   <button
                     type="button"
