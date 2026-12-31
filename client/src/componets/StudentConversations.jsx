@@ -1,8 +1,16 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import axios from "axios";
-import { io } from "socket.io-client";
 
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import axios from "axios";
 import { useLocation } from "react-router-dom";
+
+import socket, { connectSocket } from "../socket";
+
+
 
 import {
   Search,
@@ -22,19 +30,44 @@ import {
   Pin,
   VolumeX,
 } from "lucide-react";
+
 import "./StudentConversations.css";
 import CallModal from "./CallModal";
 
+
 const API_BASE = import.meta.env.VITE_API_URL;
 
-const socket = io(API_BASE, {
-  withCredentials: true,
-  autoConnect: true,
-});
 
-const STICKERS = ["😀", "😂", "😍", "🔥", "👍", "❤️", "🎉", "😎", "😭", "🙌"];
+const STICKERS = [
+  "😀", "😂", "😍", "🔥", "👍",
+  "❤️", "🎉", "😎", "😭", "🙌",
+];
+
+const CALL_TIMEOUT = 30000;
+
+const EMPTY_CALL = {
+  open: false,
+  type: "voice",
+  mode: "outgoing",
+  status: "idle",
+  localStream: null,
+  remoteStream: null,
+  remoteUser: null,
+  fromUser: null,
+  offer: null,
+  conversationId: null,
+  toUserId: null,
+};
 
 export default function StudentConversations() {
+
+  console.log("StudentConversations component is rendering");
+  const location = useLocation();
+
+  // ==================================================
+  // STATE
+  // ==================================================
+
   const [me, setMe] = useState(null);
 
   const [conversations, setConversations] = useState([]);
@@ -48,35 +81,36 @@ export default function StudentConversations() {
 
   const [search, setSearch] = useState("");
   const [text, setText] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [videoUrl, setVideoUrl] = useState("");
 
-  const [showMediaModal, setShowMediaModal] = useState(false);
   const [showStickerPicker, setShowStickerPicker] = useState(false);
   const [loadingConversations, setLoadingConversations] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
+
   const [typingUser, setTypingUser] = useState("");
+
   const [recording, setRecording] = useState(false);
   const [audioPreview, setAudioPreview] = useState("");
+  const [audioBlob, setAudioBlob] = useState(null);
 
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [mediaPreview, setMediaPreview] = useState("");
   const [uploadingMedia, setUploadingMedia] = useState(false);
-  const location = useLocation();
 
-  const mediaInputRef = useRef(null);
-
-  const [reportReason, setReportReason] = useState("");
-  const [reportDescription, setReportDescription] = useState("");
+  const [showMediaModal, setShowMediaModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
+
+  const [reportReason, setReportReason] = useState("");
+  const [reportDescription, setReportDescription] = useState("");
 
   const [activeMenuId, setActiveMenuId] = useState(null);
 
   const [pinnedIds, setPinnedIds] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("student_pinned_chats")) || [];
+      return JSON.parse(
+        localStorage.getItem("student_pinned_chats")
+      ) || [];
     } catch {
       return [];
     }
@@ -84,180 +118,371 @@ export default function StudentConversations() {
 
   const [mutedIds, setMutedIds] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("student_muted_chats")) || [];
+      return JSON.parse(
+        localStorage.getItem("student_muted_chats")
+      ) || [];
     } catch {
       return [];
     }
   });
 
   const [locallyUnreadIds, setLocallyUnreadIds] = useState([]);
+  const [callModal, setCallModal] = useState(EMPTY_CALL);
 
-  const longPressTimerRef = useRef(null);
-  const longPressTriggeredRef = useRef(false);
-  
+  // ==================================================
+  // REFS
+  // ==================================================
 
-  const [callModal, setCallModal] = useState({
-    open: false,
-    type: "voice",
-    mode: "outgoing",
-    status: "ringing",
-    localStream: null,
-    remoteStream: null,
-  });
+  const callModalRef = useRef(EMPTY_CALL);
 
-  const mediaRecorderRef = useRef(null);
-  const mediaChunksRef = useRef([]);
-  const messagesEndRef = useRef(null);
+  const meRef = useRef(null);
+
+useEffect(() => {
+  connectSocket();
+}, []);
+
+
+
+
+
+  const conversationsRef = useRef([]);
+  const selectedConversationRef = useRef(null);
+
   const peerRef = useRef(null);
   const localStreamRef = useRef(null);
+  const pendingIceCandidatesRef = useRef([]);
+
   const remoteAudioRef = useRef(null);
   const remoteVideoRef = useRef(null);
   const localVideoRef = useRef(null);
-  const pendingIceCandidatesRef = useRef([]);
 
-  const otherUser = useMemo(() => {
-    return selectedConversation?.otherUser || null;
-  }, [selectedConversation]);
+  const callTimeoutRef = useRef(null);
+  const callStartedAtRef = useRef(null);
+  const callLogSavedRef = useRef(false);
+  const callStartingRef = useRef(false);
+
+  const mediaInputRef = useRef(null);
+  const mediaRecorderRef = useRef(null);
+  const mediaChunksRef = useRef([]);
+
+  const messagesEndRef = useRef(null);
+  const messagesRequestRef = useRef(0);
+
+  const typingTimerRef = useRef(null);
+  const longPressTimerRef = useRef(null);
+  const longPressTriggeredRef = useRef(false);
+
+  // ==================================================
+  // DERIVED VALUES
+  // ==================================================
+
+  const otherUser = useMemo(
+    () => selectedConversation?.otherUser || null,
+    [selectedConversation]
+  );
 
   const isSearchingConnections = search.trim().length > 0;
+
+  const isBlockedForMe =
+    selectedConversation?.blockedBy &&
+    String(selectedConversation.blockedBy) !== String(me?._id);
+
+  const iBlockedThisUser =
+    String(selectedConversation?.blockedBy || "") === String(me?._id);
+
+  // ==================================================
+  // KEEP REFS SYNCHRONIZED
+  // ==================================================
+
+  useEffect(() => {
+    meRef.current = me;
+  }, [me]);
+
+  useEffect(() => {
+    conversationsRef.current = conversations;
+  }, [conversations]);
+
+  useEffect(() => {
+    selectedConversationRef.current = selectedConversation;
+  }, [selectedConversation]);
+
+  useEffect(() => {
+    callModalRef.current = callModal;
+  }, [callModal]);
+
+
+
+  
+
+  // ==================================================
+  // INITIAL LOAD AND CLEANUP
+  // ==================================================
 
   useEffect(() => {
     fetchMe();
     fetchConversations();
     fetchConnections();
+
+    return () => {
+      clearTimeout(typingTimerRef.current);
+      clearTimeout(longPressTimerRef.current);
+      clearTimeout(callTimeoutRef.current);
+
+      if (mediaRecorderRef.current?.state === "recording") {
+        mediaRecorderRef.current.stop();
+      }
+
+      if (peerRef.current) {
+        peerRef.current.onicecandidate = null;
+        peerRef.current.ontrack = null;
+        peerRef.current.onconnectionstatechange = null;
+        peerRef.current.close();
+        peerRef.current = null;
+      }
+
+      if (localStreamRef.current) {
+        localStreamRef.current.getTracks().forEach((track) => track.stop());
+        localStreamRef.current = null;
+      }
+
+      if (mediaPreview) URL.revokeObjectURL(mediaPreview);
+      if (audioPreview) URL.revokeObjectURL(audioPreview);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     setShowDetails(false);
   }, [selectedConversation?._id]);
 
-  useEffect(() => {
-    if (!me?._id) return;
-
-    socket.emit("join_user_room", me._id);
-
-    socket.on("new_message", handleIncomingMessage);
-    socket.on("conversation_updated", handleConversationUpdated);
-    socket.on("messages_seen", handleMessagesSeen);
-    socket.on("typing", handleTyping);
-    socket.on("stop_typing", handleStopTyping);
-    socket.on("conversation_blocked", handleBlocked);
-    socket.on("conversation_unblocked", handleUnblocked);
-
-    socket.on("incoming_call", handleIncomingCall);
-    socket.on("call_answered", handleCallAnswered);
-    socket.on("ice_candidate", handleIceCandidate);
-    socket.on("call_rejected", handleCallRejected);
-    socket.on("call_ended", handleCallEnded);
-
-    return () => {
-      socket.off("new_message", handleIncomingMessage);
-      socket.off("conversation_updated", handleConversationUpdated);
-      socket.off("messages_seen", handleMessagesSeen);
-      socket.off("typing", handleTyping);
-      socket.off("stop_typing", handleStopTyping);
-      socket.off("conversation_blocked", handleBlocked);
-      socket.off("conversation_unblocked", handleUnblocked);
-
-      socket.off("incoming_call", handleIncomingCall);
-      socket.off("call_answered", handleCallAnswered);
-      socket.off("ice_candidate", handleIceCandidate);
-      socket.off("call_rejected", handleCallRejected);
-      socket.off("call_ended", handleCallEnded);
-    };
-  }, [me, selectedConversation]);
+  // ==================================================
+  // SEARCH
+  // ==================================================
 
   useEffect(() => {
-    const q = search.trim().toLowerCase();
+    const query = search.trim().toLowerCase();
 
-    if (!q) {
+    if (!query) {
       setFilteredConversations(conversations);
       setSearchedConnections([]);
       return;
     }
 
-    const filteredConv = conversations.filter((item) =>
-      item.otherUser?.name?.toLowerCase().includes(q),
+    setFilteredConversations(
+      conversations.filter((item) =>
+        item.otherUser?.name?.toLowerCase().includes(query)
+      )
     );
-    setFilteredConversations(filteredConv);
 
-    const filteredConn = connections.filter((item) =>
-      item.name?.toLowerCase().includes(q),
+    setSearchedConnections(
+      connections.filter((item) =>
+        item.name?.toLowerCase().includes(query)
+      )
     );
-    setSearchedConnections(filteredConn);
   }, [search, conversations, connections]);
-  useEffect(() => {
-    if (!messages.length) return;
 
-    requestAnimationFrame(() => {
-      messagesEndRef.current?.scrollIntoView({
-        behavior: "auto",
-        block: "end",
-      });
+  // ==================================================
+  // SCROLL
+  // ==================================================
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "auto",
+      block: "end",
     });
   }, [messages]);
 
+  // ==================================================
+  // SELECTED CONVERSATION
+  // ==================================================
+
   useEffect(() => {
-    if (!selectedConversation?._id) return;
-    socket.emit("join_conversation", selectedConversation._id);
-    fetchMessages(selectedConversation._id);
-    markSeen(selectedConversation._id);
+    const conversationId = selectedConversation?._id;
+
+    if (!conversationId) {
+      setMessages([]);
+      setTypingUser("");
+      return;
+    }
+
+    socket.emit("join_conversation", String(conversationId));
+
+    fetchMessages(conversationId);
+    markSeen(conversationId);
+    clearLocalUnread(conversationId);
   }, [selectedConversation?._id]);
 
+  // ==================================================
+  // SOCKET EVENTS
+  // ==================================================
+
   useEffect(() => {
-    // LOCAL VIDEO
-    if (localVideoRef.current && callModal.localStream) {
-      console.log("🎥 Setting local video");
+    if (!me?._id) return;
+    console.log("StudentConversations mounted. User ID:", me._id);
 
-      localVideoRef.current.srcObject = callModal.localStream;
-    }
+    const joinRooms = () => {
+  console.log("Joining personal socket room:", me._id);
 
-    // REMOTE AUDIO
-    if (
-      remoteAudioRef.current &&
-      callModal.remoteStream &&
-      callModal.type === "voice"
-    ) {
-      console.log("🔊 Setting remote audio");
+  socket.emit("join_user_room", String(me._id));
 
-      remoteAudioRef.current.srcObject = callModal.remoteStream;
-    }
+  const conversationId =
+    selectedConversationRef.current?._id;
 
-    // REMOTE VIDEO
-    if (
-      remoteVideoRef.current &&
-      callModal.remoteStream &&
-      callModal.type === "video"
-    ) {
-      console.log("🎥 Setting remote video");
+  if (conversationId) {
+    socket.emit("join_conversation", String(conversationId));
+  }
+};
 
-      remoteVideoRef.current.srcObject = callModal.remoteStream;
+    const onIncomingMessage = (message) => {
+      const incomingConversationId = String(
+        message.conversationId?._id || message.conversationId
+      );
 
-      remoteVideoRef.current.play().catch((err) => {
-        console.log("Remote video autoplay blocked:", err);
-      });
-    }
-  }, [callModal.localStream, callModal.remoteStream, callModal.type]);
+      const activeConversationId = String(
+        selectedConversationRef.current?._id || ""
+      );
+
+      if (activeConversationId === incomingConversationId) {
+        setMessages((previous) => {
+          const exists = previous.some(
+            (item) => String(item._id) === String(message._id)
+          );
+
+          return exists ? previous : [...previous, message];
+        });
+
+        markSeen(incomingConversationId);
+      }
+
+      fetchConversations();
+    };
+
+    const onConversationUpdated = () => {
+      fetchConversations();
+    };
+
+    const onMessagesSeen = ({ conversationId, seenBy }) => {
+      if (
+        String(selectedConversationRef.current?._id) !==
+        String(conversationId)
+      ) {
+        return;
+      }
+
+      setMessages((previous) =>
+        previous.map((message) => {
+          const seenByList = message.seenBy || [];
+
+          const alreadySeen = seenByList.some(
+            (id) => String(id) === String(seenBy)
+          );
+
+          return alreadySeen
+            ? message
+            : {
+                ...message,
+                seenBy: [...seenByList, seenBy],
+              };
+        })
+      );
+    };
+
+    const onTyping = ({ conversationId, userId }) => {
+      const active = selectedConversationRef.current;
+
+      if (
+        String(active?._id) === String(conversationId) &&
+        String(active?.otherUser?._id) === String(userId)
+      ) {
+        setTypingUser(active.otherUser?.name || "Typing...");
+      }
+    };
+
+    const onStopTyping = ({ conversationId }) => {
+      if (
+        String(selectedConversationRef.current?._id) ===
+        String(conversationId)
+      ) {
+        setTypingUser("");
+      }
+    };
+
+
+    const onIncomingCall = (data) => {
+  console.log("INCOMING CALL EVENT RECEIVED:", data);
+  handleIncomingCall(data);
+};
+
+    const onCallAnswered = (data) => handleCallAnswered(data);
+    const onIceCandidate = (data) => handleIceCandidate(data);
+    const onCallRejected = (data) => handleCallRejected(data);
+    const onCallEnded = (data) => handleCallEnded(data);
+
+    socket.on("connect", joinRooms);
+
+    if (socket.connected) joinRooms();
+
+    socket.on("new_message", onIncomingMessage);
+    socket.on("conversation_updated", onConversationUpdated);
+    socket.on("messages_seen", onMessagesSeen);
+
+    socket.on("typing", onTyping);
+    socket.on("stop_typing", onStopTyping);
+
+    socket.on("incoming_call", onIncomingCall);
+    socket.on("call_answered", onCallAnswered);
+    socket.on("ice_candidate", onIceCandidate);
+    socket.on("call_rejected", onCallRejected);
+    socket.on("call_ended", onCallEnded);
+
+    return () => {
+      socket.off("connect", joinRooms);
+
+      socket.off("new_message", onIncomingMessage);
+      socket.off("conversation_updated", onConversationUpdated);
+      socket.off("messages_seen", onMessagesSeen);
+
+      socket.off("typing", onTyping);
+      socket.off("stop_typing", onStopTyping);
+
+      socket.off("incoming_call", onIncomingCall);
+      socket.off("call_answered", onCallAnswered);
+      socket.off("ice_candidate", onIceCandidate);
+      socket.off("call_rejected", onCallRejected);
+      socket.off("call_ended", onCallEnded);
+    };
+  }, [me?._id]);
+
+  // ==================================================
+  // PROFILE API
+  // ==================================================
 
   const fetchMe = async () => {
     try {
-      const res = await axios.get(`${API_BASE}/api/student/profile/me`, {
-        withCredentials: true,
-      });
-      setMe(res.data.profile);
-    } catch (err) {
-      console.error("fetchMe error", err);
+      const response = await axios.get(
+        `${API_BASE}/api/student/profile/me`,
+        { withCredentials: true }
+      );
+
+      setMe(response.data.profile || null);
+    } catch (error) {
+      console.error("fetchMe error:", error);
     }
   };
 
+  // ==================================================
+  // CONNECTIONS API
+  // ==================================================
+
   const fetchConnections = async () => {
     try {
-      const res = await axios.get(`${API_BASE}/api/student/connections`, {
-        withCredentials: true,
-      });
+      const response = await axios.get(
+        `${API_BASE}/api/student/connections`,
+        { withCredentials: true }
+      );
 
-      const formatted = Array.isArray(res.data)
-        ? res.data.map((item) => ({
+      const formatted = Array.isArray(response.data)
+        ? response.data.map((item) => ({
             _id: item._id,
             name: item.name || "",
             email: item.email || "",
@@ -267,60 +492,91 @@ export default function StudentConversations() {
         : [];
 
       setConnections(formatted);
-    } catch (err) {
-      console.error("fetchConnections error", err);
+    } catch (error) {
+      console.error("fetchConnections error:", error);
       setConnections([]);
     }
   };
 
+  // ==================================================
+  // CONVERSATIONS API
+  // ==================================================
+
   const fetchConversations = async () => {
     try {
       setLoadingConversations(true);
-      const res = await axios.get(`${API_BASE}/api/chat/conversations`, {
-        withCredentials: true,
-      });
 
-      const list = Array.isArray(res.data) ? res.data : [];
+      const response = await axios.get(
+        `${API_BASE}/api/chat/conversations`,
+        { withCredentials: true }
+      );
+
+      const list = Array.isArray(response.data) ? response.data : [];
+
+      conversationsRef.current = list;
       setConversations(list);
       setFilteredConversations(list);
 
-      if (
-        !selectedConversation?._id &&
-        window.innerWidth > 768 &&
-        list.length
-      ) {
-        setSelectedConversation(list[0]);
-      } else if (selectedConversation?._id) {
+      const currentId = selectedConversationRef.current?._id;
+
+      if (currentId) {
         const updatedSelected = list.find(
-          (item) => item._id === selectedConversation._id,
+          (item) => String(item._id) === String(currentId)
         );
 
         if (updatedSelected) {
+          selectedConversationRef.current = updatedSelected;
           setSelectedConversation(updatedSelected);
         }
+      } else if (window.innerWidth > 768 && list.length > 0) {
+        setSelectedConversation(list[0]);
       }
-    } catch (err) {
-      console.error("fetchConversations error", err);
+    } catch (error) {
+      console.error("fetchConversations error:", error);
     } finally {
       setLoadingConversations(false);
     }
   };
 
+  // ==================================================
+  // MESSAGES API
+  // ==================================================
+
   const fetchMessages = async (conversationId) => {
+    const requestId = ++messagesRequestRef.current;
+
     try {
       setLoadingMessages(true);
-      const res = await axios.get(
+
+      const response = await axios.get(
         `${API_BASE}/api/chat/${conversationId}/messages`,
-        {
-          withCredentials: true,
-        },
+        { withCredentials: true }
       );
-      setMessages(Array.isArray(res.data.messages) ? res.data.messages : []);
-    } catch (err) {
-      console.error("fetchMessages error", err);
-      setMessages([]);
+
+      if (requestId !== messagesRequestRef.current) return;
+
+      if (
+        String(selectedConversationRef.current?._id) !==
+        String(conversationId)
+      ) {
+        return;
+      }
+
+      setMessages(
+        Array.isArray(response.data.messages)
+          ? response.data.messages
+          : []
+      );
+    } catch (error) {
+      console.error("fetchMessages error:", error);
+
+      if (requestId === messagesRequestRef.current) {
+        setMessages([]);
+      }
     } finally {
-      setLoadingMessages(false);
+      if (requestId === messagesRequestRef.current) {
+        setLoadingMessages(false);
+      }
     }
   };
 
@@ -329,132 +585,163 @@ export default function StudentConversations() {
       await axios.put(
         `${API_BASE}/api/chat/${conversationId}/seen`,
         {},
-        { withCredentials: true },
+        { withCredentials: true }
       );
-    } catch (err) {
-      console.error("markSeen error", err);
+    } catch (error) {
+      console.error("markSeen error:", error);
     }
   };
 
-  const handleConversationUpdated = async () => {
-    await fetchConversations();
-  };
-
-  const handleIncomingMessage = (incoming) => {
-    if (selectedConversation?._id === incoming.conversationId) {
-      setMessages((prev) => [...prev, incoming]);
-      markSeen(incoming.conversationId);
-    }
-    fetchConversations();
-  };
-
-  const handleMessagesSeen = ({ conversationId, seenBy }) => {
-    if (selectedConversation?._id !== conversationId) return;
-
-    setMessages((prev) =>
-      prev.map((msg) => {
-        if (!msg.seenBy?.includes(seenBy)) {
-          return { ...msg, seenBy: [...(msg.seenBy || []), seenBy] };
-        }
-        return msg;
-      }),
-    );
-  };
-
-  const handleTyping = ({ conversationId, userId }) => {
-    if (
-      selectedConversation?._id === conversationId &&
-      otherUser?._id === userId
-    ) {
-      setTypingUser(otherUser?.name || "Typing...");
-    }
-  };
-
-  const handleStopTyping = ({ conversationId }) => {
-    if (selectedConversation?._id === conversationId) {
-      setTypingUser("");
-    }
-  };
-
-  const handleBlocked = ({ conversationId, blockedBy }) => {
-    if (selectedConversation?._id === conversationId) {
-      setSelectedConversation((prev) => ({
-        ...prev,
-        blockedBy,
-      }));
-    }
-    fetchConversations();
-  };
-
-  const handleUnblocked = ({ conversationId }) => {
-    if (selectedConversation?._id === conversationId) {
-      setSelectedConversation((prev) => ({
-        ...prev,
-        blockedBy: null,
-      }));
-    }
-    fetchConversations();
-  };
-
-  const handleSearchChange = (e) => {
-    setSearch(e.target.value);
-  };
+  // ==================================================
+  // OPEN CHAT
+  // ==================================================
 
   const openConversationFromConnection = async (connectionUser) => {
     try {
-      let foundConversation = conversations.find(
-        (conv) => String(conv.otherUser?._id) === String(connectionUser._id),
+      let conversation = conversationsRef.current.find(
+        (item) =>
+          String(item.otherUser?._id) === String(connectionUser._id)
       );
 
-      // ✅ If not found → CREATE conversation
-      if (!foundConversation) {
-        const res = await axios.post(
+      if (!conversation) {
+        const response = await axios.post(
           `${API_BASE}/api/chat/create`,
           { userId: connectionUser._id },
-          { withCredentials: true },
+          { withCredentials: true }
         );
 
-        foundConversation = res.data.conversation;
+        conversation = response.data.conversation;
       }
 
-      if (foundConversation) {
-        setSelectedConversation(foundConversation);
+      if (conversation) {
+        setSelectedConversation(conversation);
         setSearch("");
         setMobileChatOpen(true);
         fetchConversations();
       }
-    } catch (err) {
-      console.error("openConversation error:", err);
-      alert(err?.response?.data?.message || "Failed to open chat");
+    } catch (error) {
+      console.error("openConversation error:", error);
+
+      alert(
+        error?.response?.data?.message || "Failed to open chat"
+      );
     }
   };
 
-  const onTextChange = (e) => {
-    setText(e.target.value);
+  useEffect(() => {
+    const openUser = location.state?.openUser;
 
-    if (selectedConversation?._id && me?._id) {
-      socket.emit("typing", {
-        conversationId: selectedConversation._id,
-        userId: me._id,
-      });
+    if (!openUser?._id) return;
 
-      clearTimeout(window.typingTimer);
-      window.typingTimer = setTimeout(() => {
-        socket.emit("stop_typing", {
-          conversationId: selectedConversation._id,
-          userId: me._id,
+    openConversationFromConnection(openUser);
+    window.history.replaceState({}, document.title);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
+
+  // ==================================================
+  // TYPING
+  // ==================================================
+
+  const handleSearchChange = (event) => {
+    setSearch(event.target.value);
+  };
+
+  const onTextChange = (event) => {
+    const value = event.target.value;
+    setText(value);
+
+    const conversationId = selectedConversationRef.current?._id;
+    const userId = meRef.current?._id;
+
+    if (!conversationId || !userId) return;
+
+    socket.emit("typing", { conversationId, userId });
+
+    clearTimeout(typingTimerRef.current);
+
+    typingTimerRef.current = setTimeout(() => {
+      socket.emit("stop_typing", { conversationId, userId });
+    }, 900);
+  };
+
+  // ==================================================
+  // SEND MESSAGE
+  // ==================================================
+
+  const sendMessage = async (payload) => {
+    const conversationId = selectedConversationRef.current?._id;
+
+    if (!conversationId) return false;
+
+    try {
+      const response = await axios.post(
+        `${API_BASE}/api/chat/${conversationId}/message`,
+        payload,
+        { withCredentials: true }
+      );
+
+      const sentMessage = response.data.chatMessage;
+
+      if (sentMessage) {
+        setMessages((previous) => {
+          const exists = previous.some(
+            (item) => String(item._id) === String(sentMessage._id)
+          );
+
+          return exists ? previous : [...previous, sentMessage];
         });
-      }, 900);
+      }
+
+      setText("");
+      setShowStickerPicker(false);
+      setShowMediaModal(false);
+
+      fetchConversations();
+
+      return true;
+    } catch (error) {
+      console.error("sendMessage error:", error);
+
+      alert(
+        error?.response?.data?.message || "Failed to send message"
+      );
+
+      return false;
     }
   };
+
+  const handleSendText = async () => {
+    const cleanText = text.trim();
+
+    if (!cleanText) return;
+
+    await sendMessage({
+      text: cleanText,
+      messageType: "text",
+    });
+  };
+
+  const handleSendSticker = async (emoji) => {
+    await sendMessage({
+      sticker: emoji,
+      messageType: "sticker",
+    });
+  };
+
+  // ==================================================
+  // PIN / MUTE / UNREAD
+  // ==================================================
 
   const togglePinChat = (id) => {
-    setPinnedIds((prev) => {
-      const updated = prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id];
+    setPinnedIds((previous) => {
+      const updated = previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id];
 
-      localStorage.setItem("student_pinned_chats", JSON.stringify(updated));
+      localStorage.setItem(
+        "student_pinned_chats",
+        JSON.stringify(updated)
+      );
 
       return updated;
     });
@@ -463,12 +750,15 @@ export default function StudentConversations() {
   };
 
   const toggleMuteChat = (id) => {
-    setMutedIds((prev) => {
-      const updated = prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id];
+    setMutedIds((previous) => {
+      const updated = previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id];
 
-      localStorage.setItem("student_muted_chats", JSON.stringify(updated));
+      localStorage.setItem(
+        "student_muted_chats",
+        JSON.stringify(updated)
+      );
 
       return updated;
     });
@@ -477,62 +767,99 @@ export default function StudentConversations() {
   };
 
   const markChatUnread = (id) => {
-    setLocallyUnreadIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    setLocallyUnreadIds((previous) =>
+      previous.includes(id) ? previous : [...previous, id]
+    );
 
     setActiveMenuId(null);
   };
 
   const clearLocalUnread = (id) => {
-    setLocallyUnreadIds((prev) => prev.filter((item) => item !== id));
+    setLocallyUnreadIds((previous) =>
+      previous.filter((item) => item !== id)
+    );
   };
+
+  // ==================================================
+  // DELETE CONVERSATION
+  // ==================================================
 
   const handleDeleteConversation = async (conversation) => {
     const conversationId = conversation._id;
 
-    const ok = window.confirm(
-      `Delete chat with ${conversation.otherUser?.name || "this student"}?`,
+    const confirmed = window.confirm(
+      `Delete chat with ${
+        conversation.otherUser?.name || "this student"
+      }?`
     );
 
-    if (!ok) return;
+    if (!confirmed) return;
 
     try {
-      await axios.delete(`${API_BASE}/api/chat/${conversationId}/delete`, {
-        withCredentials: true,
-      });
-
-      setConversations((prev) =>
-        prev.filter((item) => item._id !== conversationId),
+      await axios.delete(
+        `${API_BASE}/api/chat/${conversationId}/delete`,
+        { withCredentials: true }
       );
 
-      setFilteredConversations((prev) =>
-        prev.filter((item) => item._id !== conversationId),
+      setConversations((previous) =>
+        previous.filter(
+          (item) => String(item._id) !== String(conversationId)
+        )
       );
 
-      setLocallyUnreadIds((prev) => prev.filter((id) => id !== conversationId));
+      setFilteredConversations((previous) =>
+        previous.filter(
+          (item) => String(item._id) !== String(conversationId)
+        )
+      );
 
-      setPinnedIds((prev) => {
-        const updated = prev.filter((id) => id !== conversationId);
-        localStorage.setItem("student_pinned_chats", JSON.stringify(updated));
+      setLocallyUnreadIds((previous) =>
+        previous.filter((id) => String(id) !== String(conversationId))
+      );
+
+      setPinnedIds((previous) => {
+        const updated = previous.filter(
+          (id) => String(id) !== String(conversationId)
+        );
+
+        localStorage.setItem(
+          "student_pinned_chats",
+          JSON.stringify(updated)
+        );
+
         return updated;
       });
 
-      setMutedIds((prev) => {
-        const updated = prev.filter((id) => id !== conversationId);
-        localStorage.setItem("student_muted_chats", JSON.stringify(updated));
+      setMutedIds((previous) => {
+        const updated = previous.filter(
+          (id) => String(id) !== String(conversationId)
+        );
+
+        localStorage.setItem(
+          "student_muted_chats",
+          JSON.stringify(updated)
+        );
+
         return updated;
       });
 
-      if (selectedConversation?._id === conversationId) {
+      if (
+        String(selectedConversationRef.current?._id) ===
+        String(conversationId)
+      ) {
+        selectedConversationRef.current = null;
         setSelectedConversation(null);
         setMessages([]);
         setMobileChatOpen(false);
       }
 
       setActiveMenuId(null);
-    } catch (err) {
-      console.error("Delete conversation error:", err);
+    } catch (error) {
+      console.error("Delete conversation error:", error);
 
-      alert(err?.response?.data?.message || "Failed to delete chat");
+      alert(
+        error?.response?.data?.message || "Failed to delete chat"
+      );
     }
   };
 
@@ -553,700 +880,233 @@ export default function StudentConversations() {
     clearTimeout(longPressTimerRef.current);
   };
 
-  useEffect(() => {
-    const openUser = location.state?.openUser;
-
-    if (!openUser?._id) return;
-
-    openConversationFromConnection(openUser);
-
-    // Clear navigation state after opening
-    window.history.replaceState({}, document.title);
-  }, [location.key]);
-
-  const sendMessage = async (payload) => {
-    try {
-      if (!selectedConversation?._id) return false;
-
-      await axios.post(
-        `${API_BASE}/api/chat/${selectedConversation._id}/message`,
-        payload,
-        { withCredentials: true },
-      );
-
-      setText("");
-      setImageUrl("");
-      setVideoUrl("");
-      setAudioPreview("");
-      setShowStickerPicker(false);
-      setShowMediaModal(false);
-
-      return true;
-    } catch (err) {
-      console.error("sendMessage error", err);
-      alert(err?.response?.data?.message || "Failed to send message");
-      return false;
-    }
-  };
-
-  const handleSendText = async () => {
-    const clean = text.trim();
-    if (!clean) return;
-    await sendMessage({
-      text: clean,
-      messageType: "text",
-    });
-  };
-
-  const handleSendImage = async () => {
-    if (!imageUrl.trim()) return;
-    await sendMessage({
-      image: imageUrl.trim(),
-      messageType: "image",
-    });
-  };
-
-  const handleSendVideo = async () => {
-    if (!videoUrl.trim()) return;
-    await sendMessage({
-      video: videoUrl.trim(),
-      messageType: "video",
-    });
-  };
-
-  const handleSendSticker = async (emoji) => {
-    await sendMessage({
-      sticker: emoji,
-      messageType: "sticker",
-    });
-  };
-
-  const startRecording = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = recorder;
-      mediaChunksRef.current = [];
-
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          mediaChunksRef.current.push(event.data);
-        }
-      };
-
-      recorder.onstop = () => {
-        const blob = new Blob(mediaChunksRef.current, { type: "audio/webm" });
-        const audioUrl = URL.createObjectURL(blob);
-        setAudioPreview(audioUrl);
-        stream.getTracks().forEach((track) => track.stop());
-      };
-
-      recorder.start();
-      setRecording(true);
-    } catch (err) {
-      console.error("recording error", err);
-      alert("Microphone permission denied or unsupported browser");
-    }
-  };
-
-  const stopRecording = () => {
-    if (!mediaRecorderRef.current) return;
-    mediaRecorderRef.current.stop();
-    setRecording(false);
-  };
-
-  const handleSendAudio = async () => {
-    if (!audioPreview) return;
-    await sendMessage({
-      audio: audioPreview,
-      messageType: "audio",
-    });
-  };
+  // ==================================================
+  // BLOCK / UNBLOCK
+  // ==================================================
 
   const handleBlockToggle = async () => {
-    try {
-      if (!selectedConversation?._id) return;
+    const conversationId = selectedConversationRef.current?._id;
 
-      if (selectedConversation?.blockedBy === me?._id) {
+    if (!conversationId) return;
+
+    try {
+      if (iBlockedThisUser) {
         await axios.put(
-          `${API_BASE}/api/chat/${selectedConversation._id}/unblock`,
+          `${API_BASE}/api/chat/${conversationId}/unblock`,
           {},
-          { withCredentials: true },
+          { withCredentials: true }
         );
       } else {
         await axios.put(
-          `${API_BASE}/api/chat/${selectedConversation._id}/block`,
+          `${API_BASE}/api/chat/${conversationId}/block`,
           { reason: "Blocked from chat" },
-          { withCredentials: true },
+          { withCredentials: true }
         );
       }
 
-      fetchConversations();
-      if (selectedConversation?._id) fetchMessages(selectedConversation._id);
-    } catch (err) {
-      console.error("block toggle error", err);
-      alert(err?.response?.data?.message || "Failed to update block");
+      await fetchConversations();
+
+      const activeId = selectedConversationRef.current?._id;
+
+      if (activeId) await fetchMessages(activeId);
+    } catch (error) {
+      console.error("block toggle error:", error);
+
+      alert(
+        error?.response?.data?.message || "Failed to update block"
+      );
     }
   };
 
-  const handleReport = async () => {
-    try {
-      if (!selectedConversation?._id) return;
+  // ==================================================
+  // REPORT
+  // ==================================================
 
+  const handleReport = async () => {
+    const conversationId = selectedConversationRef.current?._id;
+
+    if (!conversationId || !reportReason) {
+      alert("Please select a report reason.");
+      return;
+    }
+
+    try {
       await axios.post(
-        `${API_BASE}/api/chat/${selectedConversation._id}/report`,
+        `${API_BASE}/api/chat/${conversationId}/report`,
         {
           reason: reportReason,
           description: reportDescription,
         },
-        { withCredentials: true },
+        { withCredentials: true }
       );
 
       setShowReportModal(false);
       setReportReason("");
       setReportDescription("");
+
       alert("Reported successfully");
-    } catch (err) {
-      console.error("report error", err);
-      alert(err?.response?.data?.message || "Failed to report");
+    } catch (error) {
+      console.error("report error:", error);
+
+      alert(
+        error?.response?.data?.message || "Failed to report"
+      );
     }
   };
 
   const handleDeleteChat = async () => {
+    const conversationId = selectedConversationRef.current?._id;
+
+    if (!conversationId) return;
+
+    if (!window.confirm("Delete this chat for you?")) return;
+
     try {
-      if (!selectedConversation?._id) return;
-
-      const ok = window.confirm("Delete this chat for you?");
-      if (!ok) return;
-
       await axios.delete(
-        `${API_BASE}/api/chat/${selectedConversation._id}/delete`,
-        { withCredentials: true },
+        `${API_BASE}/api/chat/${conversationId}/delete`,
+        { withCredentials: true }
       );
 
+      selectedConversationRef.current = null;
       setSelectedConversation(null);
       setMessages([]);
+      setShowDetails(false);
+      setMobileChatOpen(false);
+
       fetchConversations();
-    } catch (err) {
-      console.error("delete chat error", err);
-      alert(err?.response?.data?.message || "Failed to delete chat");
+    } catch (error) {
+      console.error("delete chat error:", error);
+
+      alert(
+        error?.response?.data?.message || "Failed to delete chat"
+      );
     }
   };
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "auto",
-      block: "end",
-    });
-  };
-  const isBlockedForMe =
-    selectedConversation?.blockedBy &&
-    selectedConversation?.blockedBy !== me?._id;
+  // ==================================================
+  // VOICE RECORDING
+  // ==================================================
 
-  const iBlockedThisUser = selectedConversation?.blockedBy === me?._id;
+  const startRecording = async () => {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("Microphone is not supported.");
+      }
 
-  const formatTime = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return date.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+      });
 
-  const formatConversationTime = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return date.toLocaleDateString([], {
-      day: "numeric",
-      month: "short",
-    });
-  };
+      const recorder = new MediaRecorder(stream);
 
-  const renderMessage = (msg) => {
-    const isMine = String(msg.sender?._id || msg.sender) === String(me?._id);
+      mediaRecorderRef.current = recorder;
+      mediaChunksRef.current = [];
 
-    return (
-      <div
-        key={msg._id}
-        className={`chat-message-row ${isMine ? "mine" : "theirs"}`}
-      >
-        <div className={`chat-bubble ${isMine ? "mine" : "theirs"}`}>
-          {msg.messageType === "text" && <p>{msg.text}</p>}
+      recorder.ondataavailable = (event) => {
+        if (event.data?.size > 0) {
+          mediaChunksRef.current.push(event.data);
+        }
+      };
 
-          {msg.messageType === "image" && msg.image && (
-            <img src={msg.image} alt="chat-img" className="chat-media" />
-          )}
+      recorder.onstop = () => {
+        const mimeType = recorder.mimeType || "audio/webm";
 
-          {msg.messageType === "video" && msg.video && (
-            <video src={msg.video} controls className="chat-media" />
-          )}
-
-          {msg.messageType === "audio" && msg.audio && (
-            <audio src={msg.audio} controls className="chat-audio" />
-          )}
-
-          {msg.messageType === "sticker" && (
-            <div className="chat-sticker">{msg.sticker}</div>
-          )}
-
-          {msg.messageType === "call" && (
-            <div className="chat-call-log">
-              <span>📞 {msg.text}</span>
-            </div>
-          )}
-
-          <div className="chat-meta">
-            <span>{formatTime(msg.createdAt)}</span>
-            {isMine && (
-              <span className="seen-text">
-                {msg.seenBy?.length > 1 ? "Seen" : "Sent"}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  // CALLING SAME AS BEFORE
-
-  const createPeerConnection = (toUserId, conversationId) => {
-    const pc = new RTCPeerConnection({
-      iceServers: [
-        {
-          urls: "stun:stun.l.google.com:19302",
-        },
-        {
-          urls: "stun:stun1.l.google.com:19302",
-        },
-      ],
-    });
-
-    // ICE candidates
-    pc.onicecandidate = (event) => {
-      if (event.candidate) {
-        console.log("🧊 Sending ICE candidate");
-
-        socket.emit("ice_candidate", {
-          toUserId,
-          candidate: event.candidate,
-          conversationId,
+        const blob = new Blob(mediaChunksRef.current, {
+          type: mimeType,
         });
-      }
-    };
 
-    // Remote audio/video
-    pc.ontrack = (event) => {
-      console.log("🎥 REMOTE TRACK RECEIVED:", event.track.kind);
+        const url = URL.createObjectURL(blob);
 
-      console.log("🎥 Remote stream:", event.streams[0]);
+        setAudioBlob(blob);
 
-      if (event.streams && event.streams[0]) {
-        const remoteStream = event.streams[0];
+        setAudioPreview((previous) => {
+          if (previous) URL.revokeObjectURL(previous);
+          return url;
+        });
 
-        console.log("🎥 Remote video tracks:", remoteStream.getVideoTracks());
+        stream.getTracks().forEach((track) => track.stop());
+      };
 
-        console.log("🔊 Remote audio tracks:", remoteStream.getAudioTracks());
+      recorder.start();
+      setRecording(true);
+    } catch (error) {
+      console.error("recording error:", error);
 
-        setCallModal((prev) => ({
-          ...prev,
-          remoteStream,
-        }));
-      }
-    };
-
-    // Connection state
-    pc.onconnectionstatechange = () => {
-      console.log("📡 WebRTC connection:", pc.connectionState);
-
-      if (pc.connectionState === "failed") {
-        console.error("❌ WebRTC connection failed");
-      }
-
-      if (pc.connectionState === "connected") {
-        console.log("✅ WebRTC connected");
-      }
-    };
-
-    // ICE state
-    pc.oniceconnectionstatechange = () => {
-      console.log("🧊 ICE state:", pc.iceConnectionState);
-    };
-
-    peerRef.current = pc;
-
-    return pc;
-  };
-
-  const startCall = async (type) => {
-    try {
-      pendingIceCandidatesRef.current = [];
-      if (!selectedConversation || !otherUser || !me) {
-        console.log("❌ Missing call information");
-        return;
-      }
-
-      console.log("📞 Starting", type, "call");
-
-      const constraints =
-        type === "video"
-          ? {
-              audio: true,
-              video: {
-                width: { ideal: 1280 },
-                height: { ideal: 720 },
-                facingMode: "user",
-              },
-            }
-          : {
-              audio: true,
-              video: false,
-            };
-
-      console.log("🎤 Requesting media:", constraints);
-
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
-
-      console.log("✅ Local stream received");
-      console.log("🎥 Local video tracks:", stream.getVideoTracks());
-      console.log("🔊 Local audio tracks:", stream.getAudioTracks());
-
-      localStreamRef.current = stream;
-
-      // IMPORTANT:
-      // Show our own camera immediately
-      setCallModal({
-        open: true,
-        type,
-        mode: "outgoing",
-        status: "ringing",
-        localStream: stream,
-        remoteStream: null,
-      });
-
-      const pc = createPeerConnection(otherUser._id, selectedConversation._id);
-
-      // Add ALL local tracks
-      stream.getTracks().forEach((track) => {
-        console.log("➕ Adding local track:", track.kind);
-
-        pc.addTrack(track, stream);
-      });
-
-      const offer = await pc.createOffer();
-
-      await pc.setLocalDescription(offer);
-
-      console.log("📤 Sending offer");
-
-      socket.emit("call_user", {
-        toUserId: otherUser._id,
-
-        offer,
-
-        conversationId: selectedConversation._id,
-
-        callType: type,
-
-        fromUser: {
-          _id: me._id,
-          name: me.name,
-          avatar: me.avatar || "",
-        },
-      });
-    } catch (err) {
-      console.error("❌ startCall error:", err);
-
-      alert(err?.message || "Unable to access camera/microphone");
+      alert(
+        error?.message ||
+        "Microphone permission denied or unsupported browser"
+      );
     }
   };
 
-  const handleIncomingCall = async ({
-    offer,
-    conversationId,
-    callType,
-    fromUser,
-  }) => {
-    console.log("📞 INCOMING CALL");
-
-    console.log("Call type:", callType);
-
-    console.log("Conversation:", conversationId);
-
-    console.log("From:", fromUser);
-
-    if (selectedConversation?._id !== conversationId) {
-      console.log("❌ Incoming call conversation does not match");
-
-      return;
+  const stopRecording = () => {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
+      mediaRecorderRef.current.stop();
     }
 
-    setCallModal({
-      open: true,
-
-      type: callType,
-
-      mode: "incoming",
-
-      status: "ringing",
-
-      localStream: null,
-
-      remoteStream: null,
-
-      fromUser,
-
-      offer,
-    });
+    setRecording(false);
   };
 
-  const acceptCall = async () => {
-    try {
-      if (!selectedConversation || !otherUser || !callModal.offer) {
-        console.log("❌ Missing incoming call information");
+  const cancelAudioPreview = () => {
+    if (audioPreview) URL.revokeObjectURL(audioPreview);
 
-        return;
-      }
-
-      const type = callModal.type;
-
-      const constraints =
-        type === "video"
-          ? {
-              audio: true,
-              video: {
-                width: { ideal: 1280 },
-                height: { ideal: 720 },
-                facingMode: "user",
-              },
-            }
-          : {
-              audio: true,
-              video: false,
-            };
-
-      console.log("🎤 Accepting call. Requesting:", constraints);
-
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
-
-      console.log("✅ Incoming call local stream received");
-
-      console.log("🎥 Local video tracks:", stream.getVideoTracks());
-
-      console.log("🔊 Local audio tracks:", stream.getAudioTracks());
-
-      localStreamRef.current = stream;
-
-      const pc = createPeerConnection(otherUser._id, selectedConversation._id);
-
-      // Add local audio + video
-      stream.getTracks().forEach((track) => {
-        console.log("➕ Adding answer track:", track.kind);
-
-        pc.addTrack(track, stream);
-      });
-
-      // Set remote offer FIRST
-      await pc.setRemoteDescription(new RTCSessionDescription(callModal.offer));
-
-      // Add queued ICE candidates
-      for (const candidate of pendingIceCandidatesRef.current) {
-        try {
-          await pc.addIceCandidate(new RTCIceCandidate(candidate));
-
-          console.log("✅ Queued ICE candidate added");
-        } catch (err) {
-          console.error("❌ Queued ICE error:", err);
-        }
-      }
-
-      pendingIceCandidatesRef.current = [];
-
-      console.log("✅ Remote offer set");
-
-      const answer = await pc.createAnswer();
-
-      await pc.setLocalDescription(answer);
-
-      console.log("📤 Sending answer");
-
-      socket.emit("answer_call", {
-        toUserId: otherUser._id,
-
-        answer,
-
-        conversationId: selectedConversation._id,
-      });
-
-      setCallModal((prev) => ({
-        ...prev,
-
-        mode: "connected",
-
-        status: "connected",
-
-        localStream: stream,
-      }));
-
-      await saveCallLog(type, "answered");
-    } catch (err) {
-      console.error("❌ acceptCall error:", err);
-
-      alert(err?.message || "Unable to accept call");
-    }
+    setAudioPreview("");
+    setAudioBlob(null);
   };
 
-  const handleCallAnswered = async ({ answer, conversationId }) => {
+  const handleSendAudio = async () => {
+    if (!audioBlob) return;
+
     try {
-      console.log("📞 CALL ANSWERED");
+      const formData = new FormData();
 
-      if (selectedConversation?._id !== conversationId || !peerRef.current) {
-        console.log("❌ No matching peer connection");
-        return;
-      }
-
-      await peerRef.current.setRemoteDescription(
-        new RTCSessionDescription(answer),
+      formData.append(
+        "file",
+        audioBlob,
+        `voice-${Date.now()}.webm`
       );
 
-      console.log("✅ Remote answer set");
-
-      // ✅ Add ICE candidates that arrived before
-      // the remote answer was ready
-      for (const candidate of pendingIceCandidatesRef.current) {
-        try {
-          await peerRef.current.addIceCandidate(new RTCIceCandidate(candidate));
-
-          console.log("✅ Queued ICE candidate added after answer");
-        } catch (err) {
-          console.error("❌ Queued ICE error after answer:", err);
-        }
-      }
-
-      pendingIceCandidatesRef.current = [];
-
-      setCallModal((prev) => ({
-        ...prev,
-        mode: "connected",
-        status: "connected",
-      }));
-
-      await saveCallLog(callModal.type, "answered");
-    } catch (err) {
-      console.error("❌ handleCallAnswered error:", err);
-    }
-  };
-
-  const handleIceCandidate = async ({ candidate, conversationId }) => {
-    try {
-      if (selectedConversation?._id !== conversationId) {
-        return;
-      }
-
-      if (!peerRef.current) {
-        console.log("⏳ Peer not ready. Saving ICE candidate.");
-
-        pendingIceCandidatesRef.current.push(candidate);
-
-        return;
-      }
-
-      if (!peerRef.current.remoteDescription) {
-        console.log("⏳ Remote description not ready. Saving ICE candidate.");
-
-        pendingIceCandidatesRef.current.push(candidate);
-
-        return;
-      }
-
-      await peerRef.current.addIceCandidate(new RTCIceCandidate(candidate));
-
-      console.log("✅ ICE candidate added");
-    } catch (err) {
-      console.error("❌ ICE candidate error:", err);
-    }
-  };
-
-  const rejectCall = async () => {
-    if (!otherUser || !selectedConversation) return;
-
-    socket.emit("reject_call", {
-      toUserId: otherUser._id,
-      conversationId: selectedConversation._id,
-    });
-
-    await saveCallLog(callModal.type, "rejected");
-    closeCallModal();
-  };
-
-  const handleCallRejected = async () => {
-    await saveCallLog(callModal.type, "rejected");
-    closeCallModal();
-    alert("Call rejected");
-  };
-
-  const endCall = async () => {
-    if (otherUser && selectedConversation) {
-      socket.emit("end_call", {
-        toUserId: otherUser._id,
-        conversationId: selectedConversation._id,
-      });
-    }
-
-    await saveCallLog(callModal.type, "ended");
-    closeCallModal();
-  };
-
-  const handleCallEnded = async () => {
-    await saveCallLog(callModal.type, "ended");
-    closeCallModal();
-    alert("Call ended");
-  };
-
-  const closeCallModal = () => {
-    if (peerRef.current) {
-      peerRef.current.close();
-      peerRef.current = null;
-    }
-
-    if (localStreamRef.current) {
-      localStreamRef.current.getTracks().forEach((track) => track.stop());
-      localStreamRef.current = null;
-    }
-
-    pendingIceCandidatesRef.current = [];
-
-    setCallModal({
-      open: false,
-      type: "voice",
-      mode: "outgoing",
-      status: "ringing",
-      localStream: null,
-      remoteStream: null,
-    });
-  };
-
-  const saveCallLog = async (callType, status) => {
-    try {
-      if (!selectedConversation?._id) return;
-      await axios.post(
-        `${API_BASE}/api/chat/${selectedConversation._id}/call-log`,
-        {
-          callType,
-          status,
-          startedAt: new Date(),
-          endedAt: new Date(),
-        },
-        { withCredentials: true },
+      const uploadResponse = await axios.post(
+        `${API_BASE}/api/chat/upload-media`,
+        formData,
+        { withCredentials: true }
       );
-    } catch (err) {
-      console.error("saveCallLog error", err);
+
+      const audioUrl =
+        uploadResponse.data.url ||
+        uploadResponse.data.secure_url;
+
+      if (!audioUrl) {
+        throw new Error("Audio upload did not return a URL.");
+      }
+
+      const sent = await sendMessage({
+        audio: audioUrl,
+        messageType: "audio",
+      });
+
+      if (sent) cancelAudioPreview();
+    } catch (error) {
+      console.error("Audio upload error:", error);
+
+      alert(
+        error?.response?.data?.message ||
+        error?.message ||
+        "Failed to send voice message"
+      );
     }
   };
 
-  const handleMediaSelect = (e) => {
-    const file = e.target.files?.[0];
+  // ==================================================
+  // MEDIA UPLOAD
+  // ==================================================
+
+  const handleMediaSelect = (event) => {
+    const file = event.target.files?.[0];
+
     if (!file) return;
 
     const allowedTypes = [
@@ -1261,22 +1121,18 @@ export default function StudentConversations() {
 
     if (!allowedTypes.includes(file.type)) {
       alert("Please select a supported image or video.");
-      e.target.value = "";
+      event.target.value = "";
       return;
     }
 
-    // Example limit: 25 MB
     if (file.size > 25 * 1024 * 1024) {
       alert("Media must be smaller than 25 MB.");
-      e.target.value = "";
+      event.target.value = "";
       return;
     }
 
-    setMediaPreview((previousPreview) => {
-      if (previousPreview) {
-        URL.revokeObjectURL(previousPreview);
-      }
-
+    setMediaPreview((previous) => {
+      if (previous) URL.revokeObjectURL(previous);
       return URL.createObjectURL(file);
     });
 
@@ -1284,8 +1140,20 @@ export default function StudentConversations() {
     setShowMediaModal(true);
   };
 
+  const cancelSelectedMedia = () => {
+    if (mediaPreview) URL.revokeObjectURL(mediaPreview);
+
+    setSelectedMedia(null);
+    setMediaPreview("");
+    setShowMediaModal(false);
+
+    if (mediaInputRef.current) {
+      mediaInputRef.current.value = "";
+    }
+  };
+
   const handleSendSelectedMedia = async () => {
-    if (!selectedMedia || !selectedConversation?._id) return;
+    if (!selectedMedia) return;
 
     setUploadingMedia(true);
 
@@ -1293,14 +1161,15 @@ export default function StudentConversations() {
       const formData = new FormData();
       formData.append("file", selectedMedia);
 
-      // This upload endpoint must exist in your backend.
-      const uploadRes = await axios.post(
+      const uploadResponse = await axios.post(
         `${API_BASE}/api/chat/upload-media`,
         formData,
-        { withCredentials: true },
+        { withCredentials: true }
       );
 
-      const mediaUrl = uploadRes.data.url || uploadRes.data.secure_url;
+      const mediaUrl =
+        uploadResponse.data.url ||
+        uploadResponse.data.secure_url;
 
       if (!mediaUrl) {
         throw new Error("The server did not return a media URL.");
@@ -1311,33 +1180,870 @@ export default function StudentConversations() {
       const sent = await sendMessage(
         isVideo
           ? { video: mediaUrl, messageType: "video" }
-          : { image: mediaUrl, messageType: "image" },
+          : { image: mediaUrl, messageType: "image" }
       );
 
-      if (!sent) return;
+      if (sent) cancelSelectedMedia();
+    } catch (error) {
+      console.error("Media upload error:", error);
 
-      if (mediaPreview) {
-        URL.revokeObjectURL(mediaPreview);
-      }
-
-      setSelectedMedia(null);
-      setMediaPreview("");
-      setShowMediaModal(false);
-
-      if (mediaInputRef.current) {
-        mediaInputRef.current.value = "";
-      }
-    } catch (err) {
-      console.error("Media upload error:", err);
       alert(
-        err?.response?.data?.message ||
-          err.message ||
-          "Failed to upload media.",
+        error?.response?.data?.message ||
+        error?.message ||
+        "Failed to upload media"
       );
     } finally {
       setUploadingMedia(false);
     }
   };
+
+  // ==================================================
+  // WEBRTC CALLING
+  // ==================================================
+
+  const updateCallState = (updates) => {
+    const nextCall = {
+      ...callModalRef.current,
+      ...updates,
+    };
+
+    callModalRef.current = nextCall;
+    setCallModal(nextCall);
+  };
+
+  const clearCallTimeout = () => {
+    if (callTimeoutRef.current) {
+      clearTimeout(callTimeoutRef.current);
+      callTimeoutRef.current = null;
+    }
+  };
+
+  const createPeerConnection = (toUserId, conversationId) => {
+    if (peerRef.current) {
+      peerRef.current.close();
+      peerRef.current = null;
+    }
+
+    const peer = new RTCPeerConnection({
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+      ],
+    });
+
+    peer.onicecandidate = (event) => {
+      if (!event.candidate) return;
+
+      socket.emit("ice_candidate", {
+        toUserId,
+        candidate: event.candidate,
+        conversationId,
+      });
+    };
+
+    peer.ontrack = (event) => {
+      const remoteStream =
+        event.streams?.[0] ||
+        new MediaStream([event.track]);
+
+      updateCallState({ remoteStream });
+    };
+
+    peer.onconnectionstatechange = () => {
+      console.log(
+        "WebRTC connection state:",
+        peer.connectionState
+      );
+
+      if (peer.connectionState === "connected") {
+        clearCallTimeout();
+
+        updateCallState({
+          status: "connected",
+          mode: "connected",
+        });
+      }
+
+      if (peer.connectionState === "failed") {
+        updateCallState({ status: "connection failed" });
+      }
+
+      if (peer.connectionState === "disconnected") {
+        updateCallState({ status: "reconnecting" });
+      }
+    };
+
+    peer.oniceconnectionstatechange = () => {
+      console.log(
+        "WebRTC ICE state:",
+        peer.iceConnectionState
+      );
+
+      if (peer.iceConnectionState === "failed") {
+        updateCallState({ status: "connection failed" });
+      }
+    };
+
+    peerRef.current = peer;
+
+    return peer;
+  };
+
+  const getCallMedia = async (type) => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error(
+        "Camera and microphone are not supported in this browser."
+      );
+    }
+
+    return navigator.mediaDevices.getUserMedia(
+      type === "video"
+        ? {
+            audio: true,
+            video: {
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+              facingMode: "user",
+            },
+          }
+        : {
+            audio: true,
+            video: false,
+          }
+    );
+  };
+
+  // ==================================================
+  // CALL LOGGING
+  // ==================================================
+
+  // Only the person who initiated the call writes call history.
+  // This prevents caller and receiver from creating duplicate entries.
+
+  const saveCallLog = async (
+    callType,
+    status,
+    conversationId
+  ) => {
+    if (!conversationId || callLogSavedRef.current) return;
+
+    callLogSavedRef.current = true;
+
+    try {
+      const now = new Date().toISOString();
+
+      await axios.post(
+        `${API_BASE}/api/chat/${conversationId}/call-log`,
+        {
+          callType,
+          status,
+          startedAt: callStartedAtRef.current || now,
+          endedAt: now,
+        },
+        { withCredentials: true }
+      );
+
+      fetchConversations();
+    } catch (error) {
+      // Allow a retry if the API request failed.
+      callLogSavedRef.current = false;
+      console.error("saveCallLog error:", error);
+    }
+  };
+
+  // ==================================================
+  // OUTGOING CALL
+  // ==================================================
+
+  const startCall = async (type) => {
+    const conversation = selectedConversationRef.current;
+    const currentUser = meRef.current;
+    const recipient = conversation?.otherUser;
+
+    if (
+      !conversation?._id ||
+      !currentUser?._id ||
+      !recipient?._id
+    ) {
+      alert("Unable to start call. Chat information is missing.");
+      return;
+    }
+
+    if (
+      conversation.blockedBy &&
+      String(conversation.blockedBy) !== String(currentUser._id)
+    ) {
+      alert("You are blocked. Calling is unavailable.");
+      return;
+    }
+
+    if (String(conversation.blockedBy || "") === String(currentUser._id)) {
+      alert("Unblock this user before calling.");
+      return;
+    }
+
+    if (callModalRef.current.open || callStartingRef.current) {
+      alert("You already have an active call.");
+      return;
+    }
+
+    callStartingRef.current = true;
+
+    try {
+      pendingIceCandidatesRef.current = [];
+      callLogSavedRef.current = false;
+      callStartedAtRef.current = new Date().toISOString();
+
+      const stream = await getCallMedia(type);
+
+      // User may have started another call while permission was pending.
+      if (callModalRef.current.open) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      localStreamRef.current = stream;
+
+      const nextCall = {
+        open: true,
+        type,
+        mode: "outgoing",
+        status: "ringing",
+        localStream: stream,
+        remoteStream: null,
+        remoteUser: recipient,
+        fromUser: currentUser,
+        offer: null,
+        conversationId: String(conversation._id),
+        toUserId: String(recipient._id),
+      };
+
+      callModalRef.current = nextCall;
+      setCallModal(nextCall);
+
+      const peer = createPeerConnection(
+        recipient._id,
+        conversation._id
+      );
+
+      stream.getTracks().forEach((track) => {
+        peer.addTrack(track, stream);
+      });
+
+      const offer = await peer.createOffer();
+
+      await peer.setLocalDescription(offer);
+
+      socket.emit("call_user", {
+        toUserId: recipient._id,
+        offer: peer.localDescription,
+        conversationId: conversation._id,
+        callType: type,
+        fromUser: {
+          _id: currentUser._id,
+          name: currentUser.name,
+          avatar: currentUser.avatar || "",
+        },
+      });
+
+      updateCallState({ offer: peer.localDescription });
+
+      // If nobody answers, record one missed call from the caller.
+      clearCallTimeout();
+
+      callTimeoutRef.current = setTimeout(async () => {
+        const activeCall = callModalRef.current;
+
+        if (
+          !activeCall.open ||
+          activeCall.mode !== "outgoing" ||
+          activeCall.status === "connected" ||
+          String(activeCall.conversationId) !== String(conversation._id)
+        ) {
+          return;
+        }
+
+        socket.emit("end_call", {
+          toUserId: recipient._id,
+          conversationId: conversation._id,
+          reason: "missed",
+        });
+
+        await saveCallLog(
+          type,
+          "missed",
+          conversation._id
+        );
+
+        closeCallModal();
+
+        alert("No answer. Call marked as missed.");
+      }, CALL_TIMEOUT);
+    } catch (error) {
+      console.error("startCall error:", error);
+
+      closeCallModal();
+
+      alert(error?.message || "Unable to start the call.");
+    } finally {
+      callStartingRef.current = false;
+    }
+  };
+
+  // ==================================================
+  // INCOMING CALL
+  // ==================================================
+
+
+const handleIncomingCall = async ({
+  offer,
+  conversationId,
+  callType,
+  fromUser,
+}) => {
+  console.log("Incoming student call:", {
+    conversationId,
+    callType,
+    fromUser,
+  });
+
+  if (!offer || !conversationId || !fromUser?._id) {
+    console.error("Invalid incoming call data.");
+    return;
+  }
+
+  if (callModalRef.current.open) {
+    socket.emit("reject_call", {
+      toUserId: fromUser._id,
+      conversationId,
+      reason: "busy",
+    });
+    return;
+  }
+
+  let matchingConversation = conversationsRef.current.find(
+    (item) => String(item._id) === String(conversationId)
+  );
+
+  if (!matchingConversation) {
+    await fetchConversations();
+
+    matchingConversation = conversationsRef.current.find(
+      (item) => String(item._id) === String(conversationId)
+    );
+  }
+
+  if (!matchingConversation) {
+    socket.emit("reject_call", {
+      toUserId: fromUser._id,
+      conversationId,
+      reason: "unavailable",
+    });
+    return;
+  }
+
+  if (
+    matchingConversation.blockedBy &&
+    String(matchingConversation.blockedBy) !==
+      String(meRef.current?._id)
+  ) {
+    socket.emit("reject_call", {
+      toUserId: fromUser._id,
+      conversationId,
+      reason: "blocked",
+    });
+    return;
+  }
+
+  clearCallTimeout();
+
+  const nextCall = {
+    open: true,
+    type: callType === "video" ? "video" : "voice",
+    mode: "incoming",
+    status: "ringing",
+    localStream: null,
+    remoteStream: null,
+    remoteUser: fromUser,
+    fromUser,
+    offer,
+    conversationId: String(conversationId),
+    toUserId: String(fromUser._id),
+  };
+
+  callModalRef.current = nextCall;
+  setCallModal(nextCall);
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // ==================================================
+  // ACCEPT CALL
+  // ==================================================
+
+  const acceptCall = async () => {
+    const incomingCall = callModalRef.current;
+
+    if (
+      !incomingCall.open ||
+      incomingCall.mode !== "incoming"
+    ) {
+      return;
+    }
+
+    const conversationId = incomingCall.conversationId;
+    const callerId = incomingCall.fromUser?._id;
+
+    if (!conversationId || !callerId || !incomingCall.offer) {
+      alert("Incoming call information is incomplete.");
+      return;
+    }
+
+    try {
+      pendingIceCandidatesRef.current = [];
+
+      const stream = await getCallMedia(incomingCall.type);
+
+      localStreamRef.current = stream;
+
+      updateCallState({
+        status: "connecting",
+        localStream: stream,
+      });
+
+      const peer = createPeerConnection(callerId, conversationId);
+
+      stream.getTracks().forEach((track) => {
+        peer.addTrack(track, stream);
+      });
+
+      await peer.setRemoteDescription(
+        new RTCSessionDescription(incomingCall.offer)
+      );
+
+      const queuedCandidates = [
+        ...pendingIceCandidatesRef.current,
+      ];
+
+      pendingIceCandidatesRef.current = [];
+
+      for (const candidate of queuedCandidates) {
+        try {
+          await peer.addIceCandidate(
+            new RTCIceCandidate(candidate)
+          );
+        } catch (error) {
+          console.error("Queued ICE error:", error);
+        }
+      }
+
+      const answer = await peer.createAnswer();
+
+      await peer.setLocalDescription(answer);
+
+      socket.emit("answer_call", {
+        toUserId: callerId,
+        answer: peer.localDescription,
+        conversationId,
+      });
+
+      // Do not write call history here.
+      // The caller writes the single answered entry.
+      // The peer connection will update the status to connected.
+      updateCallState({
+        status: "connecting",
+        localStream: stream,
+      });
+    } catch (error) {
+      console.error("acceptCall error:", error);
+
+      socket.emit("reject_call", {
+        toUserId: callerId,
+        conversationId,
+        reason: "media_error",
+      });
+
+      closeCallModal();
+
+      alert(error?.message || "Unable to accept the call.");
+    }
+  };
+
+  // ==================================================
+  // CALL ANSWERED
+  // ==================================================
+
+  const handleCallAnswered = async ({
+    answer,
+    conversationId,
+  }) => {
+    try {
+      const activeCall = callModalRef.current;
+
+      if (
+        !activeCall.open ||
+        String(activeCall.conversationId) !== String(conversationId) ||
+        !peerRef.current ||
+        !answer
+      ) {
+        return;
+      }
+
+      clearCallTimeout();
+
+      await peerRef.current.setRemoteDescription(
+        new RTCSessionDescription(answer)
+      );
+
+      const queuedCandidates = [
+        ...pendingIceCandidatesRef.current,
+      ];
+
+      pendingIceCandidatesRef.current = [];
+
+      for (const candidate of queuedCandidates) {
+        try {
+          await peerRef.current.addIceCandidate(
+            new RTCIceCandidate(candidate)
+          );
+        } catch (error) {
+          console.error("ICE candidate error:", error);
+        }
+      }
+
+      updateCallState({
+        status: "connecting",
+      });
+
+      // Only the caller writes the answered call history.
+      await saveCallLog(
+        activeCall.type,
+        "answered",
+        conversationId
+      );
+    } catch (error) {
+      console.error("handleCallAnswered error:", error);
+    }
+  };
+
+  // ==================================================
+  // ICE CANDIDATES
+  // ==================================================
+
+  const handleIceCandidate = async ({
+    candidate,
+    conversationId,
+  }) => {
+    try {
+      const activeCall = callModalRef.current;
+
+      if (
+        !activeCall.open ||
+        String(activeCall.conversationId) !== String(conversationId) ||
+        !candidate
+      ) {
+        return;
+      }
+
+      if (
+        !peerRef.current ||
+        !peerRef.current.remoteDescription
+      ) {
+        pendingIceCandidatesRef.current.push(candidate);
+        return;
+      }
+
+      await peerRef.current.addIceCandidate(
+        new RTCIceCandidate(candidate)
+      );
+    } catch (error) {
+      console.error("ICE candidate error:", error);
+    }
+  };
+
+  // ==================================================
+  // REJECT CALL
+  // ==================================================
+
+  const rejectCall = async () => {
+    const activeCall = callModalRef.current;
+
+    if (!activeCall.open) return;
+
+    clearCallTimeout();
+
+    if (activeCall.toUserId && activeCall.conversationId) {
+      socket.emit("reject_call", {
+        toUserId: activeCall.toUserId,
+        conversationId: activeCall.conversationId,
+        reason: "rejected",
+      });
+    }
+
+    // Receiver does not save a second call log.
+    closeCallModal();
+  };
+
+  const handleCallRejected = async ({
+    conversationId,
+    reason,
+  }) => {
+    const activeCall = callModalRef.current;
+
+    if (
+      !activeCall.open ||
+      String(activeCall.conversationId) !== String(conversationId)
+    ) {
+      return;
+    }
+
+    clearCallTimeout();
+
+    const status =
+      reason === "busy" ||
+      reason === "unavailable" ||
+      reason === "media_error"
+        ? "missed"
+        : "rejected";
+
+    await saveCallLog(
+      activeCall.type,
+      status,
+      activeCall.conversationId
+    );
+
+    closeCallModal();
+
+    if (reason === "busy") {
+      alert("The user is busy.");
+    } else if (reason === "unavailable") {
+      alert("The user is unavailable.");
+    } else if (reason === "media_error") {
+      alert("The other user's microphone or camera could not start.");
+    } else {
+      alert("Call rejected.");
+    }
+  };
+
+  // ==================================================
+  // END CALL
+  // ==================================================
+
+  const endCall = async () => {
+    const activeCall = callModalRef.current;
+
+    if (!activeCall.open) return;
+
+    clearCallTimeout();
+
+    if (activeCall.toUserId && activeCall.conversationId) {
+      socket.emit("end_call", {
+        toUserId: activeCall.toUserId,
+        conversationId: activeCall.conversationId,
+      });
+    }
+
+    // The initiator owns the call log.
+    // If this participant is the receiver, do not create another entry.
+    const isCaller =
+      String(activeCall.fromUser?._id) ===
+      String(meRef.current?._id);
+
+    if (isCaller) {
+      await saveCallLog(
+        activeCall.type,
+        "ended",
+        activeCall.conversationId
+      );
+    }
+
+    closeCallModal();
+  };
+
+  const handleCallEnded = async ({ conversationId }) => {
+    const activeCall = callModalRef.current;
+
+    if (
+      !activeCall.open ||
+      String(activeCall.conversationId) !== String(conversationId)
+    ) {
+      return;
+    }
+
+    clearCallTimeout();
+
+    const isCaller =
+      String(activeCall.fromUser?._id) ===
+      String(meRef.current?._id);
+
+    // If the receiver ended the call, the caller records the outcome.
+    // If the caller ended it, that caller already saved the log locally.
+    if (isCaller) {
+      await saveCallLog(
+        activeCall.type,
+        "ended",
+        activeCall.conversationId
+      );
+    }
+
+    closeCallModal();
+  };
+
+  // ==================================================
+  // CLOSE / CLEANUP CALL
+  // ==================================================
+
+  const closeCallModal = () => {
+    clearCallTimeout();
+
+    if (peerRef.current) {
+      peerRef.current.onicecandidate = null;
+      peerRef.current.ontrack = null;
+      peerRef.current.onconnectionstatechange = null;
+      peerRef.current.oniceconnectionstatechange = null;
+
+      peerRef.current.close();
+      peerRef.current = null;
+    }
+
+    if (localStreamRef.current) {
+      localStreamRef.current.getTracks().forEach((track) => {
+        track.stop();
+      });
+
+      localStreamRef.current = null;
+    }
+
+    if (remoteAudioRef.current) {
+      remoteAudioRef.current.srcObject = null;
+    }
+
+    if (remoteVideoRef.current) {
+      remoteVideoRef.current.srcObject = null;
+    }
+
+    if (localVideoRef.current) {
+      localVideoRef.current.srcObject = null;
+    }
+
+    pendingIceCandidatesRef.current = [];
+    callStartedAtRef.current = null;
+    callStartingRef.current = false;
+
+    callModalRef.current = { ...EMPTY_CALL };
+    setCallModal({ ...EMPTY_CALL });
+  };
+
+  // ==================================================
+  // FORMATTING
+  // ==================================================
+
+  const formatTime = (dateString) => {
+    if (!dateString) return "";
+
+    return new Date(dateString).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
+  const formatConversationTime = (dateString) => {
+    if (!dateString) return "";
+
+    return new Date(dateString).toLocaleDateString([], {
+      day: "numeric",
+      month: "short",
+    });
+  };
+
+  // ==================================================
+  // MESSAGE RENDER
+  // ==================================================
+
+  const renderMessage = (message) => {
+    const isMine =
+      String(message.sender?._id || message.sender) ===
+      String(me?._id);
+
+    return (
+      <div
+        key={message._id}
+        className={`chat-message-row ${
+          isMine ? "mine" : "theirs"
+        }`}
+      >
+        <div
+          className={`chat-bubble ${
+            isMine ? "mine" : "theirs"
+          }`}
+        >
+          {message.messageType === "text" && (
+            <p>{message.text}</p>
+          )}
+
+          {message.messageType === "image" && message.image && (
+            <img
+              src={message.image}
+              alt="Chat attachment"
+              className="chat-media"
+            />
+          )}
+
+          {message.messageType === "video" && message.video && (
+            <video
+              src={message.video}
+              controls
+              className="chat-media"
+            />
+          )}
+
+          {message.messageType === "audio" && message.audio && (
+            <audio
+              src={message.audio}
+              controls
+              className="chat-audio"
+            />
+          )}
+
+          {message.messageType === "sticker" && (
+            <div className="chat-sticker">
+              {message.sticker}
+            </div>
+          )}
+
+          {message.messageType === "call" && (
+            <div className="chat-call-log">
+              <span>📞 {message.text}</span>
+            </div>
+          )}
+
+          <div className="chat-meta">
+            <span>{formatTime(message.createdAt)}</span>
+
+            {isMine && (
+              <span className="seen-text">
+                {message.seenBy?.length > 1 ? "Seen" : "Sent"}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // ==================================================
+  // UI
+  // ==================================================
 
   return (
     <div
@@ -1345,12 +2051,15 @@ export default function StudentConversations() {
         mobileChatOpen ? "mobile-chat-active" : ""
       }`}
     >
+      {/* SIDEBAR */}
+
       <div className="chat-sidebar">
         <div className="chat-sidebar-top">
           <h2>Messages</h2>
 
           <div className="chat-search-box">
             <Search size={18} />
+
             <input
               type="text"
               placeholder="Search connections..."
@@ -1365,16 +2074,23 @@ export default function StudentConversations() {
             <div className="chat-empty">Loading...</div>
           ) : isSearchingConnections ? (
             searchedConnections.length === 0 ? (
-              <div className="chat-empty">No connection found</div>
+              <div className="chat-empty">
+                No connection found
+              </div>
             ) : (
               searchedConnections.map((user) => (
                 <div
                   key={user._id}
                   className="chat-conversation-item"
-                  onClick={() => openConversationFromConnection(user)}
+                  onClick={() =>
+                    openConversationFromConnection(user)
+                  }
                 >
                   <img
-                    src={user.avatar || "https://ui-avatars.com/api/?name=User"}
+                    src={
+                      user.avatar ||
+                      "https://ui-avatars.com/api/?name=User"
+                    }
                     alt="avatar"
                     className="chat-avatar"
                   />
@@ -1392,208 +2108,194 @@ export default function StudentConversations() {
               ))
             )
           ) : filteredConversations.length === 0 ? (
-            <div className="chat-empty">No conversations found</div>
-          ) : 
-           (
-
-
-
-
-
-
-
-(
-  [...filteredConversations]
-    .sort((a, b) => {
-      return (
-        Number(pinnedIds.includes(b._id)) -
-        Number(pinnedIds.includes(a._id))
-      );
-    })
-    .map((conversation) => {
-      const isPinned = pinnedIds.includes(conversation._id);
-      const isMuted = mutedIds.includes(conversation._id);
-      const isUnread =
-        conversation.unseenCount > 0 ||
-        locallyUnreadIds.includes(conversation._id);
-
-      return (
-        <div
-          key={conversation._id}
-          className={`chat-conversation-item ${
-            selectedConversation?._id === conversation._id ? "active" : ""
-          } ${isUnread ? "chat-item-unread" : ""}`}
-          onClick={() => {
-            if (longPressTriggeredRef.current) {
-              longPressTriggeredRef.current = false;
-              return;
-            }
-
-            setSelectedConversation(conversation);
-            setMobileChatOpen(true);
-            clearLocalUnread(conversation._id);
-            setActiveMenuId(null);
-          }}
-          onTouchStart={() => handleTouchStart(conversation._id)}
-          onTouchEnd={handleTouchEnd}
-          onTouchMove={handleTouchMove}
-          onContextMenu={(e) => {
-            e.preventDefault();
-            setActiveMenuId(conversation._id);
-          }}
-        >
-          <img
-            src={
-              conversation.otherUser?.avatar ||
-              "https://ui-avatars.com/api/?name=User"
-            }
-            alt="avatar"
-            className="chat-avatar"
-          />
-
-          <div className="chat-conversation-content">
-            <div className="chat-conversation-header">
-              <h4>{conversation.otherUser?.name || "Unknown User"}</h4>
-
-              <span>
-                {formatConversationTime(conversation.lastMessageAt)}
-              </span>
+            <div className="chat-empty">
+              No conversations found
             </div>
+          ) : (
+            [...filteredConversations]
+              .sort(
+                (a, b) =>
+                  Number(pinnedIds.includes(b._id)) -
+                  Number(pinnedIds.includes(a._id))
+              )
+              .map((conversation) => {
+                const isPinned = pinnedIds.includes(conversation._id);
+                const isMuted = mutedIds.includes(conversation._id);
 
-            <div className="chat-conversation-sub">
-              <p>{conversation.lastMessage || "Start chatting"}</p>
+                const isUnread =
+                  conversation.unseenCount > 0 ||
+                  locallyUnreadIds.includes(conversation._id);
 
-              <div className="chat-row-indicators">
-                {isPinned && <Pin size={14} />}
-                {isMuted && <VolumeX size={14} />}
+                return (
+                  <div
+                    key={conversation._id}
+                    className={`chat-conversation-item ${
+                      String(selectedConversation?._id) ===
+                      String(conversation._id)
+                        ? "active"
+                        : ""
+                    } ${
+                      isUnread ? "chat-item-unread" : ""
+                    }`}
+                    onClick={() => {
+                      if (longPressTriggeredRef.current) {
+                        longPressTriggeredRef.current = false;
+                        return;
+                      }
 
-                {isUnread && (
-                  <span className="chat-badge">
-                    {conversation.unseenCount || "•"}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
+                      setSelectedConversation(conversation);
+                      setMobileChatOpen(true);
+                      clearLocalUnread(conversation._id);
+                      setActiveMenuId(null);
+                    }}
+                    onTouchStart={() =>
+                      handleTouchStart(conversation._id)
+                    }
+                    onTouchEnd={handleTouchEnd}
+                    onTouchMove={handleTouchMove}
+                    onContextMenu={(event) => {
+                      event.preventDefault();
+                      setActiveMenuId(conversation._id);
+                    }}
+                  >
+                    <img
+                      src={
+                        conversation.otherUser?.avatar ||
+                        "https://ui-avatars.com/api/?name=User"
+                      }
+                      alt="avatar"
+                      className="chat-avatar"
+                    />
 
-          {/* THREE DOTS */}
-          <button
-            type="button"
-            className="chat-more-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveMenuId((prev) =>
-                prev === conversation._id ? null : conversation._id
-              );
-            }}
-          >
-            <MoreHorizontal size={21} />
-          </button>
+                    <div className="chat-conversation-content">
+                      <div className="chat-conversation-header">
+                        <h4>
+                          {conversation.otherUser?.name ||
+                            "Unknown User"}
+                        </h4>
 
-          {/* OPTIONS MENU */}
-          {activeMenuId === conversation._id && (
-            <>
-              <div
-                className="chat-menu-dismiss"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveMenuId(null);
-                }}
-              />
+                        <span>
+                          {formatConversationTime(
+                            conversation.lastMessageAt
+                          )}
+                        </span>
+                      </div>
 
-              <div
-                className="chat-options-menu"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => markChatUnread(conversation._id)}
-                >
-                  <span>Mark as unread</span>
-                  <span>✉</span>
-                </button>
+                      <div className="chat-conversation-sub">
+                        <p>
+                          {conversation.lastMessage ||
+                            "Start chatting"}
+                        </p>
 
-                <button
-                  onClick={() => togglePinChat(conversation._id)}
-                >
-                  <span>{isPinned ? "Unpin" : "Pin"}</span>
-                  <Pin size={18} />
-                </button>
+                        <div className="chat-row-indicators">
+                          {isPinned && <Pin size={14} />}
 
-                <button
-                  onClick={() => toggleMuteChat(conversation._id)}
-                >
-                  <span>{isMuted ? "Unmute" : "Mute"}</span>
-                  <VolumeX size={18} />
-                </button>
+                          {isMuted && <VolumeX size={14} />}
 
-                <button
-                  className="chat-delete-option"
-                  onClick={() => handleDeleteConversation(conversation)}
-                >
-                  <span>Delete</span>
-                  <Trash2 size={18} />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      );
-    })
-)
+                          {isUnread && (
+                            <span className="chat-badge">
+                              {conversation.unseenCount || "•"}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
 
+                    <button
+                      type="button"
+                      className="chat-more-btn"
+                      onClick={(event) => {
+                        event.stopPropagation();
 
+                        setActiveMenuId((previous) =>
+                          previous === conversation._id
+                            ? null
+                            : conversation._id
+                        );
+                      }}
+                    >
+                      <MoreHorizontal size={21} />
+                    </button>
 
+                    {activeMenuId === conversation._id && (
+                      <>
+                        <div
+                          className="chat-menu-dismiss"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setActiveMenuId(null);
+                          }}
+                        />
 
+                        <div
+                          className="chat-options-menu"
+                          onClick={(event) =>
+                            event.stopPropagation()
+                          }
+                        >
+                          <button
+                            onClick={() =>
+                              markChatUnread(conversation._id)
+                            }
+                          >
+                            <span>Mark as unread</span>
+                            <span>✉</span>
+                          </button>
 
+                          <button
+                            onClick={() =>
+                              togglePinChat(conversation._id)
+                            }
+                          >
+                            <span>
+                              {isPinned ? "Unpin" : "Pin"}
+                            </span>
+                            <Pin size={18} />
+                          </button>
 
+                          <button
+                            onClick={() =>
+                              toggleMuteChat(conversation._id)
+                            }
+                          >
+                            <span>
+                              {isMuted ? "Unmute" : "Mute"}
+                            </span>
+                            <VolumeX size={18} />
+                          </button>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            
+                          <button
+                            className="chat-delete-option"
+                            onClick={() =>
+                              handleDeleteConversation(conversation)
+                            }
+                          >
+                            <span>Delete</span>
+                            <Trash2 size={18} />
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                );
+              })
           )}
         </div>
       </div>
 
+      {/* MAIN CHAT */}
+
       <div className="chat-main">
         {!selectedConversation ? (
-          <div className="chat-main-empty">Select a conversation</div>
+          <div className="chat-main-empty">
+            Select a conversation
+          </div>
         ) : (
           <>
             <div className="chat-main-header">
               <button
                 className="mobile-chat-back"
-                onClick={() => {
-                  setMobileChatOpen(false);
-                }}
+                onClick={() => setMobileChatOpen(false)}
                 title="Back"
               >
                 ←
@@ -1602,14 +2304,21 @@ export default function StudentConversations() {
               <div className="chat-main-user">
                 <img
                   src={
-                    otherUser?.avatar || "https://ui-avatars.com/api/?name=User"
+                    otherUser?.avatar ||
+                    "https://ui-avatars.com/api/?name=User"
                   }
                   alt="avatar"
                   className="chat-avatar"
                 />
+
                 <div>
                   <h3>{otherUser?.name || "User"}</h3>
-                  <p>{typingUser || otherUser?.headline || "Connected"}</p>
+
+                  <p>
+                    {typingUser ||
+                      otherUser?.headline ||
+                      "Connected"}
+                  </p>
                 </div>
               </div>
 
@@ -1617,7 +2326,11 @@ export default function StudentConversations() {
                 <button
                   className="icon-btn"
                   onClick={() => startCall("voice")}
-                  disabled={!!isBlockedForMe || !!iBlockedThisUser}
+                  disabled={
+                    !!isBlockedForMe ||
+                    !!iBlockedThisUser ||
+                    callModal.open
+                  }
                   title="Voice Call"
                 >
                   <Phone size={20} />
@@ -1626,7 +2339,11 @@ export default function StudentConversations() {
                 <button
                   className="icon-btn"
                   onClick={() => startCall("video")}
-                  disabled={!!isBlockedForMe || !!iBlockedThisUser}
+                  disabled={
+                    !!isBlockedForMe ||
+                    !!iBlockedThisUser ||
+                    callModal.open
+                  }
                   title="Video Call"
                 >
                   <Video size={20} />
@@ -1634,7 +2351,9 @@ export default function StudentConversations() {
 
                 <button
                   className="icon-btn"
-                  onClick={() => setShowDetails((prev) => !prev)}
+                  onClick={() =>
+                    setShowDetails((previous) => !previous)
+                  }
                   title="Details"
                 >
                   <Info size={20} />
@@ -1644,24 +2363,34 @@ export default function StudentConversations() {
 
             <div className="chat-messages-area">
               {loadingMessages ? (
-                <div className="chat-empty">Loading messages...</div>
+                <div className="chat-empty">
+                  Loading messages...
+                </div>
               ) : messages.length === 0 ? (
-                <div className="chat-empty">No messages yet</div>
+                <div className="chat-empty">
+                  No messages yet
+                </div>
               ) : (
                 messages.map(renderMessage)
               )}
+
               <div ref={messagesEndRef} />
             </div>
 
             {audioPreview && (
               <div className="chat-audio-preview-bar">
                 <audio src={audioPreview} controls />
-                <button className="send-audio-btn" onClick={handleSendAudio}>
+
+                <button
+                  className="send-audio-btn"
+                  onClick={handleSendAudio}
+                >
                   Send Voice
                 </button>
+
                 <button
                   className="cancel-audio-btn"
-                  onClick={() => setAudioPreview("")}
+                  onClick={cancelAudioPreview}
                 >
                   Cancel
                 </button>
@@ -1670,7 +2399,8 @@ export default function StudentConversations() {
 
             {isBlockedForMe ? (
               <div className="chat-blocked-banner">
-                You are blocked. You cannot send messages or call this user.
+                You are blocked. You cannot send messages or call
+                this user.
               </div>
             ) : iBlockedThisUser ? (
               <div className="chat-blocked-banner">
@@ -1680,7 +2410,9 @@ export default function StudentConversations() {
               <div className="chat-composer">
                 <button
                   className="icon-btn"
-                  onClick={() => setShowStickerPicker((prev) => !prev)}
+                  onClick={() =>
+                    setShowStickerPicker((previous) => !previous)
+                  }
                   title="Stickers"
                 >
                   <Sticker size={20} />
@@ -1703,8 +2435,12 @@ export default function StudentConversations() {
                 />
 
                 <button
-                  className={`icon-btn ${recording ? "recording" : ""}`}
-                  onClick={recording ? stopRecording : startRecording}
+                  className={`icon-btn ${
+                    recording ? "recording" : ""
+                  }`}
+                  onClick={
+                    recording ? stopRecording : startRecording
+                  }
                   title="Voice Record"
                 >
                   <Mic size={20} />
@@ -1715,12 +2451,17 @@ export default function StudentConversations() {
                   placeholder="Message..."
                   value={text}
                   onChange={onTextChange}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleSendText();
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      handleSendText();
+                    }
                   }}
                 />
 
-                <button className="send-btn" onClick={handleSendText}>
+                <button
+                  className="send-btn"
+                  onClick={handleSendText}
+                >
                   <Send size={18} />
                 </button>
 
@@ -1743,27 +2484,39 @@ export default function StudentConversations() {
         )}
       </div>
 
+      {/* DETAILS PANEL */}
+
       {showDetails && selectedConversation && (
         <div className="chat-details-panel">
           <div className="chat-details-top">
             <img
-              src={otherUser?.avatar || "https://ui-avatars.com/api/?name=User"}
+              src={
+                otherUser?.avatar ||
+                "https://ui-avatars.com/api/?name=User"
+              }
               alt="avatar"
               className="chat-details-avatar"
             />
+
             <h3>{otherUser?.name || "User"}</h3>
+
             <p>{otherUser?.headline || "Student"}</p>
           </div>
 
           <div className="chat-details-actions">
-            <button className="details-action-btn" onClick={handleBlockToggle}>
+            <button
+              className="details-action-btn"
+              onClick={handleBlockToggle}
+            >
               {iBlockedThisUser ? (
                 <>
-                  <ShieldCheck size={18} /> Unblock User
+                  <ShieldCheck size={18} />
+                  Unblock User
                 </>
               ) : (
                 <>
-                  <ShieldBan size={18} /> Block User
+                  <ShieldBan size={18} />
+                  Block User
                 </>
               )}
             </button>
@@ -1772,18 +2525,22 @@ export default function StudentConversations() {
               className="details-action-btn warn"
               onClick={() => setShowReportModal(true)}
             >
-              <Flag size={18} /> Report
+              <Flag size={18} />
+              Report
             </button>
 
             <button
               className="details-action-btn danger"
               onClick={handleDeleteChat}
             >
-              <Trash2 size={18} /> Delete Chat
+              <Trash2 size={18} />
+              Delete Chat
             </button>
           </div>
         </div>
       )}
+
+      {/* MEDIA MODAL */}
 
       {showMediaModal && selectedMedia && (
         <div className="chat-modal-overlay">
@@ -1793,20 +2550,7 @@ export default function StudentConversations() {
 
               <button
                 className="icon-btn"
-                onClick={() => {
-                  setShowMediaModal(false);
-                  setSelectedMedia(null);
-
-                  if (mediaPreview) {
-                    URL.revokeObjectURL(mediaPreview);
-                  }
-
-                  setMediaPreview("");
-
-                  if (mediaInputRef.current) {
-                    mediaInputRef.current.value = "";
-                  }
-                }}
+                onClick={cancelSelectedMedia}
               >
                 <X size={18} />
               </button>
@@ -1819,7 +2563,11 @@ export default function StudentConversations() {
                 className="chat-media"
               />
             ) : (
-              <video src={mediaPreview} controls className="chat-media" />
+              <video
+                src={mediaPreview}
+                controls
+                className="chat-media"
+              />
             )}
 
             <p>{selectedMedia.name}</p>
@@ -1835,11 +2583,14 @@ export default function StudentConversations() {
         </div>
       )}
 
+      {/* REPORT MODAL */}
+
       {showReportModal && (
         <div className="chat-modal-overlay">
           <div className="chat-modal">
             <div className="chat-modal-head">
               <h3>Report User</h3>
+
               <button
                 className="icon-btn"
                 onClick={() => setShowReportModal(false)}
@@ -1850,7 +2601,9 @@ export default function StudentConversations() {
 
             <select
               value={reportReason}
-              onChange={(e) => setReportReason(e.target.value)}
+              onChange={(event) =>
+                setReportReason(event.target.value)
+              }
             >
               <option value="">Select reason</option>
               <option value="spam">Spam</option>
@@ -1864,22 +2617,29 @@ export default function StudentConversations() {
               rows="4"
               placeholder="Description"
               value={reportDescription}
-              onChange={(e) => setReportDescription(e.target.value)}
+              onChange={(event) =>
+                setReportDescription(event.target.value)
+              }
             />
 
-            <button className="chat-modal-btn" onClick={handleReport}>
+            <button
+              className="chat-modal-btn"
+              onClick={handleReport}
+            >
               Submit Report
             </button>
           </div>
         </div>
       )}
 
+      {/* CALL MODAL */}
+
       <CallModal
         open={callModal.open}
         type={callModal.type}
         mode={callModal.mode}
         status={callModal.status}
-        user={callModal.mode === "incoming" ? callModal.fromUser : otherUser}
+        user={callModal.remoteUser || otherUser}
         localStream={callModal.localStream}
         remoteStream={callModal.remoteStream}
         onAccept={acceptCall}
