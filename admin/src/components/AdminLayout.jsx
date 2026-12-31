@@ -24,11 +24,14 @@ import AdminDashboard from "./AdminDashboard";
 import AdminStudents from "./AdminStudents";
 import AdminRecruiters from "./AdminRecruiters";
 import AdminCourses from "./AdminCourses";
-import AdminSeeCourses from "./AdminSeeCourses";
 import AdminJobs from "./AdminJobs";
 import AdminSupportRequests from "./AdminSupportRequests";
 import AdminUserReports from "./AdminUserReports";
 import AdminDeletionRequests from "./AdminDeletionRequests";
+import AdminSeeCourses from "./AdminSeeCourses";
+
+
+
 
 const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
