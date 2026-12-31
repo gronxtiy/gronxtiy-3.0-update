@@ -597,18 +597,34 @@ function StudentJobs() {
 
 
 
-      {/* MESSAGES CONTENT */}
+  {/* MESSAGES CONTENT */}
 
 
 
 {/* FULL-SCREEN MESSAGES */}
-{activeTab === "messages" && (
-  <div className="jobs-messages-container">
-    <StudentRecruiterMessages />
-  </div>
-)}
 
 
+
+{/* Keep recruiter messaging mounted even when its tab is hidden */}
+<div
+  className="jobs-messages-container"
+  style={
+    activeTab === "messages"
+      ? {}
+      : {
+          position: "fixed",
+          left: "-10000px",
+          top: 0,
+          width: "1px",
+          height: "1px",
+          overflow: "visible",
+          pointerEvents: "none",
+          zIndex: 999999,
+        }
+  }
+>
+  <StudentRecruiterMessages />
+</div>
 
 
 
