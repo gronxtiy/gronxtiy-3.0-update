@@ -7,32 +7,46 @@ import "./Logout.css";
 const Logout = () => {
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    try {
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/logout`,
-        {},
-        { withCredentials: true }
-      );
 
-      console.log("Logout successful:", res.data);
-    } catch (err) {
-      console.error(
-        "Logout API error:",
-        err.response?.data || err.message
-      );
-    } finally {
-      // Clear frontend authentication data
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
 
-      // Reset student navigation state
-      sessionStorage.removeItem("studentActiveTab");
 
-      // Replace history entry instead of adding another one
-      navigate("/login", { replace: true });
-    }
-  };
+
+
+
+const handleLogout = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    await axios.post(
+      `${import.meta.env.VITE_API_URL}/logout`,
+      {},
+      {
+        withCredentials: true,
+        headers: token
+          ? { Authorization: `Bearer ${token}` }
+          : {},
+      }
+    );
+  } catch (err) {
+    console.error(
+      "Logout API error:",
+      err.response?.data || err.message
+    );
+  } finally {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+
+    sessionStorage.removeItem("studentActiveTab");
+
+    navigate("/login", { replace: true });
+  }
+};
+
+
+
+
+
 
   return (
     <button className="logout-btn" onClick={handleLogout}>
